@@ -2546,7 +2546,9 @@ aside blockquote {
 /* ── Big Section Cards (Main Column) ── */
 main > section {
   position: relative;
-  background: #ffffff;
+  background:
+    radial-gradient(ellipse 75% 4.5rem at 50% 0%, rgba(2, 132, 199, 0.065) 0%, rgba(56, 189, 248, 0.025) 55%, transparent 100%),
+    linear-gradient(180deg, #f7fbff 0%, #ffffff 4.5rem, #ffffff 100%);
   border: 1.5px solid #cbd5e1;
   border-radius: 0.95rem;
   padding: 1.65rem 1.75rem;
@@ -2554,6 +2556,25 @@ main > section {
   margin-bottom: 1.85rem;
   scroll-margin-top: 5rem;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+main > section::before {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  left: 16%;
+  right: 16%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 132, 199, 0.25) 25%,
+    rgba(2, 132, 199, 0.65) 50%,
+    rgba(2, 132, 199, 0.25) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 main > section:hover {
@@ -2602,8 +2623,8 @@ main > section > .section-heading::before {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(148, 163, 184, 0.25) 30%,
-    rgba(148, 163, 184, 0.5) 100%
+    rgba(148, 163, 184, 0.22) 35%,
+    rgba(2, 132, 199, 0.42) 100%
   );
 }
 
@@ -2613,8 +2634,8 @@ main > section > .section-heading::after {
   height: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(148, 163, 184, 0.5) 0%,
-    rgba(148, 163, 184, 0.25) 70%,
+    rgba(2, 132, 199, 0.42) 0%,
+    rgba(148, 163, 184, 0.22) 65%,
     transparent 100%
   );
 }
@@ -2628,11 +2649,11 @@ main > section > .section-heading::after {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #1e293b;
-  background: #ffffff;
-  border: 1.5px solid rgba(2, 132, 199, 0.38);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 1.5px solid rgba(2, 132, 199, 0.42);
   border-radius: 999px;
   padding: 0.42rem 1.15rem;
-  box-shadow: 0 0 12px rgba(2, 132, 199, 0.14), 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+  box-shadow: 0 0 14px rgba(2, 132, 199, 0.15), 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
   white-space: nowrap;
   flex-shrink: 0;
   transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
@@ -2656,6 +2677,7 @@ main > section > .section-heading:hover {
   transform: none !important;
 }
 
+main > section:hover > .section-heading .section-heading-pill,
 main > section > .section-heading:hover .section-heading-pill {
   border-color: #0284c7;
   box-shadow: 0 0 18px rgba(2, 132, 199, 0.25), 0 4px 14px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
