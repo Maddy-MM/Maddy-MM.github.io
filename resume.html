@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Custom Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+    <!-- Custom Fonts: Inter Tight (headings) + Inter (body) + JetBrains Mono (code/labels) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
           rel="stylesheet">
 
     <!-- Stylesheet -->
@@ -163,7 +163,13 @@
                       
                         <li>
                           
-                            Secured the API with JWT auth and instrumented every pipeline stage with per-step Prometheus histograms plus request-ID-tagged structured JSON logging.
+                            Secured the API with database-backed JWT auth — SQLAlchemy user records with bcrypt-hashed passwords — and persisted every research run as retrievable, user-scoped history.
+                          
+                        </li>
+                      
+                        <li>
+                          
+                            Instrumented every pipeline stage with per-step Prometheus histograms plus request-ID-tagged structured JSON logging.
                           
                         </li>
                       
@@ -208,7 +214,7 @@
                       
                         <li>
                           
-                            Layered BAAI/bge-reranker-base cross-encoder reranking on top of dense retrieval, validating the choice against a labeled evaluation set rather than assuming it would help.
+                            Benchmarked cross-encoder reranking (cross-encoder/ms-marco-MiniLM-L-2-v2) against a labeled evaluation set before shipping it as a configurable, memory-aware toggle — off by default on 512MB free-tier hosts to avoid OOM, enabled where headroom allows.
                           
                         </li>
                       
@@ -220,7 +226,7 @@
                       
                         <li>
                           
-                            Designed a two-layer transcript fetch strategy with graceful degradation — direct fetch, then a residential proxy pass with a hard 3-second OS-level timeout overriding the library&#39;s own retry logic — before falling back to manual paste.
+                            Designed a three-layer transcript fetch strategy with graceful degradation — direct fetch, then a residential proxy pass with a hard 3-second OS-level timeout overriding the library&#39;s own retry logic, then a manual-paste fallback — so no video is ever a hard failure for the user.
                           
                         </li>
                       

@@ -34,8 +34,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Custom Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+    <!-- Custom Fonts: Inter Tight (headings) + Inter (body) + JetBrains Mono (code/labels) + Montserrat (header buttons) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap"
           rel="stylesheet">
 
     <!-- Stylesheet -->
@@ -97,8 +97,8 @@
             <div class="header-avatar-col">
               <div class="header-avatar-wrap" role="button" tabindex="0" aria-label="Open profile photo in full view" title="Click to view full photo">
                 <div class="header-avatar-halo" aria-hidden="true"></div>
-                <div class="avatar-ring-pulse avatar-ring-1" aria-hidden="true"></div>
-                <div class="avatar-ring-pulse avatar-ring-2" aria-hidden="true"></div>
+                <div class="avatar-conic-ring" aria-hidden="true"></div>
+                <div class="avatar-glow-disc" aria-hidden="true"></div>
                 <img class="header-image"
                      width="256"
                      height="256"
@@ -115,7 +115,7 @@
           
           <div class="header-info">
             <div class="header-name-row">
-              <h1>Madhav Makwana</h1>
+              <h1 class="header-title-gradient">Madhav Makwana</h1>
               <span class="status-pill">
                 <span class="status-pill-dot"></span>
                 Open to opportunities
@@ -1272,6 +1272,8 @@
                 
               
                 
+              
+                
                   
                 
               
@@ -1356,7 +1358,14 @@
                         
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Secured the API with JWT auth and instrumented every pipeline stage with per-step Prometheus histograms plus request-ID-tagged structured JSON logging.</span>
+                            <span>Secured the API with database-backed JWT auth — SQLAlchemy user records with bcrypt-hashed passwords — and persisted every research run as retrievable, user-scoped history.</span>
+                          </li>
+                        
+                      
+                        
+                          <li>
+                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
+                            <span>Instrumented every pipeline stage with per-step Prometheus histograms plus request-ID-tagged structured JSON logging.</span>
                           </li>
                         
                       
@@ -1537,7 +1546,7 @@
                         
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Layered BAAI/bge-reranker-base cross-encoder reranking on top of dense retrieval, validating the choice against a labeled evaluation set rather than assuming it would help.</span>
+                            <span>Benchmarked cross-encoder reranking (cross-encoder/ms-marco-MiniLM-L-2-v2) against a labeled evaluation set before shipping it as a configurable, memory-aware toggle — off by default on 512MB free-tier hosts to avoid OOM, enabled where headroom allows.</span>
                           </li>
                         
                       
@@ -1551,7 +1560,7 @@
                         
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Designed a two-layer transcript fetch strategy with graceful degradation — direct fetch, then a residential proxy pass with a hard 3-second OS-level timeout overriding the library&#39;s own retry logic — before falling back to manual paste.</span>
+                            <span>Designed a three-layer transcript fetch strategy with graceful degradation — direct fetch, then a residential proxy pass with a hard 3-second OS-level timeout overriding the library&#39;s own retry logic, then a manual-paste fallback — so no video is ever a hard failure for the user.</span>
                           </li>
                         
                       

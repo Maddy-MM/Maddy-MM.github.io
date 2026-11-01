@@ -34,8 +34,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Custom Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+    <!-- Custom Fonts: Inter Tight (headings) + Inter (body) + JetBrains Mono (code/labels) + Montserrat (header buttons) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap"
           rel="stylesheet">
 
     <!-- Stylesheet -->
@@ -97,8 +97,8 @@
             <div class="header-avatar-col">
               <div class="header-avatar-wrap" role="button" tabindex="0" aria-label="Open profile photo in full view" title="Click to view full photo">
                 <div class="header-avatar-halo" aria-hidden="true"></div>
-                <div class="avatar-ring-pulse avatar-ring-1" aria-hidden="true"></div>
-                <div class="avatar-ring-pulse avatar-ring-2" aria-hidden="true"></div>
+                <div class="avatar-conic-ring" aria-hidden="true"></div>
+                <div class="avatar-glow-disc" aria-hidden="true"></div>
                 <img class="header-image"
                      width="256"
                      height="256"
@@ -115,7 +115,7 @@
           {% endif %}
           <div class="header-info">
             <div class="header-name-row">
-              <h1>{{ name }}</h1>
+              <h1 class="header-title-gradient">{{ name }}</h1>
               <span class="status-pill">
                 <span class="status-pill-dot"></span>
                 Open to opportunities
