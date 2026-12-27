@@ -8,7 +8,7 @@
     <link rel="manifest" href="/site.webmanifest" />
 
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Site Info -->
     <title>{{ name }} - Portfolio</title>
@@ -49,18 +49,7 @@
     <!-- Set a theme color that matches your website's primary color -->
     <meta name="theme-color" content="#fafafa">
 
-    <!-- Favicon for all browsers -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-
-    <!-- Apple touch icon for iOS devices -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/icon.png">
-
-    <!-- Web app manifest for Progressive Web Apps -->
-    <link rel="manifest" href="/site.webmanifest">
-
-    <!-- Content Security Policy: Uncomment to enhance security by restricting where content can be loaded from (useful for preventing certain attacks like XSS). Update if adding external sources (e.g., Google Fonts, Bootstrap CDN, analytics, etc). -->
-    <!-- <meta http-equiv="Content-Security-Policy" content=" default-src 'self'; script-src 'self' code.jquery.com; style-src 'self' fonts.googleapis.com; font-src fonts.gstatic.com; img-src 'self' images.examplecdn.com; "> -->
+    <link rel="stylesheet" href="css/intro.css">
   </head>
 
   <body id="top">
@@ -68,7 +57,7 @@
       <div class="container sticky-bar-inner">
         <div class="sticky-bar-identity">
           <span class="sticky-bar-name">{{ name }}</span>
-          <span class="sticky-bar-tagline" id="sticky-typewriter"></span>
+          <span class="sticky-bar-tagline">{{ label }}</span>
         </div>
         <a class="sticky-bar-resume" href="{{ resume_path }}" download="{{ resume_download_name }}">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14H2.75Zm4.47-3.28a.75.75 0 0 0 1.06 0l3-3a.75.75 0 1 0-1.06-1.06l-1.72 1.72V1.75a.75.75 0 0 0-1.5 0v6.63L5.28 6.66a.75.75 0 0 0-1.06 1.06l3 3Z"/></svg>
@@ -76,139 +65,44 @@
         </a>
       </div>
     </nav>
-    <header class="page-header">
-      <div class="page-header__backdrop" aria-hidden="true">
-        <div class="page-header__grid"></div>
-        <div class="page-header__grid-highlight"></div>
-        <div class="page-header__nodes"></div>
-        <div class="page-header__nodes-highlight"></div>
-        <div class="page-header__spotlight"></div>
-        <div class="page-header__beam"></div>
-        <div class="page-header__aurora">
-          <span class="aurora-orb orb-azure"></span>
-          <span class="aurora-orb orb-indigo"></span>
-          <span class="aurora-orb orb-teal"></span>
-          <span class="aurora-orb orb-prism"></span>
-        </div>
-      </div>
+    {%- macro profiles(region) -%}
+      {%- for link in social_links %}
+      <a class="profile-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+        {{ link.svg_data | replace('insta-icon-grad', region ~ '-insta-icon-grad') | safe }}
+        <span>{{ link.label }}</span>
+      </a>
+      {%- endfor %}
+    {%- endmacro %}
+    <header class="intro">
       <div class="container">
-        <div class="header-top flex-responsive">
-          {% if image_path %}
-            <div class="header-avatar-col">
-              <div class="header-avatar-wrap" role="button" tabindex="0" aria-label="Open profile photo in full view" title="Click to view full photo">
-                <div class="header-avatar-halo" aria-hidden="true"></div>
-                <div class="avatar-conic-ring" aria-hidden="true"></div>
-                <div class="avatar-glow-disc" aria-hidden="true"></div>
-                <img class="header-image"
-                     width="256"
-                     height="256"
-                     src="{{ image_path }}"
-                     alt="{{ name }} Profile Image"
-                     loading="eager"
-                     fetchpriority="high" />
-              </div>
-              <div class="avatar-meta-badge" title="Delhi Technological University • Class of 2026">
-                <svg class="avatar-meta-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                <span class="avatar-meta-text">DTU '26</span>
-              </div>
-            </div>
-          {% endif %}
-          <div class="header-info">
-            <div class="header-name-row">
-              <h1 class="header-title-gradient">{{ name }}</h1>
-              <span class="status-pill">
-                <span class="status-pill-dot"></span>
-                Open to opportunities
-              </span>
-            </div>
-            {% if label %}
-              <div class="header-prompt-row">
-                <span class="header-prompt-arrow" aria-hidden="true">❯</span>
-                <h2 class="header-label" id="typewriter-label">{{ label }}</h2>
-              </div>
-            {% endif %}
-            {% if contact.email or contact.phone or contact.location %}
-              <address class="header-contact-group">
-                <ul class="inline-list contact-list">
-                  {% if contact.location %}
-                    <li class="contact-pill location-tag">
-                      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 .5C5.1.5 2.75 2.85 2.75 5.75c0 3.94 5.25 9.75 5.25 9.75s5.25-5.81 5.25-9.75C13.25 2.85 10.9.5 8 .5Zm0 7.15a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></svg>
-                      <span>{{ contact.location }}</span>
-                    </li>
-                  {% endif %}
-                  {% if contact.email %}
-                    <li class="contact-pill email-tag">
-                      <a href="mailto:{{ contact.email }}" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
-                        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 4.5v7.75c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V4.5L8.414 9.086a.625.625 0 0 1-.828 0L1.5 4.5Zm12.72-1H1.78l6.22 4.665L14.22 3.5Z"/></svg>
-                        <span>{{ contact.email }}</span>
-                      </a>
-                    </li>
-                  {% endif %}
-                  {% if contact.phone %}
-                    <li class="contact-pill phone-tag">
-                      <a href="tel:{{ contact.phone | replace(' ', '') | replace('-', '') }}" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
-                        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.47 8.53a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328ZM1.884.518a2.178 2.178 0 0 1 3.26.202l2.308 1.794a2.178 2.178 0 0 1 .39 1.865l-.547 2.189a.245.245 0 0 0 .065.233l2.477 2.477a.245.245 0 0 0 .233.065l2.189-.547a2.178 2.178 0 0 1 1.865.39l1.794 2.308a2.178 2.178 0 0 1-.202 3.26l-1.034 1.034c-.84.84-2.028 1.146-3.072.78a19.068 19.068 0 0 1-7.172-4.526 19.066 19.066 0 0 1-4.526-7.172C.738 2.546 1.044 1.358 1.884.518Z"/></svg>
-                        <span>{{ contact.phone }}</span>
-                      </a>
-                    </li>
-                  {% endif %}
-                </ul>
-              </address>
-            {% endif %}
-            {% if social_links %}
-              <div class="header-social-group">
-                <ul class="inline-list social-list">
-                  {% for link in social_links %}
-                    <li>
-                      <a href="{{ link.url }}"
-                          target="_blank"
-                         rel="noopener noreferrer"
-                         aria-label="{{ link.label }}"
-                         class="link-with-icon social-pill-link">
-                        {% if link.svg_data %}{{ link.svg_data | safe }}{% endif %}
-                        <span>{{ link.label }}</span>
-                      </a>
-                    </li>
-                  {% endfor %}
-                </ul>
-              </div>
-            {% endif %}
-            {% if summary %}
-              <div class="header-summary">
-                <div class="header-summary-badge">
-                  <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4Zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10Z"/></svg>
-                  <span>About</span>
-                </div>
-                <p class="header-summary-text">{{ summary | safe }}</p>
-              </div>
-            {% endif %}
-            <div class="header-actions">
-              <a class="download-resume-button magnetic"
-                 href="{{ resume_path }}"
-                 download="{{ resume_download_name }}"
-                 id="resume-download-link">
-                <span>Download Resume</span>
-                <span class="btn-icon-wrap">
-                  <svg class="btn-icon btn-icon-download" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                  </svg>
-                  <svg class="btn-icon btn-icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                </span>
-              </a>
-              <a class="header-secondary-btn magnetic" href="#projects">
-                <span>View Projects</span>
-                <span class="btn-icon-wrap">
-                  <svg class="btn-icon btn-icon-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"/>
-                  </svg>
-                </span>
-              </a>
+        <nav aria-label="Main">
+          <a class="monogram" href="#top" aria-label="{{ name }} home">MM<span>.</span></a>
+          {% if work_experience %}<a href="#experience">Experience</a>{% endif %}
+          {% if projects %}<a href="#projects">Projects</a>{% endif %}
+          <a class="resume-link" href="{{ resume_path }}" download="{{ resume_download_name }}">Resume ↓</a>
+        </nav>
+        <div class="intro-layout">
+          <div class="intro-copy">
+            <div class="availability">Open to opportunities</div>
+            <h1>{{ name }}</h1>
+            <p class="role">{{ label }}</p>
+            <p class="pitch">{{ introduction }}</p>
+            <div class="intro-actions">
+              <a href="#projects">View projects <span aria-hidden="true">↘</span></a>
+              <a href="mailto:{{ contact.email }}">Get in touch</a>
             </div>
           </div>
+          {% if image_path %}
+          <button class="portrait" type="button" aria-label="View full photo of {{ name }}">
+            <img src="{{ image_path }}" alt="{{ name }}" fetchpriority="high">
+            <span>{{ contact.location }} <b>DTU ’26</b></span>
+          </button>
+          {%- endif %}
+        </div>
+        <div class="intro-links">
+          {{- profiles('header') }}
+          <a href="tel:{{ contact.phone | replace(' ', '') }}">{{ contact.phone }}</a>
+          <span class="email"><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></span>
         </div>
       </div>
     </header>
@@ -233,59 +127,59 @@
             </button>
           </div>
           {% if work_experience %}
-            <section id="experience" class="content-section">
+            <section id="experience" class="work-section">
               <h2 class="section-heading">
-                <span class="section-heading-pill">
-                  <svg class="heading-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M1.75 3.5A1.75 1.75 0 0 0 0 5.25v7.5C0 13.716.784 14.5 1.75 14.5h12.5A1.75 1.75 0 0 0 16 12.75v-7.5A1.75 1.75 0 0 0 14.25 3.5h-2.5V2.75A1.75 1.75 0 0 0 10 1H6a1.75 1.75 0 0 0-1.75 1.75v.75h-2.5Zm4-1a.25.25 0 0 1 .25-.25h4a.25.25 0 0 1 .25.25v.75h-4.5V2.5Zm-4.25 2.5h13c.138 0 .25.112.25.25v7.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25v-7.5c0-.138.112-.25.25-.25Z"/></svg>
+                <span class="section-label-pill">
+                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M4 6h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM2 11q10 5 20 0M12 12v3"/>
+                  </svg>
                   Work Experience
                 </span>
               </h2>
-              <div class="timeline-entries-list">
-                {% for job in work_experience %}
-                  <article class="timeline-entry">
-                    <div class="timeline-entry-header">
-                      <h3 class="timeline-role">
-                        {{ job.position }}
-                        <span class="timeline-at">at</span>
-                        {% if job.url %}
-                          <a href="{{ job.url }}" target="_blank" rel="noopener noreferrer" class="timeline-company">{{ job.company }}</a>
-                        {% else %}
-                          <span class="timeline-company">{{ job.company }}</span>
-                        {% endif %}
-                      </h3>
-                      {% if job.start_date and job.end_date %}
-                        <span class="timeline-date-badge">
-                          <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M4.75 0a.75.75 0 0 1 .75.75V2h5V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 0 1 4.75 0ZM2.5 6.5v7.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V6.5h-11Z"/></svg>
-                          {{ job.start_date }} - {{ job.end_date }}
-                        </span>
-                      {% endif %}
-                    </div>
-                    {% if job.summary %}<p class="timeline-summary">{{ job.summary }}</p>{% endif %}
-                    {% if job.highlights %}
-                      <ul class="timeline-highlights">
-                        {% for highlight in job.highlights %}<li>{{ highlight }}</li>{% endfor %}
-                      </ul>
-                    {% endif %}
-                  </article>
-                {% endfor %}
-              </div>
+              {%- for job in work_experience %}
+              <article class="work-panel job">
+                <div class="job-heading">
+                  {%- if job.logo %}<img class="job-mark" src="{{ job.logo }}" alt="" width="50" height="50">{% endif %}
+                  <div>
+                    <h3>{{ job.position }}</h3>
+                    {%- if job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener noreferrer">{{ job.company }} ↗</a>{% else %}{{ job.company }}{% endif %}
+                  </div>
+                  {%- if job.start_date and job.end_date %}<span class="job-period">{{ job.start_date }} – {{ job.end_date }}</span>{% endif %}
+                </div>
+                {%- if job.summary %}<p>{{ job.summary }}</p>{% endif %}
+                {%- if job.metrics %}
+                <div class="job-metrics">
+                  {%- for metric in job.metrics %}
+                  <div><strong>{{ metric.value }}</strong> {{ metric.label }}</div>
+                  {%- endfor %}
+                </div>
+                {%- endif %}
+                <ul>
+                  {%- for highlight in job.highlights[job.metrics|length:] %}
+                  <li>{{ highlight }}</li>
+                  {%- endfor %}
+                </ul>
+              </article>
+              {%- endfor %}
             </section>
-          {% endif %}
-
-          {% if projects %}
+          {%- endif %}
+          {%- if projects %}
             <section id="projects" class="content-section">
               <h2 class="section-heading">
-                <span class="section-heading-pill">
-                  <svg class="heading-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25H1.75ZM3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v3A1.5 1.5 0 0 1 11.5 9h-7A1.5 1.5 0 0 1 3 7.5v-3Zm1.5 0v3a0 0 0 0 0 0 0h7a0 0 0 0 0 0 0v-3a0 0 0 0 0 0 0h-7a0 0 0 0 0 0 0Z"/></svg>
+                <span class="section-label-pill">
+                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 11l-2.5 2.5L9 16m6-5 2.5 2.5L15 16"/>
+                  </svg>
                   Featured Projects
                 </span>
               </h2>
+              <div class="projects-frame">
               <div class="project-carousel">
                 <div class="project-carousel-track" id="project-carousel-track" tabindex="0" aria-label="Featured projects, scroll to browse">
-              {% for project in projects %}
+              {%- for project in projects %}
                 <div class="project-card-slot">
                 <button class="project-card" type="button" data-project-index="{{ loop.index0 }}" aria-haspopup="dialog" aria-label="View details for {{ project.card_title or project.title }}">
-                  {% if project.images %}
+                  {%- if project.images %}
                     <div class="project-card-thumb">
                       <span class="project-card-badge" aria-hidden="true">
                         <span class="project-card-badge-dot"></span>
@@ -293,40 +187,40 @@
                       </span>
                       <img src="{{ project.images[0].img_path }}" alt="" loading="lazy" decoding="async">
                     </div>
-                  {% endif %}
+                  {%- endif %}
                   <div class="project-card-body">
                     <h3 class="project-card-title">{{ project.card_title or project.title }}</h3>
-                    {% if project.summary %}<p class="project-card-teaser">{{ project.summary }}</p>{% endif %}
-                    {% if project.tech_stack %}
-                      {% if project.tech_stack|length > 4 %}
+                    {%- if project.summary %}<p class="project-card-teaser">{{ project.overview or project.summary }}{% if project.result %} {{ project.result }}{% endif %}</p>{% endif %}
+                    {%- if project.tech_stack %}
+                      {%- if project.tech_stack|length > 4 %}
                         <ul class="tech-stack-list project-card-chips project-card-chips--collapsed">
-                          {% for tech in project.tech_stack[:4] %}
+                          {%- for tech in project.tech_stack[:4] %}
                             <li class="tech-chip tech-chip--{{ tech | lower | replace(' ', '-') | replace('/', '-') }}">{{ tech }}</li>
-                          {% endfor %}
+                          {%- endfor %}
                           <li class="tech-chip tech-chip-more">+{{ project.tech_stack|length - 4 }}</li>
                         </ul>
-                      {% else %}
+                      {%- else %}
                         <ul class="tech-stack-list project-card-chips project-card-chips--collapsed">
-                          {% for tech in project.tech_stack %}
+                          {%- for tech in project.tech_stack %}
                             <li class="tech-chip tech-chip--{{ tech | lower | replace(' ', '-') | replace('/', '-') }}">{{ tech }}</li>
-                          {% endfor %}
+                          {%- endfor %}
                         </ul>
-                      {% endif %}
+                      {%- endif %}
                       <ul class="tech-stack-list project-card-chips project-card-chips--expanded">
-                        {% for tech in project.tech_stack %}
+                        {%- for tech in project.tech_stack %}
                           <li class="tech-chip tech-chip--{{ tech | lower | replace(' ', '-') | replace('/', '-') }}">{{ tech }}</li>
-                        {% endfor %}
+                        {%- endfor %}
                       </ul>
-                    {% endif %}
+                    {%- endif %}
 
                     <div class="project-card-more" aria-hidden="true">
-                      <span>More info</span>
+                      <span>View details</span>
                       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8.53 10.97a.75.75 0 0 1-1.06 0L3.22 6.78a.75.75 0 0 1 1.06-1.06L8 9.44l3.72-3.72a.75.75 0 1 1 1.06 1.06L8.53 10.97Z"/></svg>
                     </div>
                   </div>
                 </button>
                 </div>
-              {% endfor %}
+              {%- endfor %}
                 </div>
               </div>
               <div class="carousel-controls">
@@ -334,9 +228,9 @@
                   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L6.56 8.5l4.22 4.22a.75.75 0 1 1-1.06 1.06L4.94 9.03a.75.75 0 0 1 0-1.06l4.78-4.78a.75.75 0 0 1 1.06 0Z"/></svg>
                 </button>
                 <div class="carousel-dots" id="project-carousel-dots" role="tablist" aria-label="Select featured project">
-                  {% for project in projects %}
+                  {%- for project in projects %}
                     <button class="carousel-dot{% if loop.first %} is-active{% endif %}" type="button" role="tab" aria-label="Go to {{ project.card_title or project.title }}" aria-selected="{% if loop.first %}true{% else %}false{% endif %}"></button>
-                  {% endfor %}
+                  {%- endfor %}
                 </div>
                 <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Next project">
                   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.22 3.22a.75.75 0 0 1 1.06 0l4.78 4.78a.75.75 0 0 1 0 1.06l-4.78 4.78a.75.75 0 0 1-1.06-1.06L9.44 8.5 5.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
@@ -360,54 +254,62 @@
                   </div>
                 </button>
               {% endif %}
+              </div>
             </section>
           {% endif %}
 
           {% if volunteer_experience %}
-            <section id="volunteer" class="content-section">
+            <section id="volunteer" class="work-section">
               <h2 class="section-heading">
-                <span class="section-heading-pill">
-                  <svg class="heading-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="m8 14.25.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.75 1a5.002 5.002 0 0 1 3.25 1.184A5.002 5.002 0 0 1 11.25 1C13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.08 22.08 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004L8 14.25Zm0-1.445c.433-.285.83-.585 1.2-.897C10.875 10.457 12.5 8.35 12.5 5.5c0-1.748-1.327-3-3.25-3a3.5 3.5 0 0 0-2.6 1.166l-.65.733-.65-.733A3.5 3.5 0 0 0 2.75 2.5C.827 2.5-.5 3.752-.5 5.5c0 2.85 1.625 4.957 3.3 6.408.37.312.767.612 1.2.897L8 12.805Z"/></svg>
+                <span class="section-label-pill">
+                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7Z M9 12h6m-3-3v6"/>
+                  </svg>
                   Volunteer Experience
                 </span>
               </h2>
-              <div class="timeline-entries-list">
-                {% for vol in volunteer_experience %}
-                  <article class="timeline-entry">
-                    <div class="timeline-entry-header">
-                      <h3 class="timeline-role">
-                        {{ vol.position }}
-                        <span class="timeline-at">at</span>
-                        {% if vol.url %}
-                          <a href="{{ vol.url }}" target="_blank" rel="noopener noreferrer" class="timeline-company">{{ vol.organization }}</a>
-                        {% else %}
-                          <span class="timeline-company">{{ vol.organization }}</span>
-                        {% endif %}
-                      </h3>
-                      {% if vol.start_date and vol.end_date %}
-                        <span class="timeline-date-badge">
-                          <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M4.75 0a.75.75 0 0 1 .75.75V2h5V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 0 1 4.75 0ZM2.5 6.5v7.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V6.5h-11Z"/></svg>
-                          {{ vol.start_date }} - {{ vol.end_date }}
-                        </span>
-                      {% endif %}
-                    </div>
-                    {% if vol.summary %}<p class="timeline-summary">{{ vol.summary }}</p>{% endif %}
-                    {% if vol.highlights %}
-                      <ul class="timeline-highlights">
-                        {% for highlight in vol.highlights %}<li>{{ highlight }}</li>{% endfor %}
-                      </ul>
-                    {% endif %}
-                  </article>
-                {% endfor %}
-              </div>
+              {%- for vol in volunteer_experience %}
+              <article class="work-panel job">
+                <div class="job-heading">
+                  <svg class="job-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    {%- if vol.position == 'Educator' %}
+                    <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+                    <path d="M5 9q2-.6 4 .3M5 13q2-.6 4 .3M15 9.3q2-.9 4-.3M15 13.3q2-.9 4-.3"/>
+                    {%- else %}
+                    <circle cx="9" cy="8" r="3.5"/>
+                    <path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 4 6"/>
+                    {%- endif %}
+                  </svg>
+                  <div>
+                    <h3>{{ vol.position }}</h3>
+                    {%- if vol.url %}<a href="{{ vol.url }}" target="_blank" rel="noopener noreferrer">{{ vol.organization }} ↗</a>{% else %}{{ vol.organization }}{% endif %}
+                  </div>
+                  {%- if vol.start_date and vol.end_date %}<span class="job-period">{{ vol.start_date }} – {{ vol.end_date }}</span>{% endif %}
+                  {%- if vol.impact %}
+                  <div class="volunteer-impact"><strong>{{ vol.impact.value }}</strong> {{ vol.impact.label }}</div>
+                  {%- endif %}
+                </div>
+                {%- if vol.summary %}<p>{{ vol.summary }}</p>{% endif %}
+                {%- set details = vol.highlights[1:] if vol.impact else vol.highlights %}
+                {%- if details %}
+                <ul>
+                  {%- for detail in details %}
+                  <li>{{ detail }}</li>
+                  {%- endfor %}
+                </ul>
+                {%- endif %}
+              </article>
+              {%- endfor %}
             </section>
           {% endif %}
 
           {% if references %}
             <section id="references" class="content-section">
               <h2 class="section-heading">
-                <span class="section-heading-pill">
-                  <svg class="heading-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M0 2.5A2.5 2.5 0 0 1 2.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-11h-8a1 1 0 0 0-1 1V14h1.75a.75.75 0 0 1 0 1.5H2.5A1.5 1.5 0 0 1 1 14V2.5ZM6.75 4a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5h-3.5ZM6 7.75A.75.75 0 0 1 6.75 7h3.5a.75.75 0 0 1 0 1.5h-3.5A.75.75 0 0 1 6 7.75Z"/></svg>
+                <span class="section-label-pill">
+                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V4ZM8 9h9m-9 4h6"/>
+                  </svg>
                   References
                 </span>
               </h2>
@@ -431,13 +333,7 @@
           <div class="sidebar-drawer-header">
             <div class="sidebar-drawer-drag-pill" aria-hidden="true"></div>
             <div class="sidebar-drawer-header-content">
-              <div class="sidebar-drawer-title-group">
-                <div class="sidebar-drawer-eyebrow">
-                  <span class="eyebrow-dot"></span>
-                  <span>Profile Overview</span>
-                </div>
-                <h3 class="sidebar-drawer-title">Education &amp; Skills</h3>
-              </div>
+              <h2 class="sidebar-drawer-title">Profile overview</h2>
               <button type="button" class="sidebar-drawer-close" id="sidebar-drawer-close" aria-label="Close sidebar drawer">
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
               </button>
@@ -446,7 +342,9 @@
           {% if education %}
             <section id="education" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 1.75a.75.75 0 0 1 .37.1l6.25 3.5a.75.75 0 0 1 0 1.3l-6.25 3.5a.75.75 0 0 1-.74 0l-6.25-3.5a.75.75 0 0 1 0-1.3l6.25-3.5a.75.75 0 0 1 .37-.1ZM3.069 6 8 8.761 12.931 6 8 3.239 3.069 6ZM2 8.5a.75.75 0 0 1 .75.75v2.484l5 2.632a.75.75 0 0 0 .5 0l5-2.632V9.25a.75.75 0 0 1 1.5 0v2.968a.75.75 0 0 1-.395.66l-5.75 3.026a.75.75 0 0 1-.71 0l-5.75-3.026A.75.75 0 0 1 2 12.218V9.25A.75.75 0 0 1 2 8.5Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 9 12 4 22 9 12 14Z M6 11v6q6 5 12 0v-6M22 9v7"/>
+                </svg>
                 Education
               </h2>
               {% for edu in education %}
@@ -477,48 +375,29 @@
                       {% endif %}
                     </div>
                   </div>
-                  {% if edu.degrees %}
-                    <div class="education-degrees-list">
-                      {% for deg in edu.degrees %}
-                        <div class="education-degree-tag">
-                          <svg class="education-degree-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 1.75a.75.75 0 0 1 .37.1l6.25 3.5a.75.75 0 0 1 0 1.3l-6.25 3.5a.75.75 0 0 1-.74 0l-6.25-3.5a.75.75 0 0 1 0-1.3l6.25-3.5a.75.75 0 0 1 .37-.1ZM3.069 6 8 8.761 12.931 6 8 3.239 3.069 6ZM2 8.5a.75.75 0 0 1 .75.75v2.484l5 2.632a.75.75 0 0 0 .5 0l5-2.632V9.25a.75.75 0 0 1 1.5 0v2.968a.75.75 0 0 1-.395.66l-5.75 3.026a.75.75 0 0 1-.71 0l-5.75-3.026A.75.75 0 0 1 2 12.218V9.25A.75.75 0 0 1 2 8.5Z"/></svg>
-                          <span>{{ deg }}</span>
-                        </div>
-                      {% endfor %}
-                    </div>
-                  {% endif %}
-                  {% if edu.honors %}
-                    <div class="education-honors-list">
-                      {% for hon in edu.honors %}
-                        <div class="education-honor-tag">
-                          <svg class="education-honor-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
-                          <span>{{ hon }}</span>
-                        </div>
-                      {% endfor %}
-                    </div>
-                  {% endif %}
-                  {% if edu.gpa_major or edu.gpa_cumulative or edu.graduation_date %}
-                    <div class="education-meta-chips">
-                      {% if edu.gpa_cumulative %}
-                        <span class="education-meta-chip education-meta-chip--gpa">
-                          <svg class="education-meta-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M2.5 1.75a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-1.5 0V2.5a.75.75 0 0 1 .75-.75Zm4 4a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-1.5 0v-6.5a.75.75 0 0 1 .75-.75Zm4 2.5a.75.75 0 0 1 .75.75v4a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm4-4a.75.75 0 0 1 .75.75v8a.75.75 0 0 1-1.5 0v-8a.75.75 0 0 1 .75-.75Z"/></svg>
-                          <span>CGPA: <strong>{{ edu.gpa_cumulative }}</strong></span>
-                        </span>
-                      {% endif %}
-                      {% if edu.gpa_major %}
-                        <span class="education-meta-chip education-meta-chip--gpa">
-                          <svg class="education-meta-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M2.5 1.75a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-1.5 0V2.5a.75.75 0 0 1 .75-.75Zm4 4a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-1.5 0v-6.5a.75.75 0 0 1 .75-.75Zm4 2.5a.75.75 0 0 1 .75.75v4a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm4-4a.75.75 0 0 1 .75.75v8a.75.75 0 0 1-1.5 0v-8a.75.75 0 0 1 .75-.75Z"/></svg>
-                          <span>Major GPA: <strong>{{ edu.gpa_major }}</strong></span>
-                        </span>
-                      {% endif %}
-                      {% if edu.graduation_date %}
-                        <span class="education-meta-chip education-meta-chip--date">
-                          <svg class="education-meta-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4.75 0a.75.75 0 0 1 .75.75V2h5V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 0 1 4.75 0ZM2.5 6.5v7.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V6.5h-11Z"/></svg>
-                          <span>Class of <strong>{{ edu.graduation_date }}</strong></span>
-                        </span>
-                      {% endif %}
-                    </div>
-                  {% endif %}
+                  {%- if edu.degrees %}
+                  <ul class="education-degrees">
+                    {%- for degree in edu.degrees %}
+                    <li>{{ degree }}</li>
+                    {%- endfor %}
+                  </ul>
+                  {%- endif %}
+                  {%- for honor in edu.honors %}
+                  <p class="education-honor">{{ honor }}</p>
+                  {%- endfor %}
+                  {%- if edu.gpa_major or edu.gpa_cumulative or edu.graduation_date %}
+                  <dl class="education-facts">
+                    {%- if edu.gpa_cumulative %}
+                    <div><dt>CGPA</dt><dd>{{ edu.gpa_cumulative }}</dd></div>
+                    {%- endif %}
+                    {%- if edu.gpa_major %}
+                    <div><dt>Major GPA</dt><dd>{{ edu.gpa_major }}</dd></div>
+                    {%- endif %}
+                    {%- if edu.graduation_date %}
+                    <div><dt>Class of</dt><dd>{{ edu.graduation_date }}</dd></div>
+                    {%- endif %}
+                  </dl>
+                  {%- endif %}
                 </section>
               {% endfor %}
             </section>
@@ -527,25 +406,26 @@
           {% if skills %}
             <section id="skills" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L13.94 8l-3.72-3.72a.75.75 0 0 1 1.06-1.06Zm-6.56 0a.75.75 0 0 1 0 1.06L1.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06L.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Zm3.78.28a.75.75 0 0 1 .53.92l-2 7a.75.75 0 0 1-1.44-.44l2-7a.75.75 0 0 1 .91-.48Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+                </svg>
                 Skills
               </h2>
-              <ul class="unstyled-list skill-list">
+              <ul class="unstyled-list skill-list" tabindex="0" aria-label="Skill proficiency">
                 {% for skill in skills %}
                   <li class="skill-item">
                     <div class="skill-header">
-                      <h3 class="skill-name">{{ skill.name }}</h3>
-                      <span class="skill-badge">{{ skill.proficiency_label }} <span class="skill-percent">· {{ skill.proficiency }}%</span></span>
+                      <h3 class="skill-name{% if skill.name|length > 22 %} skill-name-long{% endif %}">{{ skill.name }}</h3>
+                      <span class="skill-badge">{{ skill.proficiency_label }} <span class="skill-percent">{{ skill.proficiency }}%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: {{ skill.proficiency }}%"
                            role="meter"
+                           aria-label="{{ skill.name }}"
                            aria-valuenow="{{ skill.proficiency }}"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 {% endfor %}
@@ -556,7 +436,9 @@
           {% if languages %}
             <section id="languages" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0ZM5.78 8.75a9.64 9.64 0 0 0 1.363 4.177c-2.098-.59-3.743-2.18-4.329-4.177H5.78Zm-2.966-1.5a7.025 7.025 0 0 1 4.33-4.177 9.64 9.64 0 0 0-1.364 4.177H2.814Zm4.466 0c.12-1.464.53-2.83 1.178-3.925a6.52 6.52 0 0 1 1.178 3.925H7.28Zm0 1.5h3.888a6.52 6.52 0 0 1-1.178 3.925 9.17 9.17 0 0 1-1.178-3.925Zm4.39-1.5h2.966c-.586-1.997-2.231-3.587-4.33-4.177.585 1.258.98 2.668 1.364 4.177Zm2.966 1.5H11.67a9.64 9.64 0 0 1-1.363 4.177c2.099-.59 3.744-2.18 4.33-4.177Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 5h12M8 2v3m3 0q-1 8-9 12M5 9q2 4 6 6m1 6 5-12 5 12m-8-4h6"/>
+                </svg>
                 Languages
               </h2>
               <div class="languages-grid">
@@ -572,14 +454,19 @@
           {% if achievements %}
             <section id="achievements" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3.75 2h8.5a.75.75 0 0 1 .75.75v1.5a3.75 3.75 0 0 1-3.25 3.715v1.285h1.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-.75.75h-6.5a.75.75 0 0 1-.75-.75v-1.5a.75.75 0 0 1 .75-.75h1.5V8.215A3.75 3.75 0 0 1 3 4.25v-1.5A.75.75 0 0 1 3.75 2Zm7.5 1.5H4.75v.75a2.25 2.25 0 0 0 2.25 2.25h2a2.25 2.25 0 0 0 2.25-2.25V3.5ZM1.5 4.25a2.75 2.75 0 0 1 1.75-2.559v1.64A1.25 1.25 0 0 0 2.75 4.5v.25c0 .602.215 1.155.575 1.585L2.1 7.214A2.75 2.75 0 0 1 1.5 4.75v-.5Zm13 0v.5a2.75 2.75 0 0 1-.6 1.714l-1.225-.879c.36-.43.575-.983.575-1.585V4.5a1.25 1.25 0 0 0-.5-1.169V1.691A2.75 2.75 0 0 1 14.5 4.25Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v6m-5 0h10"/>
+                </svg>
                 Achievements
               </h2>
               <div class="achievement-compact-list">
                 {% for achievement in achievements %}
                   <div class="achievement-compact-item">
                     <h3 class="achievement-compact-title">
-                      <span class="achievement-accent-dot"></span>
+                      <svg class="achievement-mark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="9" r="6.5"/>
+                        <path d="m8 14-1.5 8 5.5-3 5.5 3-1.5-8M9.5 9l1.7 1.7 3.3-3.4"/>
+                      </svg>
                       {{ achievement.name }}
                     </h3>
                     {% if achievement.summary %}<p class="achievement-compact-summary">{{ achievement.summary }}</p>{% endif %}
@@ -592,7 +479,9 @@
           {% if interests %}
             <section id="hobbies" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7.53 1.282a.5.5 0 0 1 .94 0l.965 2.894a4.5 4.5 0 0 0 2.889 2.889l2.894.965a.5.5 0 0 1 0 .94l-2.894.965a4.5 4.5 0 0 0-2.889 2.889l-.965 2.894a.5.5 0 0 1-.94 0l-.965-2.894a4.5 4.5 0 0 0-2.889-2.889l-2.894-.965a.5.5 0 0 1 0-.94l2.894-.965a4.5 4.5 0 0 0 2.889-2.889l.965-2.894Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9ZM19 2v5m-2.5-2.5h5M5 17v4m-2-2h4"/>
+                </svg>
                 Hobbies
               </h2>
               <div class="hobby-card-wrapper">
@@ -632,7 +521,7 @@
                         <h3 class="hobby-title">{{ interest.name }}</h3>
                         {% if interest.summary %}
                           <p class="hobby-summary">{{ interest.summary }}</p>
-                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for {{ interest.name }}">Read more...</button>
+                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for {{ interest.name }}" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
                         {% endif %}
                       </div>
                       {% if interest.summary %}
@@ -641,13 +530,9 @@
                             <button type="button" class="hobby-overlay-close-btn" aria-label="Close {{ interest.name }} description">
                               <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                             </button>
-                            <div class="hobby-overlay-badge">
-                              <span class="hobby-overlay-badge-dot"></span>
-                              <span>{{ interest.name }}</span>
-                            </div>
-                          </div>
-                          <div class="hobby-overlay-frame">
                             <h4 class="hobby-overlay-title">{{ interest.name }}</h4>
+                          </div>
+                          <div class="hobby-overlay-frame" tabindex="0">
                             <p class="hobby-overlay-text">{{ interest.summary }}</p>
                           </div>
                         </div>
@@ -672,43 +557,24 @@
       <span class="fab-arrow" aria-hidden="true">❯</span>
     </button>
 
-    <footer class="page-footer">
-      <div class="page-footer__backdrop" aria-hidden="true">
-        <div class="page-footer__grid"></div>
-        <div class="page-footer__grid-highlight"></div>
-        <div class="page-footer__nodes"></div>
-        <div class="page-footer__nodes-highlight"></div>
-        <div class="page-footer__spotlight"></div>
-        <div class="page-footer__aurora">
-          <span class="footer-orb orb-azure"></span>
-          <span class="footer-orb orb-indigo"></span>
+    <footer class="page-footer" id="contact">
+      <div class="container">
+        <div class="footer-layout">
+          <div class="footer-contact">
+            <h2>Let’s connect</h2>
+            <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+          </div>
+          <nav aria-label="Social profiles">{{ profiles('footer') }}</nav>
         </div>
-      </div>
-      <div class="container footer-content">
-        <p class="footer-tagline">Let's connect and build something together</p>
-        {% if social_links %}
-          <ul class="footer-social-list">
-            {% for link in social_links %}
-              <li>
-                <a href="{{ link.url }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="{{ link.label }}"
-                   title="{{ link.label }}"
-                   class="footer-social-icon-btn">
-                  {% if link.svg_data %}
-                    {{ link.svg_data | safe }}
-                  {% elif link.svg_path %}
-                    <img src="{{ link.svg_path }}" alt="" width="17" height="17">
-                  {% endif %}
-                </a>
-              </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-        <div class="footer-bottom-row">
-          <p class="footer-copyright">&copy; {{ current_year }} {{ name }}. All rights reserved.</p>
-          <p class="footer-attribution">Built with Python &amp; Jinja2 &bull; Hosted on GitHub Pages</p>
+        <div class="footer-signature">
+          <a href="#top" aria-label="Back to top">MM<span>.</span></a>
+          <span>&copy; {{ current_year }} {{ name }}</span>
+          <nav aria-label="Footer">
+            {% if work_experience %}<a href="#experience">Experience</a>{% endif %}
+            {% if projects %}<a href="#projects">Projects</a>{% endif %}
+            <a href="{{ resume_path }}" download="{{ resume_download_name }}">Resume ↓</a>
+          </nav>
+          <small>Built with Python &amp; Jinja2 &bull; Hosted on GitHub Pages</small>
         </div>
       </div>
     </footer>
@@ -736,44 +602,29 @@
               {% endfor %}
               <div class="project-modal-panel{% if loop.first %} is-active{% endif %}">
                 <header class="project-modal-header">
-                  <div class="project-modal-eyebrow-badge">
-                    <span class="eyebrow-dot"></span>
-                    <span>Project {{ loop.index }} of {{ projects|length }}</span>
-                  </div>
-                  <h3>{{ project.title }}</h3>
-                  {% if project.tech_stack %}
-                    <ul class="tech-stack-list">
-                      {% for tech in project.tech_stack %}
-                        <li class="tech-chip tech-chip--{{ tech | lower | replace(' ', '-') | replace('/', '-') }}">{{ tech }}</li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
+                  <div class="project-position">Project {{ loop.index }} of {{ projects|length }}</div>
+                  <h3 id="project-name-{{ loop.index0 }}">{{ project.card_title or project.title }}</h3>
+                  {%- if project.card_title and ' — ' in project.title %}
+                  <p>{{ project.title.split(' — ', 1)[1] }}</p>
+                  {%- endif %}
                 </header>
-                <div class="project-modal-content">
-                  {% if project.summary %}<p class="project-modal-summary">{{ project.summary }}</p>{% endif %}
-                  {% if project.highlights %}
-                    <div class="project-modal-section-title">
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm.75 4.75v5.5a.75.75 0 0 1-1.5 0v-5.5a.75.75 0 0 1 1.5 0ZM8 4a.875.875 0 1 1 0 1.75A.875.875 0 0 1 8 4Z"/></svg>
-                      Key Highlights & Architecture
+                <div class="project-modal-content" tabindex="0" role="region" aria-label="Project details">
+                  <div class="project-intro">
+                    <div class="project-brief">
+                      <h4>Overview</h4>
+                      <p class="project-modal-summary">{{ project.overview or project.summary }}</p>
+                      {%- if project.tech_stack %}
+                      <h4>Tech stack</h4>
+                      <ul class="tech-stack-list" aria-label="Technology stack">
+                        {%- for tech in project.tech_stack %}
+                        <li class="tech-chip tech-chip--{{ tech | lower | replace(' ', '-') | replace('/', '-') }}">{{ tech }}</li>
+                        {%- endfor %}
+                      </ul>
+                      {%- endif %}
                     </div>
-                    <ul class="project-modal-highlights">
-                      {% for highlight in project.highlights %}
-                        {% if not highlight.startswith('GitHub Repository: ') %}
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>{{ highlight }}</span>
-                          </li>
-                        {% endif %}
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
-                  {% if project.images %}
-                    <div class="project-modal-section-title">
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M1.75 2.5h12.5a.25.25 0 0 1 .25.25v10.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V2.75a.25.25 0 0 1 .25-.25ZM0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75Zm4.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM1.5 12.28 4.5 8.5l3.25 4.06 2.5-3.13 2.75 2.85v1.22H1.5v-1.22Z"/></svg>
-                      Preview & Interface
-                    </div>
-                    <div class="gallery main-gallery project-modal-gallery">
-                      {% for img in project.images %}
+                  {%- if project.images %}
+                    <div class="main-gallery project-modal-gallery">
+                      {%- for img in project.images %}
                         <figure>
                           <div class="browser-chrome">
                             <div class="browser-chrome-left">
@@ -782,22 +633,14 @@
                                 <span class="browser-chrome-dot browser-chrome-dot-yellow"></span>
                                 <span class="browser-chrome-dot browser-chrome-dot-green"></span>
                               </div>
-                              <div class="browser-chrome-nav" aria-hidden="true">
-                                <span class="browser-nav-arrow">&lsaquo;</span>
-                                <span class="browser-nav-arrow">&rsaquo;</span>
-                              </div>
                             </div>
-                            <div class="browser-chrome-address">
-                              <svg class="browser-lock-icon" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4V4Zm1.5 2h5V4a2.5 2.5 0 0 0-5 0v2Z"/></svg>
-                              <span class="browser-protocol">https://</span>
-                              <span class="browser-domain">{{ project.url | replace('https://', '') | replace('http://', '') | trim('/') if project.url else (img.caption if img.caption else project.title) }}</span>
-                            </div>
+                            <span class="preview-caption">{{ img.caption or project.card_title }}</span>
                             <div class="browser-chrome-actions">
-                              {% if project.url and not is_github_url %}
+                              {%- if project.url and not is_github_url %}
                                 <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" class="browser-chrome-btn browser-chrome-link" aria-label="Open live site in new tab" title="Open live site in new tab">
                                   <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5H4.5v8.5h8.5V9.75a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.75 15h-9A1.75 1.75 0 0 1 2 13.25v-9A1.75 1.75 0 0 1 3.75 2Zm6.5 0a.75.75 0 0 1 .75-.75h4.25a.75.75 0 0 1 .75.75v4.25a.75.75 0 0 1-1.5 0V3.56l-5.72 5.72a.75.75 0 0 1-1.06-1.06l5.72-5.72h-2.69a.75.75 0 0 1-.75-.75Z"/></svg>
                                 </a>
-                              {% endif %}
+                              {%- endif %}
                               <button type="button" class="browser-chrome-btn browser-chrome-expand" aria-label="Expand preview image" title="Click to view full resolution">
                                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
                               </button>
@@ -813,13 +656,29 @@
                               <span>Click to enlarge</span>
                             </div>
                           </div>
-                          {% if img.caption %}
-                            <figcaption class="project-modal-figcaption">{{ img.caption }}</figcaption>
-                          {% endif %}
                         </figure>
-                      {% endfor %}
+                      {%- endfor %}
                     </div>
-                  {% endif %}
+                  {%- endif %}
+                    {%- if project.result %}
+                    <p class="project-outcome">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+                      </svg>
+                      {{ project.result }}
+                    </p>
+                    {%- endif %}
+                  </div>
+                  {%- for highlight in project.highlights if not highlight.startswith('GitHub Repository: ') %}
+                    {%- set topic = (project.topics or {}).get(loop.index|string) %}
+                    {%- if topic or loop.first %}
+                      {%- if not loop.first %}</ul>{% endif %}
+                      <h4 class="project-modal-section-title">{{ topic or 'Engineering highlights' }}</h4>
+                      <ul class="project-modal-highlights">
+                    {%- endif %}
+                    <li>{{ highlight }}</li>
+                    {%- if loop.last %}</ul>{% endif %}
+                  {%- endfor %}
                 </div>
                 <footer class="project-modal-footer">
                   <div class="project-modal-footer-nav">
@@ -841,7 +700,7 @@
                            rel="noopener noreferrer"
                            aria-label="View live demo of {{ project.title }}">
                           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
-                          Live Demo
+                          Live demo
                         </a>
                       {% endif %}
                       {% if github_url.value %}
@@ -851,7 +710,7 @@
                            rel="noopener noreferrer"
                            aria-label="View {{ project.title }} on GitHub">
                           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-                          GitHub Repo
+                          GitHub
                         </a>
                       {% elif is_github_url %}
                         <a class="project-cta project-cta-github magnetic"
@@ -860,7 +719,7 @@
                            rel="noopener noreferrer"
                            aria-label="View {{ project.title }} on GitHub">
                           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-                          GitHub Repo
+                          GitHub
                         </a>
                       {% endif %}
                     </div>
@@ -880,14 +739,11 @@
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
           <header class="other-projects-modal-header">
-            <div class="other-projects-eyebrow">
-              <span class="eyebrow-dot"></span>
-              <span>Project Directory</span>
-            </div>
-            <h3>Other Projects Archive</h3>
-            <p class="other-projects-modal-subtitle">A collection of machine learning APIs, NLP systems, and analytical applications.</p>
+            <div class="project-position">Project archive</div>
+            <h3>Other Projects</h3>
+            <p>Machine learning APIs, recommendations, and predictive models.</p>
           </header>
-          <div class="other-projects-modal-body" id="other-projects-modal-body">
+          <div class="other-projects-modal-body" id="other-projects-modal-body" tabindex="0" role="region" aria-label="Project list">
             <div class="other-projects-grid">
               {% for project in other_projects %}
                 {% set github_url = namespace(value=None) %}
@@ -899,7 +755,7 @@
                 {% endfor %}
                 <article class="other-project-card">
                   <div class="other-project-card-header">
-                    <h4>{{ project.title }}</h4>
+                    <h4><span aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>{{ project.title }}</h4>
                     {% if project.tech_stack %}
                       <ul class="tech-stack-list other-project-tech-list">
                         {% for tech in project.tech_stack %}
@@ -932,7 +788,7 @@
                            rel="noopener noreferrer"
                            aria-label="View live demo of {{ project.title }}">
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
-                          <span>Live Demo</span>
+                          <span>Live demo</span>
                         </a>
                       {% endif %}
                       {% if github_url.value %}
@@ -963,7 +819,7 @@
           <footer class="other-projects-modal-footer">
             <div class="other-projects-footer-info">
               <span class="footer-info-dot"></span>
-              <span class="other-projects-total-count">{{ other_projects|length }} Projects in Archive</span>
+              <span class="other-projects-total-count">{{ other_projects|length }} projects</span>
             </div>
             <a class="other-projects-github-profile-btn"
                href="https://github.com/Maddy-MM?tab=repositories"
@@ -971,7 +827,7 @@
                rel="noopener noreferrer"
                aria-label="View more repositories on GitHub">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-              <span>Explore All Repositories on GitHub</span>
+              <span>All GitHub repositories</span>
               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
             </a>
           </footer>

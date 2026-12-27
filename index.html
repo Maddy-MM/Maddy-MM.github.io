@@ -8,7 +8,7 @@
     <link rel="manifest" href="/site.webmanifest" />
 
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Site Info -->
     <title>Madhav Makwana - Portfolio</title>
@@ -49,18 +49,7 @@
     <!-- Set a theme color that matches your website's primary color -->
     <meta name="theme-color" content="#fafafa">
 
-    <!-- Favicon for all browsers -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-
-    <!-- Apple touch icon for iOS devices -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/icon.png">
-
-    <!-- Web app manifest for Progressive Web Apps -->
-    <link rel="manifest" href="/site.webmanifest">
-
-    <!-- Content Security Policy: Uncomment to enhance security by restricting where content can be loaded from (useful for preventing certain attacks like XSS). Update if adding external sources (e.g., Google Fonts, Bootstrap CDN, analytics, etc). -->
-    <!-- <meta http-equiv="Content-Security-Policy" content=" default-src 'self'; script-src 'self' code.jquery.com; style-src 'self' fonts.googleapis.com; font-src fonts.gstatic.com; img-src 'self' images.examplecdn.com; "> -->
+    <link rel="stylesheet" href="css/intro.css">
   </head>
 
   <body id="top">
@@ -68,7 +57,7 @@
       <div class="container sticky-bar-inner">
         <div class="sticky-bar-identity">
           <span class="sticky-bar-name">Madhav Makwana</span>
-          <span class="sticky-bar-tagline" id="sticky-typewriter"></span>
+          <span class="sticky-bar-tagline">Backend Engineer &amp; AI Developer</span>
         </div>
         <a class="sticky-bar-resume" href="resume/Madhav_Makwana_DTU26.pdf" download="Madhav_Makwana_DTU26.pdf">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14H2.75Zm4.47-3.28a.75.75 0 0 0 1.06 0l3-3a.75.75 0 1 0-1.06-1.06l-1.72 1.72V1.75a.75.75 0 0 0-1.5 0v6.63L5.28 6.66a.75.75 0 0 0-1.06 1.06l3 3Z"/></svg>
@@ -76,96 +65,34 @@
         </a>
       </div>
     </nav>
-    <header class="page-header">
-      <div class="page-header__backdrop" aria-hidden="true">
-        <div class="page-header__grid"></div>
-        <div class="page-header__grid-highlight"></div>
-        <div class="page-header__nodes"></div>
-        <div class="page-header__nodes-highlight"></div>
-        <div class="page-header__spotlight"></div>
-        <div class="page-header__beam"></div>
-        <div class="page-header__aurora">
-          <span class="aurora-orb orb-azure"></span>
-          <span class="aurora-orb orb-indigo"></span>
-          <span class="aurora-orb orb-teal"></span>
-          <span class="aurora-orb orb-prism"></span>
-        </div>
-      </div>
+    <header class="intro">
       <div class="container">
-        <div class="header-top flex-responsive">
-          
-            <div class="header-avatar-col">
-              <div class="header-avatar-wrap" role="button" tabindex="0" aria-label="Open profile photo in full view" title="Click to view full photo">
-                <div class="header-avatar-halo" aria-hidden="true"></div>
-                <div class="avatar-conic-ring" aria-hidden="true"></div>
-                <div class="avatar-glow-disc" aria-hidden="true"></div>
-                <img class="header-image"
-                     width="256"
-                     height="256"
-                     src="img/madhav.jpeg"
-                     alt="Madhav Makwana Profile Image"
-                     loading="eager"
-                     fetchpriority="high" />
-              </div>
-              <div class="avatar-meta-badge" title="Delhi Technological University • Class of 2026">
-                <svg class="avatar-meta-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                <span class="avatar-meta-text">DTU '26</span>
-              </div>
+        <nav aria-label="Main">
+          <a class="monogram" href="#top" aria-label="Madhav Makwana home">MM<span>.</span></a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a class="resume-link" href="resume/Madhav_Makwana_DTU26.pdf" download="Madhav_Makwana_DTU26.pdf">Resume ↓</a>
+        </nav>
+        <div class="intro-layout">
+          <div class="intro-copy">
+            <div class="availability">Open to opportunities</div>
+            <h1>Madhav Makwana</h1>
+            <p class="role">Backend Engineer &amp; AI Developer</p>
+            <p class="pitch">I build backend services and AI tools, from LLM gateways that track costs to search systems that check the quality of their answers.</p>
+            <div class="intro-actions">
+              <a href="#projects">View projects <span aria-hidden="true">↘</span></a>
+              <a href="mailto:madhavmakwana.mm@gmail.com">Get in touch</a>
             </div>
+          </div>
           
-          <div class="header-info">
-            <div class="header-name-row">
-              <h1 class="header-title-gradient">Madhav Makwana</h1>
-              <span class="status-pill">
-                <span class="status-pill-dot"></span>
-                Open to opportunities
-              </span>
-            </div>
-            
-              <div class="header-prompt-row">
-                <span class="header-prompt-arrow" aria-hidden="true">❯</span>
-                <h2 class="header-label" id="typewriter-label">Backend Engineer &amp; AI Developer</h2>
-              </div>
-            
-            
-              <address class="header-contact-group">
-                <ul class="inline-list contact-list">
-                  
-                    <li class="contact-pill location-tag">
-                      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 .5C5.1.5 2.75 2.85 2.75 5.75c0 3.94 5.25 9.75 5.25 9.75s5.25-5.81 5.25-9.75C13.25 2.85 10.9.5 8 .5Zm0 7.15a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></svg>
-                      <span>Delhi, India</span>
-                    </li>
-                  
-                  
-                    <li class="contact-pill email-tag">
-                      <a href="mailto:madhavmakwana.mm@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
-                        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 4.5v7.75c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V4.5L8.414 9.086a.625.625 0 0 1-.828 0L1.5 4.5Zm12.72-1H1.78l6.22 4.665L14.22 3.5Z"/></svg>
-                        <span>madhavmakwana.mm@gmail.com</span>
-                      </a>
-                    </li>
-                  
-                  
-                    <li class="contact-pill phone-tag">
-                      <a href="tel:+919717891589" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
-                        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.47 8.53a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328ZM1.884.518a2.178 2.178 0 0 1 3.26.202l2.308 1.794a2.178 2.178 0 0 1 .39 1.865l-.547 2.189a.245.245 0 0 0 .065.233l2.477 2.477a.245.245 0 0 0 .233.065l2.189-.547a2.178 2.178 0 0 1 1.865.39l1.794 2.308a2.178 2.178 0 0 1-.202 3.26l-1.034 1.034c-.84.84-2.028 1.146-3.072.78a19.068 19.068 0 0 1-7.172-4.526 19.066 19.066 0 0 1-4.526-7.172C.738 2.546 1.044 1.358 1.884.518Z"/></svg>
-                        <span>+91 9717891589</span>
-                      </a>
-                    </li>
-                  
-                </ul>
-              </address>
-            
-            
-              <div class="header-social-group">
-                <ul class="inline-list social-list">
-                  
-                    <li>
-                      <a href="https://github.com/Maddy-MM"
-                          target="_blank"
-                         rel="noopener noreferrer"
-                         aria-label="GitHub"
-                         class="link-with-icon social-pill-link">
-                        <svg aria-hidden="true"
+          <button class="portrait" type="button" aria-label="View full photo of Madhav Makwana">
+            <img src="img/madhav.jpeg" alt="Madhav Makwana" fetchpriority="high">
+            <span>Delhi, India <b>DTU ’26</b></span>
+          </button>
+        </div>
+        <div class="intro-links">
+      <a class="profile-link" href="https://github.com/Maddy-MM" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"
      xmlns="http://www.w3.org/2000/svg"
      role="img"
      width="16"
@@ -176,17 +103,10 @@
   <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
 </svg>
 
-                        <span>GitHub</span>
-                      </a>
-                    </li>
-                  
-                    <li>
-                      <a href="https://www.linkedin.com/in/madhav-makwana-5331a4319/"
-                          target="_blank"
-                         rel="noopener noreferrer"
-                         aria-label="LinkedIn"
-                         class="link-with-icon social-pill-link">
-                        <svg aria-hidden="true"
+        <span>GitHub</span>
+      </a>
+      <a class="profile-link" href="https://www.linkedin.com/in/madhav-makwana-5331a4319/" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"
      xmlns="http://www.w3.org/2000/svg"
      role="img"
      width="16"
@@ -197,17 +117,10 @@
   <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
 </svg>
 
-                        <span>LinkedIn</span>
-                      </a>
-                    </li>
-                  
-                    <li>
-                      <a href="https://www.instagram.com/madhav_7184?igsh=MWE0YWFlNHl0ZWhqcA%3D%3D&amp;utm_source=qr"
-                          target="_blank"
-                         rel="noopener noreferrer"
-                         aria-label="Instagram"
-                         class="link-with-icon social-pill-link">
-                        <svg aria-hidden="true"
+        <span>LinkedIn</span>
+      </a>
+      <a class="profile-link" href="https://www.instagram.com/madhav_7184?igsh=MWE0YWFlNHl0ZWhqcA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"
      xmlns="http://www.w3.org/2000/svg"
      role="img"
      width="16"
@@ -218,7 +131,7 @@
      stroke-linejoin="round"
      class="instagram-icon-svg">
   <defs>
-    <linearGradient id="insta-icon-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+    <linearGradient id="header-insta-icon-grad" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f09433" />
       <stop offset="25%" stop-color="#e6683c" />
       <stop offset="50%" stop-color="#dc2743" />
@@ -232,55 +145,16 @@
     <circle cx="11.5" cy="4.5" r="0.75" fill="currentColor" stroke="none" />
   </g>
   <g class="insta-icon-colored">
-    <rect x="1.5" y="1.5" width="13" height="13" rx="3" stroke="url(#insta-icon-grad)" stroke-width="1.5" />
-    <circle cx="8" cy="8" r="3" stroke="url(#insta-icon-grad)" stroke-width="1.5" />
-    <circle cx="11.5" cy="4.5" r="0.75" fill="url(#insta-icon-grad)" stroke="none" />
+    <rect x="1.5" y="1.5" width="13" height="13" rx="3" stroke="url(#header-insta-icon-grad)" stroke-width="1.5" />
+    <circle cx="8" cy="8" r="3" stroke="url(#header-insta-icon-grad)" stroke-width="1.5" />
+    <circle cx="11.5" cy="4.5" r="0.75" fill="url(#header-insta-icon-grad)" stroke="none" />
   </g>
 </svg>
 
-                        <span>Instagram</span>
-                      </a>
-                    </li>
-                  
-                </ul>
-              </div>
-            
-            
-              <div class="header-summary">
-                <div class="header-summary-badge">
-                  <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4Zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10Z"/></svg>
-                  <span>About</span>
-                </div>
-                <p class="header-summary-text">Final-year <strong>Engineering Physics</strong> student at <strong>Delhi Technological University</strong> with a Minor in Computer Science. Focused on backend and agentic GenAI systems that hold up in production — <strong>LLM gateways</strong> with cost and safety guardrails, <strong>multi-agent LangGraph pipelines</strong> with MCP tool-calling agents, and <strong>RAG systems</strong> backed by measured evaluation. Experienced in FastAPI, Docker, AWS, LangChain/LangGraph, Redis, and deploying scalable inference pipelines end-to-end.</p>
-              </div>
-            
-            <div class="header-actions">
-              <a class="download-resume-button magnetic"
-                 href="resume/Madhav_Makwana_DTU26.pdf"
-                 download="Madhav_Makwana_DTU26.pdf"
-                 id="resume-download-link">
-                <span>Download Resume</span>
-                <span class="btn-icon-wrap">
-                  <svg class="btn-icon btn-icon-download" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                  </svg>
-                  <svg class="btn-icon btn-icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                </span>
-              </a>
-              <a class="header-secondary-btn magnetic" href="#projects">
-                <span>View Projects</span>
-                <span class="btn-icon-wrap">
-                  <svg class="btn-icon btn-icon-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"/>
-                  </svg>
-                </span>
-              </a>
-            </div>
-          </div>
+        <span>Instagram</span>
+      </a>
+          <a href="tel:+919717891589">+91 9717891589</a>
+          <span class="email"><a href="mailto:madhavmakwana.mm@gmail.com">madhavmakwana.mm@gmail.com</a></span>
         </div>
       </div>
     </header>
@@ -305,57 +179,45 @@
             </button>
           </div>
           
-            <section id="experience" class="content-section">
+            <section id="experience" class="work-section">
               <h2 class="section-heading">
-                <span class="section-heading-pill">
-                  <svg class="heading-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M1.75 3.5A1.75 1.75 0 0 0 0 5.25v7.5C0 13.716.784 14.5 1.75 14.5h12.5A1.75 1.75 0 0 0 16 12.75v-7.5A1.75 1.75 0 0 0 14.25 3.5h-2.5V2.75A1.75 1.75 0 0 0 10 1H6a1.75 1.75 0 0 0-1.75 1.75v.75h-2.5Zm4-1a.25.25 0 0 1 .25-.25h4a.25.25 0 0 1 .25.25v.75h-4.5V2.5Zm-4.25 2.5h13c.138 0 .25.112.25.25v7.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25v-7.5c0-.138.112-.25.25-.25Z"/></svg>
+                <span class="section-label-pill">
+                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M4 6h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM2 11q10 5 20 0M12 12v3"/>
+                  </svg>
                   Work Experience
                 </span>
               </h2>
-              <div class="timeline-entries-list">
-                
-                  <article class="timeline-entry">
-                    <div class="timeline-entry-header">
-                      <h3 class="timeline-role">
-                        Data Science Intern
-                        <span class="timeline-at">at</span>
-                        
-                          <a href="https://www.appsoleutgames.com/" target="_blank" rel="noopener noreferrer" class="timeline-company">Appsoleut Games</a>
-                        
-                      </h3>
-                      
-                        <span class="timeline-date-badge">
-                          <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M4.75 0a.75.75 0 0 1 .75.75V2h5V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 0 1 4.75 0ZM2.5 6.5v7.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V6.5h-11Z"/></svg>
-                          Jun 2025 - Aug 2025
-                        </span>
-                      
-                    </div>
-                    <p class="timeline-summary">Worked on player retention analytics and churn prediction for a driving simulator game.</p>
-                    
-                      <ul class="timeline-highlights">
-                        <li>Analyzed 10K+ gameplay sessions.</li><li>Built churn prediction models achieving AUC greater than 0.80.</li><li>Segmented players into low, medium and high-risk cohorts.</li><li>Provided retention insights for onboarding optimization.</li>
-                      </ul>
-                    
-                  </article>
-                
-              </div>
+              <article class="work-panel job">
+                <div class="job-heading"><img class="job-mark" src="img/appsoleut-games.png" alt="" width="50" height="50">
+                  <div>
+                    <h3>Data Science Intern</h3><a href="https://www.appsoleutgames.com/" target="_blank" rel="noopener noreferrer">Appsoleut Games ↗</a>
+                  </div><span class="job-period">Jun 2025 – Aug 2025</span>
+                </div><p>Worked on player retention analytics and churn prediction for a driving simulator game.</p>
+                <div class="job-metrics">
+                  <div><strong>10K+</strong> gameplay sessions analyzed</div>
+                  <div><strong>&gt; 0.80</strong> churn model AUC</div>
+                </div>
+                <ul>
+                  <li>Segmented players into low, medium and high-risk cohorts.</li>
+                  <li>Provided retention insights for onboarding optimization.</li>
+                </ul>
+              </article>
             </section>
-          
-
-          
             <section id="projects" class="content-section">
               <h2 class="section-heading">
-                <span class="section-heading-pill">
-                  <svg class="heading-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25H1.75ZM3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v3A1.5 1.5 0 0 1 11.5 9h-7A1.5 1.5 0 0 1 3 7.5v-3Zm1.5 0v3a0 0 0 0 0 0 0h7a0 0 0 0 0 0 0v-3a0 0 0 0 0 0 0h-7a0 0 0 0 0 0 0Z"/></svg>
+                <span class="section-label-pill">
+                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 11l-2.5 2.5L9 16m6-5 2.5 2.5L15 16"/>
+                  </svg>
                   Featured Projects
                 </span>
               </h2>
+              <div class="projects-frame">
               <div class="project-carousel">
                 <div class="project-carousel-track" id="project-carousel-track" tabindex="0" aria-label="Featured projects, scroll to browse">
-              
                 <div class="project-card-slot">
                 <button class="project-card" type="button" data-project-index="0" aria-haspopup="dialog" aria-label="View details for ResearchMind">
-                  
                     <div class="project-card-thumb">
                       <span class="project-card-badge" aria-hidden="true">
                         <span class="project-card-badge-dot"></span>
@@ -363,55 +225,34 @@
                       </span>
                       <img src="img/researchmind.webp" alt="" loading="lazy" decoding="async">
                     </div>
-                  
                   <div class="project-card-body">
-                    <h3 class="project-card-title">ResearchMind</h3>
-                    <p class="project-card-teaser">Multi-agent research pipeline orchestrated with LangGraph — parallel MCP tool-calling agents for research and independent, tool-verified claim checking.</p>
-                    
-                      
+                    <h3 class="project-card-title">ResearchMind</h3><p class="project-card-teaser">AI agents research a question in parallel and write a report. A separate agent checks key claims against fresh sources.</p>
                         <ul class="tech-stack-list project-card-chips project-card-chips--collapsed">
-                          
                             <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                          
                             <li class="tech-chip tech-chip--langgraph">LangGraph</li>
-                          
                             <li class="tech-chip tech-chip--mcp">MCP</li>
-                          
                             <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                          
                           <li class="tech-chip tech-chip-more">+3</li>
                         </ul>
-                      
                       <ul class="tech-stack-list project-card-chips project-card-chips--expanded">
-                        
                           <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                        
                           <li class="tech-chip tech-chip--langgraph">LangGraph</li>
-                        
                           <li class="tech-chip tech-chip--mcp">MCP</li>
-                        
                           <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                        
                           <li class="tech-chip tech-chip--jwt">JWT</li>
-                        
                           <li class="tech-chip tech-chip--prometheus">Prometheus</li>
-                        
                           <li class="tech-chip tech-chip--docker">Docker</li>
-                        
                       </ul>
-                    
 
                     <div class="project-card-more" aria-hidden="true">
-                      <span>More info</span>
+                      <span>View details</span>
                       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8.53 10.97a.75.75 0 0 1-1.06 0L3.22 6.78a.75.75 0 0 1 1.06-1.06L8 9.44l3.72-3.72a.75.75 0 1 1 1.06 1.06L8.53 10.97Z"/></svg>
                     </div>
                   </div>
                 </button>
                 </div>
-              
                 <div class="project-card-slot">
                 <button class="project-card" type="button" data-project-index="1" aria-haspopup="dialog" aria-label="View details for YTLens">
-                  
                     <div class="project-card-thumb">
                       <span class="project-card-badge" aria-hidden="true">
                         <span class="project-card-badge-dot"></span>
@@ -419,53 +260,33 @@
                       </span>
                       <img src="img/ytlens.webp" alt="" loading="lazy" decoding="async">
                     </div>
-                  
                   <div class="project-card-body">
-                    <h3 class="project-card-title">YTLens</h3>
-                    <p class="project-card-teaser">Evaluation-driven RAG system over YouTube transcripts — cross-encoder reranking validated against a labeled retrieval benchmark, not assumed.</p>
-                    
-                      
+                    <h3 class="project-card-title">YTLens</h3><p class="project-card-teaser">Answers questions using the transcript of a YouTube video. Reranking cut top-3 retrieval misses by 33% on a 25-question benchmark.</p>
                         <ul class="tech-stack-list project-card-chips project-card-chips--collapsed">
-                          
                             <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                          
                             <li class="tech-chip tech-chip--langchain">LangChain</li>
-                          
                             <li class="tech-chip tech-chip--pinecone">Pinecone</li>
-                          
                             <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                          
                           <li class="tech-chip tech-chip-more">+2</li>
                         </ul>
-                      
                       <ul class="tech-stack-list project-card-chips project-card-chips--expanded">
-                        
                           <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                        
                           <li class="tech-chip tech-chip--langchain">LangChain</li>
-                        
                           <li class="tech-chip tech-chip--pinecone">Pinecone</li>
-                        
                           <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                        
                           <li class="tech-chip tech-chip--cross-encoder-reranking">Cross-Encoder Reranking</li>
-                        
                           <li class="tech-chip tech-chip--jwt">JWT</li>
-                        
                       </ul>
-                    
 
                     <div class="project-card-more" aria-hidden="true">
-                      <span>More info</span>
+                      <span>View details</span>
                       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8.53 10.97a.75.75 0 0 1-1.06 0L3.22 6.78a.75.75 0 0 1 1.06-1.06L8 9.44l3.72-3.72a.75.75 0 1 1 1.06 1.06L8.53 10.97Z"/></svg>
                     </div>
                   </div>
                 </button>
                 </div>
-              
                 <div class="project-card-slot">
                 <button class="project-card" type="button" data-project-index="2" aria-haspopup="dialog" aria-label="View details for LLM Gateway">
-                  
                     <div class="project-card-thumb">
                       <span class="project-card-badge" aria-hidden="true">
                         <span class="project-card-badge-dot"></span>
@@ -473,54 +294,33 @@
                       </span>
                       <img src="img/llm-gateway.webp" alt="" loading="lazy" decoding="async">
                     </div>
-                  
                   <div class="project-card-body">
-                    <h3 class="project-card-title">LLM Gateway</h3>
-                    <p class="project-card-teaser">Production-grade LLM gateway with circuit-breaker routing, dual-layer caching, prompt injection defense, and per-key budget enforcement — deployed to AWS EC2.</p>
-                    
-                      
+                    <h3 class="project-card-title">LLM Gateway</h3><p class="project-card-teaser">Routes requests between Groq and OpenAI and enforces per-key budgets. Automatically switches providers on timeouts or errors.</p>
                         <ul class="tech-stack-list project-card-chips project-card-chips--collapsed">
-                          
                             <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                          
                             <li class="tech-chip tech-chip--redis">Redis</li>
-                          
                             <li class="tech-chip tech-chip--faiss">FAISS</li>
-                          
                             <li class="tech-chip tech-chip--docker">Docker</li>
-                          
                           <li class="tech-chip tech-chip-more">+4</li>
                         </ul>
-                      
                       <ul class="tech-stack-list project-card-chips project-card-chips--expanded">
-                        
                           <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                        
                           <li class="tech-chip tech-chip--redis">Redis</li>
-                        
                           <li class="tech-chip tech-chip--faiss">FAISS</li>
-                        
                           <li class="tech-chip tech-chip--docker">Docker</li>
-                        
                           <li class="tech-chip tech-chip--aws-ec2">AWS EC2</li>
-                        
                           <li class="tech-chip tech-chip--prometheus">Prometheus</li>
-                        
                           <li class="tech-chip tech-chip--grafana">Grafana</li>
-                        
                           <li class="tech-chip tech-chip--pytest">pytest</li>
-                        
                       </ul>
-                    
 
                     <div class="project-card-more" aria-hidden="true">
-                      <span>More info</span>
+                      <span>View details</span>
                       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8.53 10.97a.75.75 0 0 1-1.06 0L3.22 6.78a.75.75 0 0 1 1.06-1.06L8 9.44l3.72-3.72a.75.75 0 1 1 1.06 1.06L8.53 10.97Z"/></svg>
                     </div>
                   </div>
                 </button>
                 </div>
-              
                 </div>
               </div>
               <div class="carousel-controls">
@@ -528,13 +328,9 @@
                   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L6.56 8.5l4.22 4.22a.75.75 0 1 1-1.06 1.06L4.94 9.03a.75.75 0 0 1 0-1.06l4.78-4.78a.75.75 0 0 1 1.06 0Z"/></svg>
                 </button>
                 <div class="carousel-dots" id="project-carousel-dots" role="tablist" aria-label="Select featured project">
-                  
                     <button class="carousel-dot is-active" type="button" role="tab" aria-label="Go to ResearchMind" aria-selected="true"></button>
-                  
                     <button class="carousel-dot" type="button" role="tab" aria-label="Go to YTLens" aria-selected="false"></button>
-                  
                     <button class="carousel-dot" type="button" role="tab" aria-label="Go to LLM Gateway" aria-selected="false"></button>
-                  
                 </div>
                 <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Next project">
                   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.22 3.22a.75.75 0 0 1 1.06 0l4.78 4.78a.75.75 0 0 1 0 1.06l-4.78 4.78a.75.75 0 0 1-1.06-1.06L9.44 8.5 5.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
@@ -558,58 +354,47 @@
                   </div>
                 </button>
               
+              </div>
             </section>
           
 
           
-            <section id="volunteer" class="content-section">
+            <section id="volunteer" class="work-section">
               <h2 class="section-heading">
-                <span class="section-heading-pill">
-                  <svg class="heading-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="m8 14.25.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.75 1a5.002 5.002 0 0 1 3.25 1.184A5.002 5.002 0 0 1 11.25 1C13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.08 22.08 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004L8 14.25Zm0-1.445c.433-.285.83-.585 1.2-.897C10.875 10.457 12.5 8.35 12.5 5.5c0-1.748-1.327-3-3.25-3a3.5 3.5 0 0 0-2.6 1.166l-.65.733-.65-.733A3.5 3.5 0 0 0 2.75 2.5C.827 2.5-.5 3.752-.5 5.5c0 2.85 1.625 4.957 3.3 6.408.37.312.767.612 1.2.897L8 12.805Z"/></svg>
+                <span class="section-label-pill">
+                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7Z M9 12h6m-3-3v6"/>
+                  </svg>
                   Volunteer Experience
                 </span>
               </h2>
-              <div class="timeline-entries-list">
-                
-                  <article class="timeline-entry">
-                    <div class="timeline-entry-header">
-                      <h3 class="timeline-role">
-                        Educator
-                        <span class="timeline-at">at</span>
-                        
-                          <a href="https://www.nsssfoundation.org/" target="_blank" rel="noopener noreferrer" class="timeline-company">Nanua Samagra Sewa Samiti</a>
-                        
-                      </h3>
-                      
-                    </div>
-                    <p class="timeline-summary">Taught mathematics and science to underprivileged children.</p>
-                    
-                      <ul class="timeline-highlights">
-                        <li>Conducted 6+ teaching sessions.</li><li>Helped students improve academic understanding.</li>
-                      </ul>
-                    
-                  </article>
-                
-                  <article class="timeline-entry">
-                    <div class="timeline-entry-header">
-                      <h3 class="timeline-role">
-                        Mentor
-                        <span class="timeline-at">at</span>
-                        
-                          <a href="https://deshkementor.com/" target="_blank" rel="noopener noreferrer" class="timeline-company">Desh Ke Mentor</a>
-                        
-                      </h3>
-                      
-                    </div>
-                    <p class="timeline-summary">Mentored students on academics and career planning.</p>
-                    
-                      <ul class="timeline-highlights">
-                        <li>Guided 4 students through one-on-one mentoring.</li>
-                      </ul>
-                    
-                  </article>
-                
-              </div>
+              <article class="work-panel job">
+                <div class="job-heading">
+                  <svg class="job-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+                    <path d="M5 9q2-.6 4 .3M5 13q2-.6 4 .3M15 9.3q2-.9 4-.3M15 13.3q2-.9 4-.3"/>
+                  </svg>
+                  <div>
+                    <h3>Educator</h3><a href="https://www.nsssfoundation.org/" target="_blank" rel="noopener noreferrer">Nanua Samagra Sewa Samiti ↗</a>
+                  </div>
+                  <div class="volunteer-impact"><strong>6+</strong> teaching sessions</div>
+                </div><p>Taught mathematics and science to underprivileged children.</p>
+                <ul>
+                  <li>Helped students improve academic understanding.</li>
+                </ul>
+              </article>
+              <article class="work-panel job">
+                <div class="job-heading">
+                  <svg class="job-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="8" r="3.5"/>
+                    <path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 4 6"/>
+                  </svg>
+                  <div>
+                    <h3>Mentor</h3><a href="https://deshkementor.com/" target="_blank" rel="noopener noreferrer">Desh Ke Mentor ↗</a>
+                  </div>
+                  <div class="volunteer-impact"><strong>4</strong> students mentored 1:1</div>
+                </div><p>Mentored students on academics and career planning.</p>
+              </article>
             </section>
           
 
@@ -621,13 +406,7 @@
           <div class="sidebar-drawer-header">
             <div class="sidebar-drawer-drag-pill" aria-hidden="true"></div>
             <div class="sidebar-drawer-header-content">
-              <div class="sidebar-drawer-title-group">
-                <div class="sidebar-drawer-eyebrow">
-                  <span class="eyebrow-dot"></span>
-                  <span>Profile Overview</span>
-                </div>
-                <h3 class="sidebar-drawer-title">Education &amp; Skills</h3>
-              </div>
+              <h2 class="sidebar-drawer-title">Profile overview</h2>
               <button type="button" class="sidebar-drawer-close" id="sidebar-drawer-close" aria-label="Close sidebar drawer">
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
               </button>
@@ -636,7 +415,9 @@
           
             <section id="education" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 1.75a.75.75 0 0 1 .37.1l6.25 3.5a.75.75 0 0 1 0 1.3l-6.25 3.5a.75.75 0 0 1-.74 0l-6.25-3.5a.75.75 0 0 1 0-1.3l6.25-3.5a.75.75 0 0 1 .37-.1ZM3.069 6 8 8.761 12.931 6 8 3.239 3.069 6ZM2 8.5a.75.75 0 0 1 .75.75v2.484l5 2.632a.75.75 0 0 0 .5 0l5-2.632V9.25a.75.75 0 0 1 1.5 0v2.968a.75.75 0 0 1-.395.66l-5.75 3.026a.75.75 0 0 1-.71 0l-5.75-3.026A.75.75 0 0 1 2 12.218V9.25A.75.75 0 0 1 2 8.5Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 9 12 4 22 9 12 14Z M6 11v6q6 5 12 0v-6M22 9v7"/>
+                </svg>
                 Education
               </h2>
               
@@ -665,39 +446,14 @@
                       
                     </div>
                   </div>
-                  
-                    <div class="education-degrees-list">
-                      
-                        <div class="education-degree-tag">
-                          <svg class="education-degree-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 1.75a.75.75 0 0 1 .37.1l6.25 3.5a.75.75 0 0 1 0 1.3l-6.25 3.5a.75.75 0 0 1-.74 0l-6.25-3.5a.75.75 0 0 1 0-1.3l6.25-3.5a.75.75 0 0 1 .37-.1ZM3.069 6 8 8.761 12.931 6 8 3.239 3.069 6ZM2 8.5a.75.75 0 0 1 .75.75v2.484l5 2.632a.75.75 0 0 0 .5 0l5-2.632V9.25a.75.75 0 0 1 1.5 0v2.968a.75.75 0 0 1-.395.66l-5.75 3.026a.75.75 0 0 1-.71 0l-5.75-3.026A.75.75 0 0 1 2 12.218V9.25A.75.75 0 0 1 2 8.5Z"/></svg>
-                          <span>B.Tech in Engineering Physics</span>
-                        </div>
-                      
-                        <div class="education-degree-tag">
-                          <svg class="education-degree-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 1.75a.75.75 0 0 1 .37.1l6.25 3.5a.75.75 0 0 1 0 1.3l-6.25 3.5a.75.75 0 0 1-.74 0l-6.25-3.5a.75.75 0 0 1 0-1.3l6.25-3.5a.75.75 0 0 1 .37-.1ZM3.069 6 8 8.761 12.931 6 8 3.239 3.069 6ZM2 8.5a.75.75 0 0 1 .75.75v2.484l5 2.632a.75.75 0 0 0 .5 0l5-2.632V9.25a.75.75 0 0 1 1.5 0v2.968a.75.75 0 0 1-.395.66l-5.75 3.026a.75.75 0 0 1-.71 0l-5.75-3.026A.75.75 0 0 1 2 12.218V9.25A.75.75 0 0 1 2 8.5Z"/></svg>
-                          <span>Minor in Computer Science</span>
-                        </div>
-                      
-                    </div>
-                  
-                  
-                  
-                    <div class="education-meta-chips">
-                      
-                        <span class="education-meta-chip education-meta-chip--gpa">
-                          <svg class="education-meta-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M2.5 1.75a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-1.5 0V2.5a.75.75 0 0 1 .75-.75Zm4 4a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-1.5 0v-6.5a.75.75 0 0 1 .75-.75Zm4 2.5a.75.75 0 0 1 .75.75v4a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm4-4a.75.75 0 0 1 .75.75v8a.75.75 0 0 1-1.5 0v-8a.75.75 0 0 1 .75-.75Z"/></svg>
-                          <span>CGPA: <strong>7.21</strong></span>
-                        </span>
-                      
-                      
-                      
-                        <span class="education-meta-chip education-meta-chip--date">
-                          <svg class="education-meta-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4.75 0a.75.75 0 0 1 .75.75V2h5V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 0 1 4.75 0ZM2.5 6.5v7.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V6.5h-11Z"/></svg>
-                          <span>Class of <strong>2026</strong></span>
-                        </span>
-                      
-                    </div>
-                  
+                  <ul class="education-degrees">
+                    <li>B.Tech in Engineering Physics</li>
+                    <li>Minor in Computer Science</li>
+                  </ul>
+                  <dl class="education-facts">
+                    <div><dt>CGPA</dt><dd>7.21</dd></div>
+                    <div><dt>Class of</dt><dd>2026</dd></div>
+                  </dl>
                 </section>
               
             </section>
@@ -706,178 +462,170 @@
           
             <section id="skills" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L13.94 8l-3.72-3.72a.75.75 0 0 1 1.06-1.06Zm-6.56 0a.75.75 0 0 1 0 1.06L1.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06L.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Zm3.78.28a.75.75 0 0 1 .53.92l-2 7a.75.75 0 0 1-1.44-.44l2-7a.75.75 0 0 1 .91-.48Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+                </svg>
                 Skills
               </h2>
-              <ul class="unstyled-list skill-list">
+              <ul class="unstyled-list skill-list" tabindex="0" aria-label="Skill proficiency">
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">Python</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">· 92%</span></span>
+                      <span class="skill-badge">Advanced <span class="skill-percent">92%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 92%"
                            role="meter"
+                           aria-label="Python"
                            aria-valuenow="92"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">FastAPI</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">· 92%</span></span>
+                      <span class="skill-badge">Advanced <span class="skill-percent">92%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 92%"
                            role="meter"
+                           aria-label="FastAPI"
                            aria-valuenow="92"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">LangGraph</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">· 88%</span></span>
+                      <span class="skill-badge">Advanced <span class="skill-percent">88%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 88%"
                            role="meter"
+                           aria-label="LangGraph"
                            aria-valuenow="88"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">RAG Systems</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">· 90%</span></span>
+                      <span class="skill-badge">Advanced <span class="skill-percent">90%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 90%"
                            role="meter"
+                           aria-label="RAG Systems"
                            aria-valuenow="90"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">LangChain</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">· 85%</span></span>
+                      <span class="skill-badge">Advanced <span class="skill-percent">85%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 85%"
                            role="meter"
+                           aria-label="LangChain"
                            aria-valuenow="85"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">Docker</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">· 85%</span></span>
+                      <span class="skill-badge">Advanced <span class="skill-percent">85%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 85%"
                            role="meter"
+                           aria-label="Docker"
                            aria-valuenow="85"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
-                      <h3 class="skill-name">Vector Databases (Pinecone, FAISS)</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">· 82%</span></span>
+                      <h3 class="skill-name skill-name-long">Vector Databases (Pinecone, FAISS)</h3>
+                      <span class="skill-badge">Advanced <span class="skill-percent">82%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 82%"
                            role="meter"
+                           aria-label="Vector Databases (Pinecone, FAISS)"
                            aria-valuenow="82"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">Redis</h3>
-                      <span class="skill-badge">Intermediate <span class="skill-percent">· 78%</span></span>
+                      <span class="skill-badge">Intermediate <span class="skill-percent">78%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 78%"
                            role="meter"
+                           aria-label="Redis"
                            aria-valuenow="78"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">Machine Learning</h3>
-                      <span class="skill-badge">Intermediate <span class="skill-percent">· 80%</span></span>
+                      <span class="skill-badge">Intermediate <span class="skill-percent">80%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 80%"
                            role="meter"
+                           aria-label="Machine Learning"
                            aria-valuenow="80"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
                   <li class="skill-item">
                     <div class="skill-header">
                       <h3 class="skill-name">SQL</h3>
-                      <span class="skill-badge">Intermediate <span class="skill-percent">· 80%</span></span>
+                      <span class="skill-badge">Intermediate <span class="skill-percent">80%</span></span>
                     </div>
                     <div class="skill-bar">
                       <div class="skill-bar-fill"
                            style="--target-width: 80%"
                            role="meter"
+                           aria-label="SQL"
                            aria-valuenow="80"
                            aria-valuemin="0"
-                           aria-valuemax="100">
-                        <span class="skill-glow-dot"></span>
-                      </div>
+                           aria-valuemax="100"></div>
                     </div>
                   </li>
                 
@@ -888,7 +636,9 @@
           
             <section id="languages" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0ZM5.78 8.75a9.64 9.64 0 0 0 1.363 4.177c-2.098-.59-3.743-2.18-4.329-4.177H5.78Zm-2.966-1.5a7.025 7.025 0 0 1 4.33-4.177 9.64 9.64 0 0 0-1.364 4.177H2.814Zm4.466 0c.12-1.464.53-2.83 1.178-3.925a6.52 6.52 0 0 1 1.178 3.925H7.28Zm0 1.5h3.888a6.52 6.52 0 0 1-1.178 3.925 9.17 9.17 0 0 1-1.178-3.925Zm4.39-1.5h2.966c-.586-1.997-2.231-3.587-4.33-4.177.585 1.258.98 2.668 1.364 4.177Zm2.966 1.5H11.67a9.64 9.64 0 0 1-1.363 4.177c2.099-.59 3.744-2.18 4.33-4.177Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 5h12M8 2v3m3 0q-1 8-9 12M5 9q2 4 6 6m1 6 5-12 5 12m-8-4h6"/>
+                </svg>
                 Languages
               </h2>
               <div class="languages-grid">
@@ -909,14 +659,19 @@
           
             <section id="achievements" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3.75 2h8.5a.75.75 0 0 1 .75.75v1.5a3.75 3.75 0 0 1-3.25 3.715v1.285h1.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-.75.75h-6.5a.75.75 0 0 1-.75-.75v-1.5a.75.75 0 0 1 .75-.75h1.5V8.215A3.75 3.75 0 0 1 3 4.25v-1.5A.75.75 0 0 1 3.75 2Zm7.5 1.5H4.75v.75a2.25 2.25 0 0 0 2.25 2.25h2a2.25 2.25 0 0 0 2.25-2.25V3.5ZM1.5 4.25a2.75 2.75 0 0 1 1.75-2.559v1.64A1.25 1.25 0 0 0 2.75 4.5v.25c0 .602.215 1.155.575 1.585L2.1 7.214A2.75 2.75 0 0 1 1.5 4.75v-.5Zm13 0v.5a2.75 2.75 0 0 1-.6 1.714l-1.225-.879c.36-.43.575-.983.575-1.585V4.5a1.25 1.25 0 0 0-.5-1.169V1.691A2.75 2.75 0 0 1 14.5 4.25Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v6m-5 0h10"/>
+                </svg>
                 Achievements
               </h2>
               <div class="achievement-compact-list">
                 
                   <div class="achievement-compact-item">
                     <h3 class="achievement-compact-title">
-                      <span class="achievement-accent-dot"></span>
+                      <svg class="achievement-mark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="9" r="6.5"/>
+                        <path d="m8 14-1.5 8 5.5-3 5.5 3-1.5-8M9.5 9l1.7 1.7 3.3-3.4"/>
+                      </svg>
                       NPTEL Achievement
                     </h3>
                     <p class="achievement-compact-summary">Ranked among the top 5% in NPTEL Introduction to Database and featured in the Q4 toppers list.</p>
@@ -924,7 +679,10 @@
                 
                   <div class="achievement-compact-item">
                     <h3 class="achievement-compact-title">
-                      <span class="achievement-accent-dot"></span>
+                      <svg class="achievement-mark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="9" r="6.5"/>
+                        <path d="m8 14-1.5 8 5.5-3 5.5 3-1.5-8M9.5 9l1.7 1.7 3.3-3.4"/>
+                      </svg>
                       Olympiad Achievements
                     </h3>
                     <p class="achievement-compact-summary">Qualified Level 2 in SOF Olympiads with notable international and Delhi rankings.</p>
@@ -937,7 +695,9 @@
           
             <section id="hobbies" class="content-section">
               <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7.53 1.282a.5.5 0 0 1 .94 0l.965 2.894a4.5 4.5 0 0 0 2.889 2.889l2.894.965a.5.5 0 0 1 0 .94l-2.894.965a4.5 4.5 0 0 0-2.889 2.889l-.965 2.894a.5.5 0 0 1-.94 0l-.965-2.894a4.5 4.5 0 0 0-2.889-2.889l-2.894-.965a.5.5 0 0 1 0-.94l2.894-.965a4.5 4.5 0 0 0 2.889-2.889l.965-2.894Z"/></svg>
+                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9ZM19 2v5m-2.5-2.5h5M5 17v4m-2-2h4"/>
+                </svg>
                 Hobbies
               </h2>
               <div class="hobby-card-wrapper">
@@ -997,7 +757,7 @@
                         <h3 class="hobby-title">TV Shows</h3>
                         
                           <p class="hobby-summary">A good crime thriller or mystery drama is usually how I switch off after a long day of coding. Big fan of character-driven classics like The Sopranos and Bosch, along with the comforting mystery-solving quirks in Monk and The Mentalist. There&#39;s something deeply engaging about complex protagonists and sharp dialogue.</p>
-                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for TV Shows">Read more...</button>
+                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for TV Shows" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
                         
                       </div>
                       
@@ -1006,13 +766,9 @@
                             <button type="button" class="hobby-overlay-close-btn" aria-label="Close TV Shows description">
                               <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                             </button>
-                            <div class="hobby-overlay-badge">
-                              <span class="hobby-overlay-badge-dot"></span>
-                              <span>TV Shows</span>
-                            </div>
-                          </div>
-                          <div class="hobby-overlay-frame">
                             <h4 class="hobby-overlay-title">TV Shows</h4>
+                          </div>
+                          <div class="hobby-overlay-frame" tabindex="0">
                             <p class="hobby-overlay-text">A good crime thriller or mystery drama is usually how I switch off after a long day of coding. Big fan of character-driven classics like The Sopranos and Bosch, along with the comforting mystery-solving quirks in Monk and The Mentalist. There&#39;s something deeply engaging about complex protagonists and sharp dialogue.</p>
                           </div>
                         </div>
@@ -1040,7 +796,7 @@
                         <h3 class="hobby-title">Reading</h3>
                         
                           <p class="hobby-summary">I enjoy reading whenever I get a quiet moment, particularly classic Indian fiction and detective stories. Ruskin Bond&#39;s nostalgic tales of the Himalayan hills and Satyajit Ray&#39;s Feluda mysteries are perennial favorites. I gravitate toward narrative simplicity, charming atmosphere, and stories that stay with you long after the last page.</p>
-                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for Reading">Read more...</button>
+                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for Reading" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
                         
                       </div>
                       
@@ -1049,13 +805,9 @@
                             <button type="button" class="hobby-overlay-close-btn" aria-label="Close Reading description">
                               <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                             </button>
-                            <div class="hobby-overlay-badge">
-                              <span class="hobby-overlay-badge-dot"></span>
-                              <span>Reading</span>
-                            </div>
-                          </div>
-                          <div class="hobby-overlay-frame">
                             <h4 class="hobby-overlay-title">Reading</h4>
+                          </div>
+                          <div class="hobby-overlay-frame" tabindex="0">
                             <p class="hobby-overlay-text">I enjoy reading whenever I get a quiet moment, particularly classic Indian fiction and detective stories. Ruskin Bond&#39;s nostalgic tales of the Himalayan hills and Satyajit Ray&#39;s Feluda mysteries are perennial favorites. I gravitate toward narrative simplicity, charming atmosphere, and stories that stay with you long after the last page.</p>
                           </div>
                         </div>
@@ -1083,7 +835,7 @@
                         <h3 class="hobby-title">Night Walks</h3>
                         
                           <p class="hobby-summary">Taking long evening walks is my favorite ritual to disconnect from screens and decompress after a day at the keyboard. Whether exploring quiet neighborhood trails or walking under city lights with a podcast or ambient soundtrack, it&#39;s where my best debugging breakthroughs and project ideas usually happen.</p>
-                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for Night Walks">Read more...</button>
+                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for Night Walks" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
                         
                       </div>
                       
@@ -1092,13 +844,9 @@
                             <button type="button" class="hobby-overlay-close-btn" aria-label="Close Night Walks description">
                               <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                             </button>
-                            <div class="hobby-overlay-badge">
-                              <span class="hobby-overlay-badge-dot"></span>
-                              <span>Night Walks</span>
-                            </div>
-                          </div>
-                          <div class="hobby-overlay-frame">
                             <h4 class="hobby-overlay-title">Night Walks</h4>
+                          </div>
+                          <div class="hobby-overlay-frame" tabindex="0">
                             <p class="hobby-overlay-text">Taking long evening walks is my favorite ritual to disconnect from screens and decompress after a day at the keyboard. Whether exploring quiet neighborhood trails or walking under city lights with a podcast or ambient soundtrack, it&#39;s where my best debugging breakthroughs and project ideas usually happen.</p>
                           </div>
                         </div>
@@ -1123,32 +871,16 @@
       <span class="fab-arrow" aria-hidden="true">❯</span>
     </button>
 
-    <footer class="page-footer">
-      <div class="page-footer__backdrop" aria-hidden="true">
-        <div class="page-footer__grid"></div>
-        <div class="page-footer__grid-highlight"></div>
-        <div class="page-footer__nodes"></div>
-        <div class="page-footer__nodes-highlight"></div>
-        <div class="page-footer__spotlight"></div>
-        <div class="page-footer__aurora">
-          <span class="footer-orb orb-azure"></span>
-          <span class="footer-orb orb-indigo"></span>
-        </div>
-      </div>
-      <div class="container footer-content">
-        <p class="footer-tagline">Let's connect and build something together</p>
-        
-          <ul class="footer-social-list">
-            
-              <li>
-                <a href="https://github.com/Maddy-MM"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="GitHub"
-                   title="GitHub"
-                   class="footer-social-icon-btn">
-                  
-                    <svg aria-hidden="true"
+    <footer class="page-footer" id="contact">
+      <div class="container">
+        <div class="footer-layout">
+          <div class="footer-contact">
+            <h2>Let’s connect</h2>
+            <a href="mailto:madhavmakwana.mm@gmail.com">madhavmakwana.mm@gmail.com</a>
+          </div>
+          <nav aria-label="Social profiles">
+      <a class="profile-link" href="https://github.com/Maddy-MM" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"
      xmlns="http://www.w3.org/2000/svg"
      role="img"
      width="16"
@@ -1159,19 +891,10 @@
   <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
 </svg>
 
-                  
-                </a>
-              </li>
-            
-              <li>
-                <a href="https://www.linkedin.com/in/madhav-makwana-5331a4319/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="LinkedIn"
-                   title="LinkedIn"
-                   class="footer-social-icon-btn">
-                  
-                    <svg aria-hidden="true"
+        <span>GitHub</span>
+      </a>
+      <a class="profile-link" href="https://www.linkedin.com/in/madhav-makwana-5331a4319/" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"
      xmlns="http://www.w3.org/2000/svg"
      role="img"
      width="16"
@@ -1182,19 +905,10 @@
   <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
 </svg>
 
-                  
-                </a>
-              </li>
-            
-              <li>
-                <a href="https://www.instagram.com/madhav_7184?igsh=MWE0YWFlNHl0ZWhqcA%3D%3D&amp;utm_source=qr"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Instagram"
-                   title="Instagram"
-                   class="footer-social-icon-btn">
-                  
-                    <svg aria-hidden="true"
+        <span>LinkedIn</span>
+      </a>
+      <a class="profile-link" href="https://www.instagram.com/madhav_7184?igsh=MWE0YWFlNHl0ZWhqcA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"
      xmlns="http://www.w3.org/2000/svg"
      role="img"
      width="16"
@@ -1205,7 +919,7 @@
      stroke-linejoin="round"
      class="instagram-icon-svg">
   <defs>
-    <linearGradient id="insta-icon-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+    <linearGradient id="footer-insta-icon-grad" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f09433" />
       <stop offset="25%" stop-color="#e6683c" />
       <stop offset="50%" stop-color="#dc2743" />
@@ -1219,21 +933,24 @@
     <circle cx="11.5" cy="4.5" r="0.75" fill="currentColor" stroke="none" />
   </g>
   <g class="insta-icon-colored">
-    <rect x="1.5" y="1.5" width="13" height="13" rx="3" stroke="url(#insta-icon-grad)" stroke-width="1.5" />
-    <circle cx="8" cy="8" r="3" stroke="url(#insta-icon-grad)" stroke-width="1.5" />
-    <circle cx="11.5" cy="4.5" r="0.75" fill="url(#insta-icon-grad)" stroke="none" />
+    <rect x="1.5" y="1.5" width="13" height="13" rx="3" stroke="url(#footer-insta-icon-grad)" stroke-width="1.5" />
+    <circle cx="8" cy="8" r="3" stroke="url(#footer-insta-icon-grad)" stroke-width="1.5" />
+    <circle cx="11.5" cy="4.5" r="0.75" fill="url(#footer-insta-icon-grad)" stroke="none" />
   </g>
 </svg>
 
-                  
-                </a>
-              </li>
-            
-          </ul>
-        
-        <div class="footer-bottom-row">
-          <p class="footer-copyright">&copy; 2026 Madhav Makwana. All rights reserved.</p>
-          <p class="footer-attribution">Built with Python &amp; Jinja2 &bull; Hosted on GitHub Pages</p>
+        <span>Instagram</span>
+      </a></nav>
+        </div>
+        <div class="footer-signature">
+          <a href="#top" aria-label="Back to top">MM<span>.</span></a>
+          <span>&copy; 2026 Madhav Makwana</span>
+          <nav aria-label="Footer">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="resume/Madhav_Makwana_DTU26.pdf" download="Madhav_Makwana_DTU26.pdf">Resume ↓</a>
+          </nav>
+          <small>Built with Python &amp; Jinja2 &bull; Hosted on GitHub Pages</small>
         </div>
       </div>
     </footer>
@@ -1279,114 +996,27 @@
               
               <div class="project-modal-panel is-active">
                 <header class="project-modal-header">
-                  <div class="project-modal-eyebrow-badge">
-                    <span class="eyebrow-dot"></span>
-                    <span>Project 1 of 3</span>
-                  </div>
-                  <h3>ResearchMind — Multi-Agent AI Research System</h3>
-                  
-                    <ul class="tech-stack-list">
-                      
-                        <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                      
-                        <li class="tech-chip tech-chip--langgraph">LangGraph</li>
-                      
-                        <li class="tech-chip tech-chip--mcp">MCP</li>
-                      
-                        <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                      
-                        <li class="tech-chip tech-chip--jwt">JWT</li>
-                      
-                        <li class="tech-chip tech-chip--prometheus">Prometheus</li>
-                      
-                        <li class="tech-chip tech-chip--docker">Docker</li>
-                      
-                    </ul>
-                  
+                  <div class="project-position">Project 1 of 3</div>
+                  <h3 id="project-name-0">ResearchMind</h3>
+                  <p>Multi-Agent AI Research System</p>
                 </header>
-                <div class="project-modal-content">
-                  <p class="project-modal-summary">Multi-agent research pipeline orchestrated with LangGraph — parallel MCP tool-calling agents for research and independent, tool-verified claim checking.</p>
-                  
-                    <div class="project-modal-section-title">
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm.75 4.75v5.5a.75.75 0 0 1-1.5 0v-5.5a.75.75 0 0 1 1.5 0ZM8 4a.875.875 0 1 1 0 1.75A.875.875 0 0 1 8 4Z"/></svg>
-                      Key Highlights & Architecture
+                <div class="project-modal-content" tabindex="0" role="region" aria-label="Project details">
+                  <div class="project-intro">
+                    <div class="project-brief">
+                      <h4>Overview</h4>
+                      <p class="project-modal-summary">AI agents research a question in parallel and write a report.</p>
+                      <h4>Tech stack</h4>
+                      <ul class="tech-stack-list" aria-label="Technology stack">
+                        <li class="tech-chip tech-chip--fastapi">FastAPI</li>
+                        <li class="tech-chip tech-chip--langgraph">LangGraph</li>
+                        <li class="tech-chip tech-chip--mcp">MCP</li>
+                        <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
+                        <li class="tech-chip tech-chip--jwt">JWT</li>
+                        <li class="tech-chip tech-chip--prometheus">Prometheus</li>
+                        <li class="tech-chip tech-chip--docker">Docker</li>
+                      </ul>
                     </div>
-                    <ul class="project-modal-highlights">
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Orchestrated a LangGraph StateGraph pipeline — plan, parallel research, write, critique, verify — with conditional routing driven by structured LLM output.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Built a standalone MCP tool server (FastMCP) exposing web search, page scraping, arXiv search, and a sandboxed calculator to independent tool-calling agents.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Parallelized sub-question research via LangGraph&#39;s Send API, fanning out concurrent researcher agents that each independently choose which MCP tools to call.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Designed a dynamic planner that scales sub-question count with topic complexity and can return a clarifying question instead of researching an ambiguous topic outright.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Implemented an iterative critic loop with a structured score + issue-type verdict, routing failures back to the planner or writer under an iteration cap and token budget.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Built an independent verifier agent that re-investigates a report&#39;s most load-bearing claims against fresh sources via its own tool calls, then returns a per-claim yes/no/partial verdict.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Secured the API with database-backed JWT auth — SQLAlchemy user records with bcrypt-hashed passwords — and persisted every research run as retrievable, user-scoped history.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Instrumented every pipeline stage with per-step Prometheus histograms plus request-ID-tagged structured JSON logging.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Deployed FastMCP and FastAPI as a single unified container via a custom entrypoint process supervisor, backed by an async pytest suite with a fully mocked pipeline.</span>
-                          </li>
-                        
-                      
-                        
-                      
-                    </ul>
-                  
-                  
-                    <div class="project-modal-section-title">
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M1.75 2.5h12.5a.25.25 0 0 1 .25.25v10.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V2.75a.25.25 0 0 1 .25-.25ZM0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75Zm4.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM1.5 12.28 4.5 8.5l3.25 4.06 2.5-3.13 2.75 2.85v1.22H1.5v-1.22Z"/></svg>
-                      Preview & Interface
-                    </div>
-                    <div class="gallery main-gallery project-modal-gallery">
-                      
+                    <div class="main-gallery project-modal-gallery">
                         <figure>
                           <div class="browser-chrome">
                             <div class="browser-chrome-left">
@@ -1395,22 +1025,12 @@
                                 <span class="browser-chrome-dot browser-chrome-dot-yellow"></span>
                                 <span class="browser-chrome-dot browser-chrome-dot-green"></span>
                               </div>
-                              <div class="browser-chrome-nav" aria-hidden="true">
-                                <span class="browser-nav-arrow">&lsaquo;</span>
-                                <span class="browser-nav-arrow">&rsaquo;</span>
-                              </div>
                             </div>
-                            <div class="browser-chrome-address">
-                              <svg class="browser-lock-icon" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4V4Zm1.5 2h5V4a2.5 2.5 0 0 0-5 0v2Z"/></svg>
-                              <span class="browser-protocol">https://</span>
-                              <span class="browser-domain">researchmind.madhavmakwana.dev</span>
-                            </div>
+                            <span class="preview-caption">ResearchMind Dashboard</span>
                             <div class="browser-chrome-actions">
-                              
                                 <a href="https://researchmind.madhavmakwana.dev/" target="_blank" rel="noopener noreferrer" class="browser-chrome-btn browser-chrome-link" aria-label="Open live site in new tab" title="Open live site in new tab">
                                   <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5H4.5v8.5h8.5V9.75a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.75 15h-9A1.75 1.75 0 0 1 2 13.25v-9A1.75 1.75 0 0 1 3.75 2Zm6.5 0a.75.75 0 0 1 .75-.75h4.25a.75.75 0 0 1 .75.75v4.25a.75.75 0 0 1-1.5 0V3.56l-5.72 5.72a.75.75 0 0 1-1.06-1.06l5.72-5.72h-2.69a.75.75 0 0 1-.75-.75Z"/></svg>
                                 </a>
-                              
                               <button type="button" class="browser-chrome-btn browser-chrome-expand" aria-label="Expand preview image" title="Click to view full resolution">
                                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
                               </button>
@@ -1426,13 +1046,30 @@
                               <span>Click to enlarge</span>
                             </div>
                           </div>
-                          
-                            <figcaption class="project-modal-figcaption">ResearchMind Dashboard</figcaption>
-                          
                         </figure>
-                      
                     </div>
-                  
+                    <p class="project-outcome">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+                      </svg>
+                      A separate agent checks key claims against fresh sources.
+                    </p>
+                  </div>
+                      <h4 class="project-modal-section-title">Research pipeline</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Orchestrated a LangGraph StateGraph pipeline — plan, parallel research, write, critique, verify — with conditional routing driven by structured LLM output.</li>
+                    <li>Built a standalone MCP tool server (FastMCP) exposing web search, page scraping, arXiv search, and a sandboxed calculator to independent tool-calling agents.</li>
+                    <li>Parallelized sub-question research via LangGraph&#39;s Send API, fanning out concurrent researcher agents that each independently choose which MCP tools to call.</li>
+                    <li>Designed a dynamic planner that scales sub-question count with topic complexity and can return a clarifying question instead of researching an ambiguous topic outright.</li></ul>
+                      <h4 class="project-modal-section-title">Review and verification</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Implemented an iterative critic loop with a structured score + issue-type verdict, routing failures back to the planner or writer under an iteration cap and token budget.</li>
+                    <li>Built an independent verifier agent that re-investigates a report&#39;s most load-bearing claims against fresh sources via its own tool calls, then returns a per-claim yes/no/partial verdict.</li></ul>
+                      <h4 class="project-modal-section-title">Security and deployment</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Secured the API with database-backed JWT auth — SQLAlchemy user records with bcrypt-hashed passwords — and persisted every research run as retrievable, user-scoped history.</li>
+                    <li>Instrumented every pipeline stage with per-step Prometheus histograms plus request-ID-tagged structured JSON logging.</li>
+                    <li>Deployed FastMCP and FastAPI as a single unified container via a custom entrypoint process supervisor, backed by an async pytest suite with a fully mocked pipeline.</li></ul>
                 </div>
                 <footer class="project-modal-footer">
                   <div class="project-modal-footer-nav">
@@ -1454,7 +1091,7 @@
                            rel="noopener noreferrer"
                            aria-label="View live demo of ResearchMind — Multi-Agent AI Research System">
                           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
-                          Live Demo
+                          Live demo
                         </a>
                       
                       
@@ -1464,7 +1101,7 @@
                            rel="noopener noreferrer"
                            aria-label="View ResearchMind — Multi-Agent AI Research System on GitHub">
                           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-                          GitHub Repo
+                          GitHub
                         </a>
                       
                     </div>
@@ -1497,105 +1134,26 @@
               
               <div class="project-modal-panel">
                 <header class="project-modal-header">
-                  <div class="project-modal-eyebrow-badge">
-                    <span class="eyebrow-dot"></span>
-                    <span>Project 2 of 3</span>
-                  </div>
-                  <h3>YTLens — RAG-Powered YouTube Q&amp;A System</h3>
-                  
-                    <ul class="tech-stack-list">
-                      
-                        <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                      
-                        <li class="tech-chip tech-chip--langchain">LangChain</li>
-                      
-                        <li class="tech-chip tech-chip--pinecone">Pinecone</li>
-                      
-                        <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                      
-                        <li class="tech-chip tech-chip--cross-encoder-reranking">Cross-Encoder Reranking</li>
-                      
-                        <li class="tech-chip tech-chip--jwt">JWT</li>
-                      
-                    </ul>
-                  
+                  <div class="project-position">Project 2 of 3</div>
+                  <h3 id="project-name-1">YTLens</h3>
+                  <p>RAG-Powered YouTube Q&amp;A System</p>
                 </header>
-                <div class="project-modal-content">
-                  <p class="project-modal-summary">Evaluation-driven RAG system over YouTube transcripts — cross-encoder reranking validated against a labeled retrieval benchmark, not assumed.</p>
-                  
-                    <div class="project-modal-section-title">
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm.75 4.75v5.5a.75.75 0 0 1-1.5 0v-5.5a.75.75 0 0 1 1.5 0ZM8 4a.875.875 0 1 1 0 1.75A.875.875 0 0 1 8 4Z"/></svg>
-                      Key Highlights & Architecture
+                <div class="project-modal-content" tabindex="0" role="region" aria-label="Project details">
+                  <div class="project-intro">
+                    <div class="project-brief">
+                      <h4>Overview</h4>
+                      <p class="project-modal-summary">Answers questions using the transcript of a YouTube video.</p>
+                      <h4>Tech stack</h4>
+                      <ul class="tech-stack-list" aria-label="Technology stack">
+                        <li class="tech-chip tech-chip--fastapi">FastAPI</li>
+                        <li class="tech-chip tech-chip--langchain">LangChain</li>
+                        <li class="tech-chip tech-chip--pinecone">Pinecone</li>
+                        <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
+                        <li class="tech-chip tech-chip--cross-encoder-reranking">Cross-Encoder Reranking</li>
+                        <li class="tech-chip tech-chip--jwt">JWT</li>
+                      </ul>
                     </div>
-                    <ul class="project-modal-highlights">
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Built an end-to-end RAG pipeline — sentence-boundary-aware chunking, text-embedding-3-small embeddings, and namespaced Pinecone storage that survives backend restarts and redeploys.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Namespaced the vector store per video ID so retrieval for one video can never leak chunks from another, with the namespace doubling as an already-processed check.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Benchmarked cross-encoder reranking (cross-encoder/ms-marco-MiniLM-L-2-v2) against a labeled evaluation set before shipping it as a configurable, memory-aware toggle — off by default on 512MB free-tier hosts to avoid OOM, enabled where headroom allows.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Built a 25-question labeled retrieval evaluation harness across 4 configurations — found hybrid BM25+dense fusion underperformed dense-only at this corpus scale, while reranking cut top-3 retrieval misses by 33%.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Designed a three-layer transcript fetch strategy with graceful degradation — direct fetch, then a residential proxy pass with a hard 3-second OS-level timeout overriding the library&#39;s own retry logic, then a manual-paste fallback — so no video is ever a hard failure for the user.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Made the chat model swappable via a single environment variable between OpenAI and free Hugging Face inference models, enabling zero-cost testing without touching pipeline code.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Streamed LLM responses token-by-token over Server-Sent Events so answers render progressively instead of blocking on full generation.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Secured the API with JWT auth and bcrypt-hashed passwords, with the admin user auto-reseeded on startup to survive Render&#39;s ephemeral filesystem wipes on redeploy.</span>
-                          </li>
-                        
-                      
-                        
-                      
-                    </ul>
-                  
-                  
-                    <div class="project-modal-section-title">
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M1.75 2.5h12.5a.25.25 0 0 1 .25.25v10.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V2.75a.25.25 0 0 1 .25-.25ZM0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75Zm4.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM1.5 12.28 4.5 8.5l3.25 4.06 2.5-3.13 2.75 2.85v1.22H1.5v-1.22Z"/></svg>
-                      Preview & Interface
-                    </div>
-                    <div class="gallery main-gallery project-modal-gallery">
-                      
+                    <div class="main-gallery project-modal-gallery">
                         <figure>
                           <div class="browser-chrome">
                             <div class="browser-chrome-left">
@@ -1604,22 +1162,12 @@
                                 <span class="browser-chrome-dot browser-chrome-dot-yellow"></span>
                                 <span class="browser-chrome-dot browser-chrome-dot-green"></span>
                               </div>
-                              <div class="browser-chrome-nav" aria-hidden="true">
-                                <span class="browser-nav-arrow">&lsaquo;</span>
-                                <span class="browser-nav-arrow">&rsaquo;</span>
-                              </div>
                             </div>
-                            <div class="browser-chrome-address">
-                              <svg class="browser-lock-icon" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4V4Zm1.5 2h5V4a2.5 2.5 0 0 0-5 0v2Z"/></svg>
-                              <span class="browser-protocol">https://</span>
-                              <span class="browser-domain">ytlens.madhavmakwana.dev</span>
-                            </div>
+                            <span class="preview-caption">YTLens Interface</span>
                             <div class="browser-chrome-actions">
-                              
                                 <a href="https://ytlens.madhavmakwana.dev" target="_blank" rel="noopener noreferrer" class="browser-chrome-btn browser-chrome-link" aria-label="Open live site in new tab" title="Open live site in new tab">
                                   <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5H4.5v8.5h8.5V9.75a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.75 15h-9A1.75 1.75 0 0 1 2 13.25v-9A1.75 1.75 0 0 1 3.75 2Zm6.5 0a.75.75 0 0 1 .75-.75h4.25a.75.75 0 0 1 .75.75v4.25a.75.75 0 0 1-1.5 0V3.56l-5.72 5.72a.75.75 0 0 1-1.06-1.06l5.72-5.72h-2.69a.75.75 0 0 1-.75-.75Z"/></svg>
                                 </a>
-                              
                               <button type="button" class="browser-chrome-btn browser-chrome-expand" aria-label="Expand preview image" title="Click to view full resolution">
                                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
                               </button>
@@ -1635,13 +1183,29 @@
                               <span>Click to enlarge</span>
                             </div>
                           </div>
-                          
-                            <figcaption class="project-modal-figcaption">YTLens Interface</figcaption>
-                          
                         </figure>
-                      
                     </div>
-                  
+                    <p class="project-outcome">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+                      </svg>
+                      Reranking cut top-3 retrieval misses by 33% on a 25-question benchmark.
+                    </p>
+                  </div>
+                      <h4 class="project-modal-section-title">Retrieval and evaluation</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Built an end-to-end RAG pipeline — sentence-boundary-aware chunking, text-embedding-3-small embeddings, and namespaced Pinecone storage that survives backend restarts and redeploys.</li>
+                    <li>Namespaced the vector store per video ID so retrieval for one video can never leak chunks from another, with the namespace doubling as an already-processed check.</li>
+                    <li>Benchmarked cross-encoder reranking (cross-encoder/ms-marco-MiniLM-L-2-v2) against a labeled evaluation set before shipping it as a configurable, memory-aware toggle — off by default on 512MB free-tier hosts to avoid OOM, enabled where headroom allows.</li>
+                    <li>Built a 25-question labeled retrieval evaluation harness across 4 configurations — found hybrid BM25+dense fusion underperformed dense-only at this corpus scale, while reranking cut top-3 retrieval misses by 33%.</li></ul>
+                      <h4 class="project-modal-section-title">Transcript access and streaming</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Designed a three-layer transcript fetch strategy with graceful degradation — direct fetch, then a residential proxy pass with a hard 3-second OS-level timeout overriding the library&#39;s own retry logic, then a manual-paste fallback — so no video is ever a hard failure for the user.</li>
+                    <li>Made the chat model swappable via a single environment variable between OpenAI and free Hugging Face inference models, enabling zero-cost testing without touching pipeline code.</li>
+                    <li>Streamed LLM responses token-by-token over Server-Sent Events so answers render progressively instead of blocking on full generation.</li></ul>
+                      <h4 class="project-modal-section-title">Authentication</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Secured the API with JWT auth and bcrypt-hashed passwords, with the admin user auto-reseeded on startup to survive Render&#39;s ephemeral filesystem wipes on redeploy.</li></ul>
                 </div>
                 <footer class="project-modal-footer">
                   <div class="project-modal-footer-nav">
@@ -1663,7 +1227,7 @@
                            rel="noopener noreferrer"
                            aria-label="View live demo of YTLens — RAG-Powered YouTube Q&amp;A System">
                           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
-                          Live Demo
+                          Live demo
                         </a>
                       
                       
@@ -1673,7 +1237,7 @@
                            rel="noopener noreferrer"
                            aria-label="View YTLens — RAG-Powered YouTube Q&amp;A System on GitHub">
                           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-                          GitHub Repo
+                          GitHub
                         </a>
                       
                     </div>
@@ -1702,107 +1266,28 @@
               
               <div class="project-modal-panel">
                 <header class="project-modal-header">
-                  <div class="project-modal-eyebrow-badge">
-                    <span class="eyebrow-dot"></span>
-                    <span>Project 3 of 3</span>
-                  </div>
-                  <h3>LLM Gateway — Secure, Cost-Aware Routing Proxy for LLM APIs</h3>
-                  
-                    <ul class="tech-stack-list">
-                      
-                        <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                      
-                        <li class="tech-chip tech-chip--redis">Redis</li>
-                      
-                        <li class="tech-chip tech-chip--faiss">FAISS</li>
-                      
-                        <li class="tech-chip tech-chip--docker">Docker</li>
-                      
-                        <li class="tech-chip tech-chip--aws-ec2">AWS EC2</li>
-                      
-                        <li class="tech-chip tech-chip--prometheus">Prometheus</li>
-                      
-                        <li class="tech-chip tech-chip--grafana">Grafana</li>
-                      
-                        <li class="tech-chip tech-chip--pytest">pytest</li>
-                      
-                    </ul>
-                  
+                  <div class="project-position">Project 3 of 3</div>
+                  <h3 id="project-name-2">LLM Gateway</h3>
+                  <p>Secure, Cost-Aware Routing Proxy for LLM APIs</p>
                 </header>
-                <div class="project-modal-content">
-                  <p class="project-modal-summary">Production-grade LLM gateway with circuit-breaker routing, dual-layer caching, prompt injection defense, and per-key budget enforcement — deployed to AWS EC2.</p>
-                  
-                    <div class="project-modal-section-title">
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm.75 4.75v5.5a.75.75 0 0 1-1.5 0v-5.5a.75.75 0 0 1 1.5 0ZM8 4a.875.875 0 1 1 0 1.75A.875.875 0 0 1 8 4Z"/></svg>
-                      Key Highlights & Architecture
+                <div class="project-modal-content" tabindex="0" role="region" aria-label="Project details">
+                  <div class="project-intro">
+                    <div class="project-brief">
+                      <h4>Overview</h4>
+                      <p class="project-modal-summary">Routes requests between Groq and OpenAI and enforces per-key budgets.</p>
+                      <h4>Tech stack</h4>
+                      <ul class="tech-stack-list" aria-label="Technology stack">
+                        <li class="tech-chip tech-chip--fastapi">FastAPI</li>
+                        <li class="tech-chip tech-chip--redis">Redis</li>
+                        <li class="tech-chip tech-chip--faiss">FAISS</li>
+                        <li class="tech-chip tech-chip--docker">Docker</li>
+                        <li class="tech-chip tech-chip--aws-ec2">AWS EC2</li>
+                        <li class="tech-chip tech-chip--prometheus">Prometheus</li>
+                        <li class="tech-chip tech-chip--grafana">Grafana</li>
+                        <li class="tech-chip tech-chip--pytest">pytest</li>
+                      </ul>
                     </div>
-                    <ul class="project-modal-highlights">
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Architected an OpenAI-compatible gateway (/v1/chat/completions) with circuit-breaker routing across Groq and OpenAI, auto-failing over on timeout or provider error.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Designed a hand-rolled closed/open/half-open circuit breaker that skips known-bad providers until a recovery timeout elapses, avoiding wasted calls to a failing provider.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Built dual-layer caching — Redis exact-match plus FAISS-backed semantic similarity — to short-circuit both identical and near-duplicate prompts before they hit a model.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Implemented embedding-similarity prompt injection/jailbreak detection that screens and blocks adversarial requests pre-inference, with audit logging of block reasons.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Built a per-API-key token/cost ledger enforcing hard budget caps, returning 429 on overrun to guarantee spend never exceeds a configured limit.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Kept ledger writes, cache writes, and metric recording off the synchronous response path via background tasks to minimize response latency.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Instrumented the full stack with Prometheus (custom cache/injection/provider metrics plus auto-instrumented HTTP metrics) and a provisioned, zero-touch Grafana dashboard.</span>
-                          </li>
-                        
-                      
-                        
-                          <li>
-                            <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
-                            <span>Wrote a pytest suite with a FakeProvider and fakeredis achieving full pipeline coverage — routing/fallback, breaker state transitions, caching, injection detection, and billing — with zero real API spend.</span>
-                          </li>
-                        
-                      
-                    </ul>
-                  
-                  
-                    <div class="project-modal-section-title">
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M1.75 2.5h12.5a.25.25 0 0 1 .25.25v10.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V2.75a.25.25 0 0 1 .25-.25ZM0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75Zm4.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM1.5 12.28 4.5 8.5l3.25 4.06 2.5-3.13 2.75 2.85v1.22H1.5v-1.22Z"/></svg>
-                      Preview & Interface
-                    </div>
-                    <div class="gallery main-gallery project-modal-gallery">
-                      
+                    <div class="main-gallery project-modal-gallery">
                         <figure>
                           <div class="browser-chrome">
                             <div class="browser-chrome-left">
@@ -1811,18 +1296,9 @@
                                 <span class="browser-chrome-dot browser-chrome-dot-yellow"></span>
                                 <span class="browser-chrome-dot browser-chrome-dot-green"></span>
                               </div>
-                              <div class="browser-chrome-nav" aria-hidden="true">
-                                <span class="browser-nav-arrow">&lsaquo;</span>
-                                <span class="browser-nav-arrow">&rsaquo;</span>
-                              </div>
                             </div>
-                            <div class="browser-chrome-address">
-                              <svg class="browser-lock-icon" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4V4Zm1.5 2h5V4a2.5 2.5 0 0 0-5 0v2Z"/></svg>
-                              <span class="browser-protocol">https://</span>
-                              <span class="browser-domain">github.com/Maddy-MM/llm-gateway</span>
-                            </div>
+                            <span class="preview-caption">LLM Gateway Architecture</span>
                             <div class="browser-chrome-actions">
-                              
                               <button type="button" class="browser-chrome-btn browser-chrome-expand" aria-label="Expand preview image" title="Click to view full resolution">
                                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
                               </button>
@@ -1838,13 +1314,29 @@
                               <span>Click to enlarge</span>
                             </div>
                           </div>
-                          
-                            <figcaption class="project-modal-figcaption">LLM Gateway Architecture</figcaption>
-                          
                         </figure>
-                      
                     </div>
-                  
+                    <p class="project-outcome">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+                      </svg>
+                      Automatically switches providers on timeouts or errors.
+                    </p>
+                  </div>
+                      <h4 class="project-modal-section-title">Routing and failover</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Architected an OpenAI-compatible gateway (/v1/chat/completions) with circuit-breaker routing across Groq and OpenAI, auto-failing over on timeout or provider error.</li>
+                    <li>Designed a hand-rolled closed/open/half-open circuit breaker that skips known-bad providers until a recovery timeout elapses, avoiding wasted calls to a failing provider.</li></ul>
+                      <h4 class="project-modal-section-title">Caching and safeguards</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Built dual-layer caching — Redis exact-match plus FAISS-backed semantic similarity — to short-circuit both identical and near-duplicate prompts before they hit a model.</li>
+                    <li>Implemented embedding-similarity prompt injection/jailbreak detection that screens and blocks adversarial requests pre-inference, with audit logging of block reasons.</li>
+                    <li>Built a per-API-key token/cost ledger enforcing hard budget caps, returning 429 on overrun to guarantee spend never exceeds a configured limit.</li></ul>
+                      <h4 class="project-modal-section-title">Performance and testing</h4>
+                      <ul class="project-modal-highlights">
+                    <li>Kept ledger writes, cache writes, and metric recording off the synchronous response path via background tasks to minimize response latency.</li>
+                    <li>Instrumented the full stack with Prometheus (custom cache/injection/provider metrics plus auto-instrumented HTTP metrics) and a provisioned, zero-touch Grafana dashboard.</li>
+                    <li>Wrote a pytest suite with a FakeProvider and fakeredis achieving full pipeline coverage — routing/fallback, breaker state transitions, caching, injection detection, and billing — with zero real API spend.</li></ul>
                 </div>
                 <footer class="project-modal-footer">
                   <div class="project-modal-footer-nav">
@@ -1867,7 +1359,7 @@
                            rel="noopener noreferrer"
                            aria-label="View LLM Gateway — Secure, Cost-Aware Routing Proxy for LLM APIs on GitHub">
                           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-                          GitHub Repo
+                          GitHub
                         </a>
                       
                     </div>
@@ -1887,14 +1379,11 @@
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
           <header class="other-projects-modal-header">
-            <div class="other-projects-eyebrow">
-              <span class="eyebrow-dot"></span>
-              <span>Project Directory</span>
-            </div>
-            <h3>Other Projects Archive</h3>
-            <p class="other-projects-modal-subtitle">A collection of machine learning APIs, NLP systems, and analytical applications.</p>
+            <div class="project-position">Project archive</div>
+            <h3>Other Projects</h3>
+            <p>Machine learning APIs, recommendations, and predictive models.</p>
           </header>
-          <div class="other-projects-modal-body" id="other-projects-modal-body">
+          <div class="other-projects-modal-body" id="other-projects-modal-body" tabindex="0" role="region" aria-label="Project list">
             <div class="other-projects-grid">
               
                 
@@ -1912,7 +1401,7 @@
                 
                 <article class="other-project-card">
                   <div class="other-project-card-header">
-                    <h4>Car Price Prediction API</h4>
+                    <h4><span aria-hidden="true">01</span>Car Price Prediction API</h4>
                     
                       <ul class="tech-stack-list other-project-tech-list">
                         
@@ -1969,7 +1458,7 @@
                            rel="noopener noreferrer"
                            aria-label="View live demo of Car Price Prediction API">
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
-                          <span>Live Demo</span>
+                          <span>Live demo</span>
                         </a>
                       
                       
@@ -2001,7 +1490,7 @@
                 
                 <article class="other-project-card">
                   <div class="other-project-card-header">
-                    <h4>Movie Recommender System</h4>
+                    <h4><span aria-hidden="true">02</span>Movie Recommender System</h4>
                     
                       <ul class="tech-stack-list other-project-tech-list">
                         
@@ -2056,7 +1545,7 @@
                            rel="noopener noreferrer"
                            aria-label="View live demo of Movie Recommender System">
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
-                          <span>Live Demo</span>
+                          <span>Live demo</span>
                         </a>
                       
                       
@@ -2088,7 +1577,7 @@
                 
                 <article class="other-project-card">
                   <div class="other-project-card-header">
-                    <h4>SMS Spam Classifier</h4>
+                    <h4><span aria-hidden="true">03</span>SMS Spam Classifier</h4>
                     
                       <ul class="tech-stack-list other-project-tech-list">
                         
@@ -2141,7 +1630,7 @@
                            rel="noopener noreferrer"
                            aria-label="View live demo of SMS Spam Classifier">
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
-                          <span>Live Demo</span>
+                          <span>Live demo</span>
                         </a>
                       
                       
@@ -2173,7 +1662,7 @@
                 
                 <article class="other-project-card">
                   <div class="other-project-card-header">
-                    <h4>Credit Card Customer Churn Prediction (ANN)</h4>
+                    <h4><span aria-hidden="true">04</span>Credit Card Customer Churn Prediction (ANN)</h4>
                     
                       <ul class="tech-stack-list other-project-tech-list">
                         
@@ -2239,7 +1728,7 @@
           <footer class="other-projects-modal-footer">
             <div class="other-projects-footer-info">
               <span class="footer-info-dot"></span>
-              <span class="other-projects-total-count">4 Projects in Archive</span>
+              <span class="other-projects-total-count">4 projects</span>
             </div>
             <a class="other-projects-github-profile-btn"
                href="https://github.com/Maddy-MM?tab=repositories"
@@ -2247,7 +1736,7 @@
                rel="noopener noreferrer"
                aria-label="View more repositories on GitHub">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-              <span>Explore All Repositories on GitHub</span>
+              <span>All GitHub repositories</span>
               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
             </a>
           </footer>
