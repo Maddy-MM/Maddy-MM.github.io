@@ -42,14 +42,15 @@
     <link rel="stylesheet" href="css/modern_normalize.css" />
     <link rel="stylesheet" href="css/html5bp.css">
     <link rel="stylesheet" href="css/main.css">
-    
+
     <link rel="preload" as="image" href="img/madhav.jpeg" fetchpriority="high">
-    
+
 
     <!-- Set a theme color that matches your website's primary color -->
     <meta name="theme-color" content="#fafafa">
 
     <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/body.css">
   </head>
 
   <body id="top">
@@ -84,7 +85,7 @@
               <a href="mailto:madhavmakwana.mm@gmail.com">Get in touch</a>
             </div>
           </div>
-          
+
           <button class="portrait" type="button" aria-label="View full photo of Madhav Makwana">
             <img src="img/madhav.jpeg" alt="Madhav Makwana" fetchpriority="high">
             <span>Delhi, India <b>DTU ’26</b></span>
@@ -159,550 +160,251 @@
       </div>
     </header>
 
-    <div class="page-content">
-      <div class="container">
-        <main>
-          <div class="mobile-sidebar-banner">
-            <button type="button" class="mobile-sidebar-banner-btn" id="open-sidebar-banner-btn" aria-label="Explore Education, Skills and Background">
-              <div class="banner-left">
-                <span class="banner-icon-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                </span>
-                <div class="banner-text-group">
-                  <span class="banner-title">Education, Skills &amp; Background</span>
-                  <span class="banner-subtitle">Tap to view DTU, tech stack, and hobbies</span>
-                </div>
-              </div>
-              <span class="banner-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
-              </span>
-            </button>
+
+
+<main class="portfolio-preview">
+  <div class="container">
+    <section id="projects">
+      <div class="section-line">
+        <h2><span><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 11l-2.5 2.5L9 16m6-5 2.5 2.5L15 16"/></svg></span>Featured Projects</h2>
+        <div class="slide-tools">
+          <button aria-label="Previous project">←</button>
+          <span aria-live="polite">1 / 3</span>
+          <button aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="project-strip">
+
+        <button class="project-card is-centered" data-project-index="0" aria-haspopup="dialog" aria-label="View ResearchMind details">
+          <span class="cover"><img src="img/researchmind.webp" alt=""></span>
+          <span class="card-copy">
+            <span class="project-name">ResearchMind <span aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+            <span class="description">AI agents research a question in parallel and write a report. A separate agent checks key claims against fresh sources.</span>
+            <span class="tools"><span class="tech-chip">FastAPI</span><span class="tech-chip">LangGraph</span><span class="tech-chip">MCP</span></span>
+          </span>
+        </button>
+
+        <button class="project-card is-centered" data-project-index="1" aria-haspopup="dialog" aria-label="View YTLens details">
+          <span class="cover"><img src="img/ytlens.webp" alt=""></span>
+          <span class="card-copy">
+            <span class="project-name">YTLens <span aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+            <span class="description">Answers questions using the transcript of a YouTube video. Reranking cut top-3 retrieval misses by 33% on a 25-question benchmark.</span>
+            <span class="tools"><span class="tech-chip">FastAPI</span><span class="tech-chip">LangChain</span><span class="tech-chip">Pinecone</span></span>
+          </span>
+        </button>
+
+        <button class="project-card is-centered" data-project-index="2" aria-haspopup="dialog" aria-label="View LLM Gateway details">
+          <span class="cover"><img src="img/llm-gateway.webp" alt=""></span>
+          <span class="card-copy">
+            <span class="project-name">LLM Gateway <span aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+            <span class="description">Routes requests between Groq and OpenAI and enforces per-key budgets. Automatically switches providers on timeouts or errors.</span>
+            <span class="tools"><span class="tech-chip">FastAPI</span><span class="tech-chip">Redis</span><span class="tech-chip">FAISS</span></span>
+          </span>
+        </button>
+
+      </div>
+      <button id="open-other-projects-btn" type="button" aria-haspopup="dialog" aria-controls="other-projects-modal-overlay">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        Other projects <span>4</span>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </button>
+    </section>
+    <div class="background-pair">
+      <section id="experience">
+        <h2><span><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M4 6h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM2 11q10 5 20 0M12 12v3"/></svg></span>Work Experience</h2>
+
+        <article class="credential">
+        <div class="identity">
+          <img src="img/appsoleut-games.png" alt="">
+          <div><h3>Data Science Intern</h3><a href="https://www.appsoleutgames.com/" target="_blank" rel="noopener noreferrer">Appsoleut Games ↗</a></div>
+          <small>Jun 2025 – Aug 2025</small>
+        </div>
+        <p>Worked on player retention analytics and churn prediction for a driving simulator game.</p>
+        <ul><li>Segmented players into low, medium and high-risk cohorts.</li><li>Provided retention insights for onboarding optimization.</li></ul>
+        <div class="numbers"><div><b>10K+</b>gameplay sessions analyzed</div><div><b>&gt; 0.80</b>churn model AUC</div></div>
+        </article>
+
+      </section>
+      <section id="education">
+        <h2><span><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9 12 4 22 9 12 14Z M6 11v6q6 5 12 0v-6M22 9v7"/></svg></span>Education</h2>
+
+        <article class="credential">
+        <div class="identity"><img src="img/DTU_logo.webp" alt=""><div><h3>Delhi Technological University</h3>Delhi, India</div></div>
+        <div class="studies">
+            <div>B.Tech in Engineering Physics</div><div>Minor in Computer Science</div>
           </div>
-          
-            <section id="experience" class="work-section">
-              <h2 class="section-heading">
-                <span class="section-label-pill">
-                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M4 6h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM2 11q10 5 20 0M12 12v3"/>
-                  </svg>
-                  Work Experience
-                </span>
-              </h2>
-              <article class="work-panel job">
-                <div class="job-heading"><img class="job-mark" src="img/appsoleut-games.png" alt="" width="50" height="50">
-                  <div>
-                    <h3>Data Science Intern</h3><a href="https://www.appsoleutgames.com/" target="_blank" rel="noopener noreferrer">Appsoleut Games ↗</a>
-                  </div><span class="job-period">Jun 2025 – Aug 2025</span>
-                </div><p>Worked on player retention analytics and churn prediction for a driving simulator game.</p>
-                <div class="job-metrics">
-                  <div><strong>10K+</strong> gameplay sessions analyzed</div>
-                  <div><strong>&gt; 0.80</strong> churn model AUC</div>
-                </div>
-                <ul>
-                  <li>Segmented players into low, medium and high-risk cohorts.</li>
-                  <li>Provided retention insights for onboarding optimization.</li>
-                </ul>
-              </article>
-            </section>
-            <section id="projects" class="content-section">
-              <h2 class="section-heading">
-                <span class="section-label-pill">
-                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 11l-2.5 2.5L9 16m6-5 2.5 2.5L15 16"/>
-                  </svg>
-                  Featured Projects
-                </span>
-              </h2>
-              <div class="projects-frame">
-              <div class="project-carousel">
-                <div class="project-carousel-track" id="project-carousel-track" tabindex="0" aria-label="Featured projects, scroll to browse">
-                <div class="project-card-slot">
-                <button class="project-card" type="button" data-project-index="0" aria-haspopup="dialog" aria-label="View details for ResearchMind">
-                    <div class="project-card-thumb">
-                      <span class="project-card-badge" aria-hidden="true">
-                        <span class="project-card-badge-dot"></span>
-                        Viewing
-                      </span>
-                      <img src="img/researchmind.webp" alt="" loading="lazy" decoding="async">
-                    </div>
-                  <div class="project-card-body">
-                    <h3 class="project-card-title">ResearchMind</h3><p class="project-card-teaser">AI agents research a question in parallel and write a report. A separate agent checks key claims against fresh sources.</p>
-                        <ul class="tech-stack-list project-card-chips project-card-chips--collapsed">
-                            <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                            <li class="tech-chip tech-chip--langgraph">LangGraph</li>
-                            <li class="tech-chip tech-chip--mcp">MCP</li>
-                            <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                          <li class="tech-chip tech-chip-more">+3</li>
-                        </ul>
-                      <ul class="tech-stack-list project-card-chips project-card-chips--expanded">
-                          <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                          <li class="tech-chip tech-chip--langgraph">LangGraph</li>
-                          <li class="tech-chip tech-chip--mcp">MCP</li>
-                          <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                          <li class="tech-chip tech-chip--jwt">JWT</li>
-                          <li class="tech-chip tech-chip--prometheus">Prometheus</li>
-                          <li class="tech-chip tech-chip--docker">Docker</li>
-                      </ul>
+        <div class="numbers"><div><b>7.21</b>CGPA</div><div><b>2026</b>Graduating class</div></div>
+        </article>
 
-                    <div class="project-card-more" aria-hidden="true">
-                      <span>View details</span>
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8.53 10.97a.75.75 0 0 1-1.06 0L3.22 6.78a.75.75 0 0 1 1.06-1.06L8 9.44l3.72-3.72a.75.75 0 1 1 1.06 1.06L8.53 10.97Z"/></svg>
-                    </div>
-                  </div>
-                </button>
-                </div>
-                <div class="project-card-slot">
-                <button class="project-card" type="button" data-project-index="1" aria-haspopup="dialog" aria-label="View details for YTLens">
-                    <div class="project-card-thumb">
-                      <span class="project-card-badge" aria-hidden="true">
-                        <span class="project-card-badge-dot"></span>
-                        Viewing
-                      </span>
-                      <img src="img/ytlens.webp" alt="" loading="lazy" decoding="async">
-                    </div>
-                  <div class="project-card-body">
-                    <h3 class="project-card-title">YTLens</h3><p class="project-card-teaser">Answers questions using the transcript of a YouTube video. Reranking cut top-3 retrieval misses by 33% on a 25-question benchmark.</p>
-                        <ul class="tech-stack-list project-card-chips project-card-chips--collapsed">
-                            <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                            <li class="tech-chip tech-chip--langchain">LangChain</li>
-                            <li class="tech-chip tech-chip--pinecone">Pinecone</li>
-                            <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                          <li class="tech-chip tech-chip-more">+2</li>
-                        </ul>
-                      <ul class="tech-stack-list project-card-chips project-card-chips--expanded">
-                          <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                          <li class="tech-chip tech-chip--langchain">LangChain</li>
-                          <li class="tech-chip tech-chip--pinecone">Pinecone</li>
-                          <li class="tech-chip tech-chip--openai-api">OpenAI API</li>
-                          <li class="tech-chip tech-chip--cross-encoder-reranking">Cross-Encoder Reranking</li>
-                          <li class="tech-chip tech-chip--jwt">JWT</li>
-                      </ul>
+      </section>
+    </div>
+    <section id="skills">
+      <h2><span><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span>Technical Expertise</h2>
+      <div class="expertise">
 
-                    <div class="project-card-more" aria-hidden="true">
-                      <span>View details</span>
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8.53 10.97a.75.75 0 0 1-1.06 0L3.22 6.78a.75.75 0 0 1 1.06-1.06L8 9.44l3.72-3.72a.75.75 0 1 1 1.06 1.06L8.53 10.97Z"/></svg>
-                    </div>
-                  </div>
-                </button>
-                </div>
-                <div class="project-card-slot">
-                <button class="project-card" type="button" data-project-index="2" aria-haspopup="dialog" aria-label="View details for LLM Gateway">
-                    <div class="project-card-thumb">
-                      <span class="project-card-badge" aria-hidden="true">
-                        <span class="project-card-badge-dot"></span>
-                        Viewing
-                      </span>
-                      <img src="img/llm-gateway.webp" alt="" loading="lazy" decoding="async">
-                    </div>
-                  <div class="project-card-body">
-                    <h3 class="project-card-title">LLM Gateway</h3><p class="project-card-teaser">Routes requests between Groq and OpenAI and enforces per-key budgets. Automatically switches providers on timeouts or errors.</p>
-                        <ul class="tech-stack-list project-card-chips project-card-chips--collapsed">
-                            <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                            <li class="tech-chip tech-chip--redis">Redis</li>
-                            <li class="tech-chip tech-chip--faiss">FAISS</li>
-                            <li class="tech-chip tech-chip--docker">Docker</li>
-                          <li class="tech-chip tech-chip-more">+4</li>
-                        </ul>
-                      <ul class="tech-stack-list project-card-chips project-card-chips--expanded">
-                          <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                          <li class="tech-chip tech-chip--redis">Redis</li>
-                          <li class="tech-chip tech-chip--faiss">FAISS</li>
-                          <li class="tech-chip tech-chip--docker">Docker</li>
-                          <li class="tech-chip tech-chip--aws-ec2">AWS EC2</li>
-                          <li class="tech-chip tech-chip--prometheus">Prometheus</li>
-                          <li class="tech-chip tech-chip--grafana">Grafana</li>
-                          <li class="tech-chip tech-chip--pytest">pytest</li>
-                      </ul>
 
-                    <div class="project-card-more" aria-hidden="true">
-                      <span>View details</span>
-                      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8.53 10.97a.75.75 0 0 1-1.06 0L3.22 6.78a.75.75 0 0 1 1.06-1.06L8 9.44l3.72-3.72a.75.75 0 1 1 1.06 1.06L8.53 10.97Z"/></svg>
-                    </div>
-                  </div>
-                </button>
-                </div>
-                </div>
-              </div>
-              <div class="carousel-controls">
-                <button class="carousel-arrow carousel-arrow-prev" type="button" aria-label="Previous project" disabled>
-                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L6.56 8.5l4.22 4.22a.75.75 0 1 1-1.06 1.06L4.94 9.03a.75.75 0 0 1 0-1.06l4.78-4.78a.75.75 0 0 1 1.06 0Z"/></svg>
-                </button>
-                <div class="carousel-dots" id="project-carousel-dots" role="tablist" aria-label="Select featured project">
-                    <button class="carousel-dot is-active" type="button" role="tab" aria-label="Go to ResearchMind" aria-selected="true"></button>
-                    <button class="carousel-dot" type="button" role="tab" aria-label="Go to YTLens" aria-selected="false"></button>
-                    <button class="carousel-dot" type="button" role="tab" aria-label="Go to LLM Gateway" aria-selected="false"></button>
-                </div>
-                <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Next project">
-                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.22 3.22a.75.75 0 0 1 1.06 0l4.78 4.78a.75.75 0 0 1 0 1.06l-4.78 4.78a.75.75 0 0 1-1.06-1.06L9.44 8.5 5.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
-                </button>
-              </div>
+        <div><h3><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 3h16v7H4zM4 14h16v7H4zM8 6.5h1M8 17.5h1"/></svg>Backend</h3>
 
-              
-                <div class="other-projects-rail-divider"></div>
-                <button type="button" class="other-projects-trigger" id="open-other-projects-btn" aria-haspopup="dialog" aria-label="Explore other projects archive">
-                  <div class="other-projects-trigger-left">
-                    <span class="other-projects-trigger-icon" aria-hidden="true">
-                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h3l1.5 2h4.5A1.5 1.5 0 0 1 14 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5v-9Z"/></svg>
-                    </span>
-                    <span class="other-projects-trigger-text">Other Projects</span>
-                  </div>
-                  <div class="other-projects-trigger-right">
-                    <span class="other-projects-count-badge">4</span>
-                    <span class="other-projects-trigger-arrow" aria-hidden="true">
-                      <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
-                    </span>
-                  </div>
-                </button>
-              
-              </div>
-            </section>
-          
-
-          
-            <section id="volunteer" class="work-section">
-              <h2 class="section-heading">
-                <span class="section-label-pill">
-                  <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7Z M9 12h6m-3-3v6"/>
-                  </svg>
-                  Volunteer Experience
-                </span>
-              </h2>
-              <article class="work-panel job">
-                <div class="job-heading">
-                  <svg class="job-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
-                    <path d="M5 9q2-.6 4 .3M5 13q2-.6 4 .3M15 9.3q2-.9 4-.3M15 13.3q2-.9 4-.3"/>
-                  </svg>
-                  <div>
-                    <h3>Educator</h3><a href="https://www.nsssfoundation.org/" target="_blank" rel="noopener noreferrer">Nanua Samagra Sewa Samiti ↗</a>
-                  </div>
-                  <div class="volunteer-impact"><strong>6+</strong> teaching sessions</div>
-                </div><p>Taught mathematics and science to underprivileged children.</p>
-                <ul>
-                  <li>Helped students improve academic understanding.</li>
-                </ul>
-              </article>
-              <article class="work-panel job">
-                <div class="job-heading">
-                  <svg class="job-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="9" cy="8" r="3.5"/>
-                    <path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 4 6"/>
-                  </svg>
-                  <div>
-                    <h3>Mentor</h3><a href="https://deshkementor.com/" target="_blank" rel="noopener noreferrer">Desh Ke Mentor ↗</a>
-                  </div>
-                  <div class="volunteer-impact"><strong>4</strong> students mentored 1:1</div>
-                </div><p>Mentored students on academics and career planning.</p>
-              </article>
-            </section>
-          
-
-          
-        </main>
-
-        <!-- Sidebar Section -->
-        <aside class="page-sidebar" id="page-sidebar" aria-label="Education, Skills and Background">
-          <div class="sidebar-drawer-header">
-            <div class="sidebar-drawer-drag-pill" aria-hidden="true"></div>
-            <div class="sidebar-drawer-header-content">
-              <h2 class="sidebar-drawer-title">Profile overview</h2>
-              <button type="button" class="sidebar-drawer-close" id="sidebar-drawer-close" aria-label="Close sidebar drawer">
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              </button>
-            </div>
+          <div class="technology">
+            <img src="img/tech/python.svg" alt="">Python
           </div>
-          
-            <section id="education" class="content-section">
-              <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 9 12 4 22 9 12 14Z M6 11v6q6 5 12 0v-6M22 9v7"/>
-                </svg>
-                Education
-              </h2>
-              
-                <section class="education-card">
-                  <div class="education-header">
-                    
-                      <img class="education-logo"
-                           src="img/DTU_logo.webp"
-                           alt="Delhi Technological University logo"
-                           width="44"
-                           height="44"
-                           loading="lazy"
-                           decoding="async">
-                    
-                    <div class="education-heading-group">
-                      <h3 class="education-name">
-                        
-                          Delhi Technological University
-                        
-                      </h3>
-                      
-                        <p class="section-label education-location">
-                          <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M8 .5C5.1.5 2.75 2.85 2.75 5.75c0 3.94 5.25 9.75 5.25 9.75s5.25-5.81 5.25-9.75C13.25 2.85 10.9.5 8 .5Zm0 7.15a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></svg>
-                          Delhi, India
-                        </p>
-                      
-                    </div>
-                  </div>
-                  <ul class="education-degrees">
-                    <li>B.Tech in Engineering Physics</li>
-                    <li>Minor in Computer Science</li>
-                  </ul>
-                  <dl class="education-facts">
-                    <div><dt>CGPA</dt><dd>7.21</dd></div>
-                    <div><dt>Class of</dt><dd>2026</dd></div>
-                  </dl>
-                </section>
-              
-            </section>
-          
 
-          
-            <section id="skills" class="content-section">
-              <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
-                </svg>
-                Skills
-              </h2>
-              <ul class="unstyled-list skill-list" tabindex="0" aria-label="Skill proficiency">
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">Python</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">92%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 92%"
-                           role="meter"
-                           aria-label="Python"
-                           aria-valuenow="92"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">FastAPI</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">92%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 92%"
-                           role="meter"
-                           aria-label="FastAPI"
-                           aria-valuenow="92"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">LangGraph</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">88%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 88%"
-                           role="meter"
-                           aria-label="LangGraph"
-                           aria-valuenow="88"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">RAG Systems</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">90%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 90%"
-                           role="meter"
-                           aria-label="RAG Systems"
-                           aria-valuenow="90"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">LangChain</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">85%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 85%"
-                           role="meter"
-                           aria-label="LangChain"
-                           aria-valuenow="85"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">Docker</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">85%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 85%"
-                           role="meter"
-                           aria-label="Docker"
-                           aria-valuenow="85"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name skill-name-long">Vector Databases (Pinecone, FAISS)</h3>
-                      <span class="skill-badge">Advanced <span class="skill-percent">82%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 82%"
-                           role="meter"
-                           aria-label="Vector Databases (Pinecone, FAISS)"
-                           aria-valuenow="82"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">Redis</h3>
-                      <span class="skill-badge">Intermediate <span class="skill-percent">78%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 78%"
-                           role="meter"
-                           aria-label="Redis"
-                           aria-valuenow="78"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">Machine Learning</h3>
-                      <span class="skill-badge">Intermediate <span class="skill-percent">80%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 80%"
-                           role="meter"
-                           aria-label="Machine Learning"
-                           aria-valuenow="80"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-                  <li class="skill-item">
-                    <div class="skill-header">
-                      <h3 class="skill-name">SQL</h3>
-                      <span class="skill-badge">Intermediate <span class="skill-percent">80%</span></span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill"
-                           style="--target-width: 80%"
-                           role="meter"
-                           aria-label="SQL"
-                           aria-valuenow="80"
-                           aria-valuemin="0"
-                           aria-valuemax="100"></div>
-                    </div>
-                  </li>
-                
-              </ul>
-            </section>
-          
+          <div class="technology">
+            <img src="img/tech/fastapi.svg" alt="">FastAPI
+          </div>
 
-          
-            <section id="languages" class="content-section">
-              <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 5h12M8 2v3m3 0q-1 8-9 12M5 9q2 4 6 6m1 6 5-12 5 12m-8-4h6"/>
-                </svg>
-                Languages
-              </h2>
-              <div class="languages-grid">
-                
-                  <div class="language-card">
-                    <span class="language-name">English</span>
-                    <span class="language-badge">Professional</span>
-                  </div>
-                
-                  <div class="language-card">
-                    <span class="language-name">Hindi</span>
-                    <span class="language-badge">Native</span>
-                  </div>
-                
+          <div class="technology">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 13a5 5 0 1 0-3-3l-8 8v3h4v-3h3z"/></svg>
+            JWT
+          </div>
+
+          <div class="technology">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v12H6z M6 6l12 12 M6 18 18 6"/></svg>
+            MCP
+          </div>
+
+        </div>
+
+
+        <div><h3><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>AI &amp; machine learning</h3>
+
+          <div class="technology">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v12H6z M6 6l12 12 M6 18 18 6"/></svg>
+            LangGraph
+          </div>
+
+          <div class="technology">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+            LangChain
+          </div>
+
+          <div class="technology">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg>
+            RAG systems
+          </div>
+
+          <div class="technology">
+            <img src="img/tech/scikitlearn.svg" alt="">Scikit-learn
+          </div>
+
+          <div class="technology">
+            <img src="img/tech/tensorflow.svg" alt="">TensorFlow
+          </div>
+
+        </div>
+
+
+        <div><h3><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 18a5 5 0 0 1-1-9.9A7 7 0 0 1 19 10a4 4 0 0 1 0 8ZM9 14l3-3 3 3m-3-3v10"/></svg>Cloud &amp; monitoring</h3>
+
+          <div class="technology">
+            <img src="img/tech/amazonwebservices.svg" alt="">AWS EC2
+          </div>
+
+          <div class="technology">
+            <img src="img/tech/docker.svg" alt="">Docker
+          </div>
+
+          <div class="technology">
+            <img src="img/tech/prometheus.svg" alt="">Prometheus
+          </div>
+
+          <div class="technology">
+            <img src="img/tech/grafana.svg" alt="">Grafana
+          </div>
+
+        </div>
+
+
+        <div><h3><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>Data &amp; storage</h3>
+
+          <div class="technology">
+            <img src="img/tech/redis.svg" alt="">Redis
+          </div>
+
+          <div class="technology">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>
+            SQL
+          </div>
+
+          <div class="technology">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>
+            Pinecone
+          </div>
+
+          <div class="technology">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg>
+            FAISS
+          </div>
+
+          <div class="technology">
+            <img src="img/tech/pandas.svg" alt="">Pandas
+          </div>
+
+        </div>
+
+      </div>
+      <div id="languages">
+        <h3><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 8-9 12M5 9q2 4 6 6m1 6 5-12 5 12m-8-4h6"/></svg>Spoken languages</h3>
+        <div><strong>English</strong><span>Professional</span></div><div><strong>Hindi</strong><span>Native</span></div>
+      </div>
+    </section>
+    <div class="personal">
+      <div>
+        <section id="volunteer">
+          <h2><span><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7Z M9 12h6m-3-3v6"/></svg></span>Volunteering</h2>
+          <div class="service-list">
+
+            <article>
+              <div>
+                <h3>Educator</h3>
+                <a href="https://www.nsssfoundation.org/" target="_blank" rel="noopener noreferrer">Nanua Samagra Sewa Samiti ↗</a>
+                <p>Taught mathematics and science to underprivileged children. Helped students improve academic understanding.</p>
               </div>
-            </section>
-          
-          
-            <section id="achievements" class="content-section">
-              <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v6m-5 0h10"/>
-                </svg>
-                Achievements
-              </h2>
-              <div class="achievement-compact-list">
-                
-                  <div class="achievement-compact-item">
-                    <h3 class="achievement-compact-title">
-                      <svg class="achievement-mark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="9" r="6.5"/>
-                        <path d="m8 14-1.5 8 5.5-3 5.5 3-1.5-8M9.5 9l1.7 1.7 3.3-3.4"/>
-                      </svg>
-                      NPTEL Achievement
-                    </h3>
-                    <p class="achievement-compact-summary">Ranked among the top 5% in NPTEL Introduction to Database and featured in the Q4 toppers list.</p>
-                  </div>
-                
-                  <div class="achievement-compact-item">
-                    <h3 class="achievement-compact-title">
-                      <svg class="achievement-mark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="9" r="6.5"/>
-                        <path d="m8 14-1.5 8 5.5-3 5.5 3-1.5-8M9.5 9l1.7 1.7 3.3-3.4"/>
-                      </svg>
-                      Olympiad Achievements
-                    </h3>
-                    <p class="achievement-compact-summary">Qualified Level 2 in SOF Olympiads with notable international and Delhi rankings.</p>
-                  </div>
-                
-              </div>
-            </section>
-          
+              <div class="impact"><strong>6+</strong>teaching sessions</div>
+            </article>
 
-          
-            <section id="hobbies" class="content-section">
-              <h2 class="section-heading">
-                <svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9ZM19 2v5m-2.5-2.5h5M5 17v4m-2-2h4"/>
-                </svg>
-                Hobbies
-              </h2>
-              <div class="hobby-card-wrapper">
+            <article>
+              <div>
+                <h3>Mentor</h3>
+                <a href="https://deshkementor.com/" target="_blank" rel="noopener noreferrer">Desh Ke Mentor ↗</a>
+                <p>Mentored students on academics and career planning. </p>
+              </div>
+              <div class="impact"><strong>4</strong>students mentored 1:1</div>
+            </article>
+
+          </div>
+        </section>
+        <section id="achievements">
+          <h2><span><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v6m-5 0h10"/></svg></span>Achievements</h2>
+          <div class="awards">
+
+            <article>
+
+              <strong>Top 5%</strong>
+              <h3>NPTEL</h3>
+              <p>Featured on the Q4 toppers list for Introduction to Database.</p>
+
+            </article>
+
+            <article>
+
+              <strong>Level 2</strong>
+              <h3>SOF Olympiads</h3>
+              <p>Qualified with notable international and Delhi rankings.</p>
+
+            </article>
+
+          </div>
+        </section>
+      </div>
+      <section id="hobbies">
+        <h2><span><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9ZM19 2v5m-2.5-2.5h5M5 17v4m-2-2h4"/></svg></span>Hobbies</h2>
+        <div class="hobby-card-wrapper">
                 <div class="hobby-tabs-nav" role="tablist" aria-label="Select hobby">
-                  
+
                     <button class="hobby-tab-btn is-active"
                             type="button"
                             role="tab"
@@ -710,9 +412,12 @@
                             aria-selected="true"
                             aria-controls="hobby-panel-0"
                             id="hobby-tab-0">
+
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v13H3zM8 2l4 4 4-4M7 22h10"/></svg>
+
                       TV Shows
                     </button>
-                  
+
                     <button class="hobby-tab-btn"
                             type="button"
                             role="tab"
@@ -720,9 +425,12 @@
                             aria-selected="false"
                             aria-controls="hobby-panel-1"
                             id="hobby-tab-1">
+
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+
                       Reading
                     </button>
-                  
+
                     <button class="hobby-tab-btn"
                             type="button"
                             role="tab"
@@ -730,37 +438,40 @@
                             aria-selected="false"
                             aria-controls="hobby-panel-2"
                             id="hobby-tab-2">
+
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 11 12ZM18 3v6m-3-3h6"/></svg>
+
                       Night Walks
                     </button>
-                  
+
                 </div>
                 <div class="hobby-panels-container">
-                  
+
                     <article class="hobby-card hobby-tabpanel is-active"
                              role="tabpanel"
                              id="hobby-panel-0"
                              aria-labelledby="hobby-tab-0"
                              data-hobby-index="0">
-                      
+
                         <div class="hobby-media">
                           <img width="600"
                                height="338"
                                src="img/entertainment.webp"
                                alt="The Sopranos"
                                loading="eager"
-                               decoding="async">
+                               decoding="sync">
                           <div class="hobby-media-overlay" aria-hidden="true"></div>
                           <span class="hobby-tag">The Sopranos</span>
                         </div>
-                      
+
                       <div class="hobby-body">
                         <h3 class="hobby-title">TV Shows</h3>
-                        
+
                           <p class="hobby-summary">A good crime thriller or mystery drama is usually how I switch off after a long day of coding. Big fan of character-driven classics like The Sopranos and Bosch, along with the comforting mystery-solving quirks in Monk and The Mentalist. There&#39;s something deeply engaging about complex protagonists and sharp dialogue.</p>
                           <button type="button" class="hobby-read-more-btn" aria-label="Read full description for TV Shows" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
-                        
+
                       </div>
-                      
+
                         <div class="hobby-overlay-panel" aria-hidden="true">
                           <div class="hobby-overlay-header">
                             <button type="button" class="hobby-overlay-close-btn" aria-label="Close TV Shows description">
@@ -772,34 +483,34 @@
                             <p class="hobby-overlay-text">A good crime thriller or mystery drama is usually how I switch off after a long day of coding. Big fan of character-driven classics like The Sopranos and Bosch, along with the comforting mystery-solving quirks in Monk and The Mentalist. There&#39;s something deeply engaging about complex protagonists and sharp dialogue.</p>
                           </div>
                         </div>
-                      
+
                     </article>
-                  
+
                     <article class="hobby-card hobby-tabpanel"
                              role="tabpanel"
                              id="hobby-panel-1"
                              aria-labelledby="hobby-tab-1"
                              data-hobby-index="1">
-                      
+
                         <div class="hobby-media">
                           <img width="600"
                                height="338"
                                src="img/reading.webp"
                                alt="The Adventures of Feluda"
                                loading="eager"
-                               decoding="async">
+                               decoding="sync">
                           <div class="hobby-media-overlay" aria-hidden="true"></div>
                           <span class="hobby-tag">The Adventures of Feluda</span>
                         </div>
-                      
+
                       <div class="hobby-body">
                         <h3 class="hobby-title">Reading</h3>
-                        
+
                           <p class="hobby-summary">I enjoy reading whenever I get a quiet moment, particularly classic Indian fiction and detective stories. Ruskin Bond&#39;s nostalgic tales of the Himalayan hills and Satyajit Ray&#39;s Feluda mysteries are perennial favorites. I gravitate toward narrative simplicity, charming atmosphere, and stories that stay with you long after the last page.</p>
                           <button type="button" class="hobby-read-more-btn" aria-label="Read full description for Reading" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
-                        
+
                       </div>
-                      
+
                         <div class="hobby-overlay-panel" aria-hidden="true">
                           <div class="hobby-overlay-header">
                             <button type="button" class="hobby-overlay-close-btn" aria-label="Close Reading description">
@@ -811,34 +522,34 @@
                             <p class="hobby-overlay-text">I enjoy reading whenever I get a quiet moment, particularly classic Indian fiction and detective stories. Ruskin Bond&#39;s nostalgic tales of the Himalayan hills and Satyajit Ray&#39;s Feluda mysteries are perennial favorites. I gravitate toward narrative simplicity, charming atmosphere, and stories that stay with you long after the last page.</p>
                           </div>
                         </div>
-                      
+
                     </article>
-                  
+
                     <article class="hobby-card hobby-tabpanel"
                              role="tabpanel"
                              id="hobby-panel-2"
                              aria-labelledby="hobby-tab-2"
                              data-hobby-index="2">
-                      
+
                         <div class="hobby-media">
                           <img width="600"
                                height="338"
                                src="img/walking.webp"
                                alt="Quiet Trails"
                                loading="eager"
-                               decoding="async">
+                               decoding="sync">
                           <div class="hobby-media-overlay" aria-hidden="true"></div>
                           <span class="hobby-tag">Quiet Trails</span>
                         </div>
-                      
+
                       <div class="hobby-body">
                         <h3 class="hobby-title">Night Walks</h3>
-                        
+
                           <p class="hobby-summary">Taking long evening walks is my favorite ritual to disconnect from screens and decompress after a day at the keyboard. Whether exploring quiet neighborhood trails or walking under city lights with a podcast or ambient soundtrack, it&#39;s where my best debugging breakthroughs and project ideas usually happen.</p>
                           <button type="button" class="hobby-read-more-btn" aria-label="Read full description for Night Walks" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
-                        
+
                       </div>
-                      
+
                         <div class="hobby-overlay-panel" aria-hidden="true">
                           <div class="hobby-overlay-header">
                             <button type="button" class="hobby-overlay-close-btn" aria-label="Close Night Walks description">
@@ -850,26 +561,16 @@
                             <p class="hobby-overlay-text">Taking long evening walks is my favorite ritual to disconnect from screens and decompress after a day at the keyboard. Whether exploring quiet neighborhood trails or walking under city lights with a podcast or ambient soundtrack, it&#39;s where my best debugging breakthroughs and project ideas usually happen.</p>
                           </div>
                         </div>
-                      
+
                     </article>
-                  
+
                 </div>
               </div>
-            </section>
-          
-        </aside>
-      </div>
+      </section>
     </div>
-
-    <!-- Mobile Sidebar Drawer Overlay & Floating Trigger -->
-    <div class="sidebar-drawer-overlay" id="sidebar-drawer-overlay" aria-hidden="true"></div>
-    <button type="button" class="mobile-sidebar-fab" id="open-sidebar-fab" aria-label="Open Education, Skills &amp; Background sidebar">
-      <span class="fab-icon-wrap" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      </span>
-      <span>Skills &amp; Details</span>
-      <span class="fab-arrow" aria-hidden="true">❯</span>
-    </button>
+  </div>
+</main>
+<script src="js/project-strip.js" defer></script>
 
     <footer class="page-footer" id="contact">
       <div class="container">
@@ -955,7 +656,7 @@
       </div>
     </footer>
 
-    
+
       <div class="project-modal-overlay" id="project-modal-overlay" role="dialog" aria-modal="true" aria-label="Project details">
         <button class="project-modal-nav project-modal-prev" type="button" aria-label="Previous project">
           <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L6.56 8.5l4.22 4.22a.75.75 0 1 1-1.06 1.06L4.94 9.03a.75.75 0 0 1 0-1.06l4.78-4.78a.75.75 0 0 1 1.06 0Z"/></svg>
@@ -968,32 +669,32 @@
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
           <div class="project-modal-panels">
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-                  
-                
-              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               <div class="project-modal-panel is-active">
                 <header class="project-modal-header">
                   <div class="project-position">Project 1 of 3</div>
@@ -1082,9 +783,9 @@
                       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5.22 3.22a.75.75 0 0 1 1.06 0l4.78 4.78a.75.75 0 0 1 0 1.06l-4.78 4.78a.75.75 0 0 1-1.06-1.06L9.44 8.5 5.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
                     </button>
                   </div>
-                  
+
                     <div class="project-cta-group">
-                      
+
                         <a class="project-cta project-cta-demo magnetic"
                            href="https://researchmind.madhavmakwana.dev/"
                            target="_blank"
@@ -1093,8 +794,8 @@
                           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
                           Live demo
                         </a>
-                      
-                      
+
+
                         <a class="project-cta project-cta-github magnetic"
                            href="https://github.com/Maddy-MM/ai-research-system"
                            target="_blank"
@@ -1103,35 +804,35 @@
                           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                           GitHub
                         </a>
-                      
+
                     </div>
-                  
+
                 </footer>
               </div>
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-                  
-                
-              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               <div class="project-modal-panel">
                 <header class="project-modal-header">
                   <div class="project-position">Project 2 of 3</div>
@@ -1218,9 +919,9 @@
                       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5.22 3.22a.75.75 0 0 1 1.06 0l4.78 4.78a.75.75 0 0 1 0 1.06l-4.78 4.78a.75.75 0 0 1-1.06-1.06L9.44 8.5 5.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
                     </button>
                   </div>
-                  
+
                     <div class="project-cta-group">
-                      
+
                         <a class="project-cta project-cta-demo magnetic"
                            href="https://ytlens.madhavmakwana.dev"
                            target="_blank"
@@ -1229,8 +930,8 @@
                           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
                           Live demo
                         </a>
-                      
-                      
+
+
                         <a class="project-cta project-cta-github magnetic"
                            href="https://github.com/Maddy-MM/youtube-rag-assistant"
                            target="_blank"
@@ -1239,31 +940,31 @@
                           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                           GitHub
                         </a>
-                      
+
                     </div>
-                  
+
                 </footer>
               </div>
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               <div class="project-modal-panel">
                 <header class="project-modal-header">
                   <div class="project-position">Project 3 of 3</div>
@@ -1349,10 +1050,10 @@
                       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5.22 3.22a.75.75 0 0 1 1.06 0l4.78 4.78a.75.75 0 0 1 0 1.06l-4.78 4.78a.75.75 0 0 1-1.06-1.06L9.44 8.5 5.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
                     </button>
                   </div>
-                  
+
                     <div class="project-cta-group">
-                      
-                      
+
+
                         <a class="project-cta project-cta-github magnetic"
                            href="https://github.com/Maddy-MM/llm-gateway"
                            target="_blank"
@@ -1361,18 +1062,18 @@
                           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                           GitHub
                         </a>
-                      
+
                     </div>
-                  
+
                 </footer>
               </div>
-            
+
           </div>
         </div>
       </div>
-    
 
-    
+
+
       <div class="other-projects-modal-overlay" id="other-projects-modal-overlay" role="dialog" aria-modal="true" aria-label="Other Projects Archive">
         <div class="other-projects-modal-dialog">
           <button class="other-projects-modal-close" id="close-other-projects-btn" type="button" aria-label="Close other projects archive">
@@ -1385,73 +1086,73 @@
           </header>
           <div class="other-projects-modal-body" id="other-projects-modal-body" tabindex="0" role="region" aria-label="Project list">
             <div class="other-projects-grid">
-              
-                
-                
-                
-                  
-                
-                  
-                
-                  
-                
-                  
-                    
-                  
-                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 <article class="other-project-card">
                   <div class="other-project-card-header">
                     <h4><span aria-hidden="true">01</span>Car Price Prediction API</h4>
-                    
+
                       <ul class="tech-stack-list other-project-tech-list">
-                        
+
                           <li class="tech-chip tech-chip--fastapi">FastAPI</li>
-                        
+
                           <li class="tech-chip tech-chip--redis">Redis</li>
-                        
+
                           <li class="tech-chip tech-chip--jwt">JWT</li>
-                        
+
                           <li class="tech-chip tech-chip--prometheus">Prometheus</li>
-                        
+
                           <li class="tech-chip tech-chip--grafana">Grafana</li>
-                        
+
                       </ul>
-                    
+
                   </div>
-                  
+
                     <p class="other-project-summary">Production-grade ML API for real-time vehicle price prediction.</p>
-                  
-                  
+
+
                     <ul class="other-project-highlights">
-                      
-                        
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Built a FastAPI inference service serving real-time price predictions.</span>
                           </li>
-                        
-                      
-                        
+
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Integrated Redis caching to eliminate redundant inference calls.</span>
                           </li>
-                        
-                      
-                        
+
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Enforced JWT + API key auth with Prometheus/Grafana observability.</span>
                           </li>
-                        
-                      
-                        
-                      
+
+
+
+
                     </ul>
-                  
-                  
+
+
                     <div class="other-project-card-actions">
-                      
+
                         <a class="other-project-btn other-project-btn-demo"
                            href="https://car-value-inference-api.onrender.com/"
                            target="_blank"
@@ -1460,8 +1161,8 @@
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
                           <span>Live demo</span>
                         </a>
-                      
-                      
+
+
                         <a class="other-project-btn other-project-btn-github"
                            href="https://github.com/Maddy-MM/car-value-inference-api"
                            target="_blank"
@@ -1470,75 +1171,75 @@
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                           <span>GitHub</span>
                         </a>
-                      
+
                     </div>
-                  
+
                 </article>
-              
-                
-                
-                
-                  
-                
-                  
-                
-                  
-                
-                  
-                    
-                  
-                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 <article class="other-project-card">
                   <div class="other-project-card-header">
                     <h4><span aria-hidden="true">02</span>Movie Recommender System</h4>
-                    
+
                       <ul class="tech-stack-list other-project-tech-list">
-                        
+
                           <li class="tech-chip tech-chip--scikit-learn">Scikit-learn</li>
-                        
+
                           <li class="tech-chip tech-chip--tf-idf">TF-IDF</li>
-                        
+
                           <li class="tech-chip tech-chip--streamlit">Streamlit</li>
-                        
+
                           <li class="tech-chip tech-chip--tmdb-api">TMDB API</li>
-                        
+
                       </ul>
-                    
+
                   </div>
-                  
+
                     <p class="other-project-summary">Content-based movie recommender using metadata similarity, deployed as a Streamlit app.</p>
-                  
-                  
+
+
                     <ul class="other-project-highlights">
-                      
-                        
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Engineered tags from overview, genres, cast, and crew.</span>
                           </li>
-                        
-                      
-                        
+
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Vectorized text with TF-IDF and computed cosine similarity.</span>
                           </li>
-                        
-                      
-                        
+
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Fetched real-time posters via the TMDB API in a Streamlit UI.</span>
                           </li>
-                        
-                      
-                        
-                      
+
+
+
+
                     </ul>
-                  
-                  
+
+
                     <div class="other-project-card-actions">
-                      
+
                         <a class="other-project-btn other-project-btn-demo"
                            href="https://movie-recommender-system-cgjbuwdm3ztug4cmvvpduu.streamlit.app/"
                            target="_blank"
@@ -1547,8 +1248,8 @@
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
                           <span>Live demo</span>
                         </a>
-                      
-                      
+
+
                         <a class="other-project-btn other-project-btn-github"
                            href="https://github.com/Maddy-MM/movie-recommender-system"
                            target="_blank"
@@ -1557,73 +1258,73 @@
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                           <span>GitHub</span>
                         </a>
-                      
+
                     </div>
-                  
+
                 </article>
-              
-                
-                
-                
-                  
-                
-                  
-                
-                  
-                
-                  
-                    
-                  
-                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 <article class="other-project-card">
                   <div class="other-project-card-header">
                     <h4><span aria-hidden="true">03</span>SMS Spam Classifier</h4>
-                    
+
                       <ul class="tech-stack-list other-project-tech-list">
-                        
+
                           <li class="tech-chip tech-chip--nltk">NLTK</li>
-                        
+
                           <li class="tech-chip tech-chip--scikit-learn">Scikit-learn</li>
-                        
+
                           <li class="tech-chip tech-chip--streamlit">Streamlit</li>
-                        
+
                       </ul>
-                    
+
                   </div>
-                  
+
                     <p class="other-project-summary">NLP-based classifier distinguishing spam from ham SMS messages in real time.</p>
-                  
-                  
+
+
                     <ul class="other-project-highlights">
-                      
-                        
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Engineered text and structural features (URLs, punctuation, uppercase ratio).</span>
                           </li>
-                        
-                      
-                        
+
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Compared Naive Bayes variants; selected BernoulliNB for best precision.</span>
                           </li>
-                        
-                      
-                        
+
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Achieved ~97% accuracy with a live Streamlit prediction interface.</span>
                           </li>
-                        
-                      
-                        
-                      
+
+
+
+
                     </ul>
-                  
-                  
+
+
                     <div class="other-project-card-actions">
-                      
+
                         <a class="other-project-btn other-project-btn-demo"
                            href="https://sms-spam-classifier-6swv8cbspbnma9ydsuludw.streamlit.app/"
                            target="_blank"
@@ -1632,8 +1333,8 @@
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 3a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5a0 0 0 0 1-1 0v-8a0 0 0 0 1 0-1H7a.75.75 0 0 0 0-1.5H3.5Z"/></svg>
                           <span>Live demo</span>
                         </a>
-                      
-                      
+
+
                         <a class="other-project-btn other-project-btn-github"
                            href="https://github.com/Maddy-MM/sms-spam-classifier"
                            target="_blank"
@@ -1642,74 +1343,74 @@
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                           <span>GitHub</span>
                         </a>
-                      
+
                     </div>
-                  
+
                 </article>
-              
-                
-                
-                
-                  
-                
-                  
-                
-                  
-                
-                  
-                    
-                  
-                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 <article class="other-project-card">
                   <div class="other-project-card-header">
                     <h4><span aria-hidden="true">04</span>Credit Card Customer Churn Prediction (ANN)</h4>
-                    
+
                       <ul class="tech-stack-list other-project-tech-list">
-                        
+
                           <li class="tech-chip tech-chip--tensorflow-keras">TensorFlow/Keras</li>
-                        
+
                           <li class="tech-chip tech-chip--scikit-learn">Scikit-learn</li>
-                        
+
                           <li class="tech-chip tech-chip--pandas">Pandas</li>
-                        
+
                       </ul>
-                    
+
                   </div>
-                  
+
                     <p class="other-project-summary">Deep learning ANN model predicting bank customer churn from demographic and account data.</p>
-                  
-                  
+
+
                     <ul class="other-project-highlights">
-                      
-                        
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Preprocessed data with one-hot encoding and StandardScaler.</span>
                           </li>
-                        
-                      
-                        
+
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Built a 2-hidden-layer ANN with ReLU and Sigmoid output.</span>
                           </li>
-                        
-                      
-                        
+
+
+
                           <li>
                             <svg class="highlight-bullet-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                             <span>Achieved ~86% test accuracy with early stopping to prevent overfitting.</span>
                           </li>
-                        
-                      
-                        
-                      
+
+
+
+
                     </ul>
-                  
-                  
+
+
                     <div class="other-project-card-actions">
-                      
-                      
+
+
                         <a class="other-project-btn other-project-btn-github"
                            href="https://github.com/Maddy-MM/customer-churn-prediction"
                            target="_blank"
@@ -1718,11 +1419,11 @@
                           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                           <span>GitHub</span>
                         </a>
-                      
+
                     </div>
-                  
+
                 </article>
-              
+
             </div>
           </div>
           <footer class="other-projects-modal-footer">
@@ -1742,9 +1443,9 @@
           </footer>
         </div>
       </div>
-    
 
-    
+
+
       <div class="avatar-modal-overlay" id="avatar-modal-overlay" role="dialog" aria-modal="true" aria-label="Profile Picture View">
         <button class="avatar-modal-close" id="avatar-modal-close-btn" type="button" aria-label="Close profile picture">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -1768,9 +1469,9 @@
             </div>
             <div class="avatar-modal-meta">
               <h3 class="avatar-modal-name">Madhav Makwana</h3>
-              
+
                 <p class="id-badge-subtitle">Backend Engineer &amp; AI Developer</p>
-              
+
               <div class="id-badge-pills">
                 <span class="id-pill">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
@@ -1788,7 +1489,7 @@
           </div>
         </div>
       </div>
-    
+
 
     <script src="js/app.js"></script>
   </body>

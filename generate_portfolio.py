@@ -31,14 +31,44 @@ if "social_links" in data:
             with Path(link["svg_path"]).open(encoding="utf-8") as svg_file:
                 link["svg_data"] = svg_file.read()
 
+groups = {
+    "Backend": [("Python","python"), ("FastAPI","fastapi"), ("JWT","key"), ("MCP","network")],
+    "AI & machine learning": [("LangGraph","network"), ("LangChain","link"), ("RAG systems","search"), ("Scikit-learn","scikitlearn"), ("TensorFlow","tensorflow")],
+    "Cloud & monitoring": [("AWS EC2","amazonwebservices"), ("Docker","docker"), ("Prometheus","prometheus"), ("Grafana","grafana")],
+    "Data & storage": [("Redis","redis"), ("SQL","database"), ("Pinecone","database"), ("FAISS","search"), ("Pandas","pandas")]
+}
+symbols = {
+    "network":"M6 6h12v12H6z M6 6l12 12 M6 18 18 6",
+    "key":"M14 13a5 5 0 1 0-3-3l-8 8v3h4v-3h3z",
+    "link":"M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2",
+    "search":"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
+    "database":"M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"
+}
+tab_icons = {
+    "TV Shows": "M3 6h18v13H3zM8 2l4 4 4-4M7 22h10",
+    "Reading": "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+    "Night Walks": "M20 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 11 12ZM18 3v6m-3-3h6",
+}
+icons = {
+    "projects": "M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 11l-2.5 2.5L9 16m6-5 2.5 2.5L15 16",
+    "experience": "M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M4 6h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM2 11q10 5 20 0M12 12v3",
+    "education": "M2 9 12 4 22 9 12 14Z M6 11v6q6 5 12 0v-6M22 9v7",
+    "skills": "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+    "languages": "M2 5h12M8 2v3m3 0q-1 8-9 12M5 9q2 4 6 6m1 6 5-12 5 12m-8-4h6",
+    "volunteer": "M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7Z M9 12h6m-3-3v6",
+    "achievements": "M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v6m-5 0h10",
+    "hobbies": "M12 3q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9ZM19 2v5m-2.5-2.5h5M5 17v4m-2-2h4"
+}
+
 # Set up Jinja environment
 env = Environment(loader=FileSystemLoader("."), autoescape=True)
 index_template = env.get_template("index_template.html")
 resume_template = env.get_template("resume_template.html")
 
 # Render the template with the data
-html_output = index_template.render(**data)
+html_output = index_template.render(**data, groups=groups, symbols=symbols, icons=icons, tab_icons=tab_icons)
 resume_output = resume_template.render(**data)
+html_output = "\n".join(line.rstrip() for line in html_output.splitlines()) + "\n"
 
 # This is equivalent to...
 # html_output = index_template.render(name=data["name"], label=data["label"]...)

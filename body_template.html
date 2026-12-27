@@ -1,0 +1,197 @@
+{% macro heading_icon(key) -%}
+<svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icons[key] }}"/></svg>
+{%- endmacro %}
+{% macro title(key, label) -%}
+<h2><span>{{ heading_icon(key) }}</span>{{ label }}</h2>
+{%- endmacro %}
+<main class="portfolio-preview">
+  <div class="container">
+    <section id="projects">
+      <div class="section-line">
+        {{ title('projects', 'Featured Projects') }}
+        <div class="slide-tools">
+          <button aria-label="Previous project">←</button>
+          <span aria-live="polite">1 / {{ projects|length }}</span>
+          <button aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="project-strip">
+        {% for project in projects %}
+        <button class="project-card is-centered" data-project-index="{{ loop.index0 }}" aria-haspopup="dialog" aria-label="View {{ project.card_title }} details">
+          <span class="cover"><img src="{{ project.images[0].img_path }}" alt=""></span>
+          <span class="card-copy">
+            <span class="project-name">{{ project.card_title }} <span aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+            <span class="description">{{ project.overview }} {{ project.result }}</span>
+            <span class="tools">{% for tech in project.tech_stack[:3] %}<span class="tech-chip">{{ tech }}</span>{% endfor %}</span>
+          </span>
+        </button>
+        {% endfor %}
+      </div>
+      <button id="open-other-projects-btn" type="button" aria-haspopup="dialog" aria-controls="other-projects-modal-overlay">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        Other projects <span>{{ other_projects|length }}</span>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </button>
+    </section>
+    <div class="background-pair">
+      <section id="experience">
+        {{ title('experience', 'Work Experience') }}
+        {% for job in work_experience %}
+        <article class="credential">
+        <div class="identity">
+          <img src="{{ job.logo }}" alt="">
+          <div><h3>{{ job.position }}</h3><a href="{{ job.url }}" target="_blank" rel="noopener noreferrer">{{ job.company }} ↗</a></div>
+          <small>{{ job.start_date }} – {{ job.end_date }}</small>
+        </div>
+        <p>{{ job.summary }}</p>
+        <ul>{% for line in job.highlights[job.metrics|length:] %}<li>{{ line }}</li>{% endfor %}</ul>
+        <div class="numbers">{% for m in job.metrics %}<div><b>{{ m.value }}</b>{{ m.label }}</div>{% endfor %}</div>
+        </article>
+        {% endfor %}
+      </section>
+      <section id="education">
+        {{ title('education', 'Education') }}
+        {% for edu in education %}
+        <article class="credential">
+        <div class="identity"><img src="{{ edu.logo_path }}" alt=""><div><h3>{{ edu.institution }}</h3>{{ edu.location }}</div></div>
+        <div class="studies">
+            {% for degree in edu.degrees %}<div>{{ degree }}</div>{% endfor %}
+          </div>
+        <div class="numbers"><div><b>{{ edu.gpa_cumulative }}</b>CGPA</div><div><b>{{ edu.graduation_date }}</b>Graduating class</div></div>
+        </article>
+        {% endfor %}
+      </section>
+    </div>
+    <section id="skills">
+      {{ title('skills', 'Technical Expertise') }}
+      <div class="expertise">
+        {% for group, entries in groups.items() %}
+        {% set glyphs = [
+            'M4 3h16v7H4zM4 14h16v7H4zM8 6.5h1M8 17.5h1',
+            'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+            'M7 18a5 5 0 0 1-1-9.9A7 7 0 0 1 19 10a4 4 0 0 1 0 8ZM9 14l3-3 3 3m-3-3v10',
+            symbols.database
+          ] %}
+        <div><h3><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ glyphs[loop.index0] }}"/></svg>{{ group }}</h3>
+          {% for name, icon in entries %}
+          <div class="technology">
+            {% if icon in symbols %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{ symbols[icon] }}"/></svg>
+            {% else %}<img src="img/tech/{{ icon }}.svg" alt="">{% endif %}{{ name }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <div id="languages">
+        <h3>{{ heading_icon('languages') }}Spoken languages</h3>
+        {% for lang in languages %}<div><strong>{{ lang.language }}</strong><span>{{ lang.fluency }}</span></div>{% endfor %}
+      </div>
+    </section>
+    <div class="personal">
+      <div>
+        <section id="volunteer">
+          {{ title('volunteer', 'Volunteering') }}
+          <div class="service-list">
+            {% for v in volunteer_experience %}
+            <article>
+              <div>
+                <h3>{{ v.position }}</h3>
+                <a href="{{ v.url }}" target="_blank" rel="noopener noreferrer">{{ v.organization }} ↗</a>
+                <p>{{ v.summary }} {{ v.highlights[1:]|join(' ') if v.impact else v.highlights|join(' ') }}</p>
+              </div>
+              {% if v.impact %}<div class="impact"><strong>{{ v.impact.value }}</strong>{{ v.impact.label }}</div>{% endif %}
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+        <section id="achievements">
+          {{ title('achievements', 'Achievements') }}
+          <div class="awards">
+            {% for item in achievements %}
+            <article>
+              {% if item.name == 'NPTEL Achievement' %}
+              <strong>Top 5%</strong>
+              <h3>NPTEL</h3>
+              <p>Featured on the Q4 toppers list for Introduction to Database.</p>
+              {% elif item.name == 'Olympiad Achievements' %}
+              <strong>Level 2</strong>
+              <h3>SOF Olympiads</h3>
+              <p>Qualified with notable international and Delhi rankings.</p>
+              {% else %}
+              <h3>{{ item.name }}</h3><p>{{ item.summary }}</p>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+      </div>
+      <section id="hobbies">
+        {{ title('hobbies', 'Hobbies') }}
+        <div class="hobby-card-wrapper">
+                <div class="hobby-tabs-nav" role="tablist" aria-label="Select hobby">
+                  {% for interest in interests %}
+                    <button class="hobby-tab-btn{% if loop.first %} is-active{% endif %}"
+                            type="button"
+                            role="tab"
+                            data-hobby-index="{{ loop.index0 }}"
+                            aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
+                            aria-controls="hobby-panel-{{ loop.index0 }}"
+                            id="hobby-tab-{{ loop.index0 }}">
+                      {% if interest.name in tab_icons %}
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tab_icons[interest.name] }}"/></svg>
+                      {% endif %}
+                      {{ interest.name }}
+                    </button>
+                  {% endfor %}
+                </div>
+                <div class="hobby-panels-container">
+                  {% for interest in interests %}
+                    <article class="hobby-card hobby-tabpanel{% if loop.first %} is-active{% endif %}"
+                             role="tabpanel"
+                             id="hobby-panel-{{ loop.index0 }}"
+                             aria-labelledby="hobby-tab-{{ loop.index0 }}"
+                             data-hobby-index="{{ loop.index0 }}">
+                      {% if interest.images %}
+                        <div class="hobby-media">
+                          <img width="600"
+                               height="338"
+                               src="{{ interest.images[0].img_path }}"
+                               alt="{{ interest.images[0].caption }}"
+                               loading="eager"
+                               decoding="sync">
+                          <div class="hobby-media-overlay" aria-hidden="true"></div>
+                          <span class="hobby-tag">{{ interest.images[0].caption }}</span>
+                        </div>
+                      {% endif %}
+                      <div class="hobby-body">
+                        <h3 class="hobby-title">{{ interest.name }}</h3>
+                        {% if interest.summary %}
+                          <p class="hobby-summary">{{ interest.summary }}</p>
+                          <button type="button" class="hobby-read-more-btn" aria-label="Read full description for {{ interest.name }}" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
+                        {% endif %}
+                      </div>
+                      {% if interest.summary %}
+                        <div class="hobby-overlay-panel" aria-hidden="true">
+                          <div class="hobby-overlay-header">
+                            <button type="button" class="hobby-overlay-close-btn" aria-label="Close {{ interest.name }} description">
+                              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                            </button>
+                            <h4 class="hobby-overlay-title">{{ interest.name }}</h4>
+                          </div>
+                          <div class="hobby-overlay-frame" tabindex="0">
+                            <p class="hobby-overlay-text">{{ interest.summary }}</p>
+                          </div>
+                        </div>
+                      {% endif %}
+                    </article>
+                  {% endfor %}
+                </div>
+              </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="js/project-strip.js" defer></script>
