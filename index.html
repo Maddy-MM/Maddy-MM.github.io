@@ -1,9 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="celestial">
   <head>
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="img/mm-celestial.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -15,20 +13,21 @@
     <meta name="description" content="Madhav Makwana - Final-year Engineering Physics student at Delhi Technological University with a Minor in Computer Science. Focused on backend and agentic GenAI systems that hold up in production — LLM gateways with cost and safety guardrails, multi-agent LangGraph pipelines with MCP tool-calling agents, and RAG systems backed by measured evaluation. Experienced in FastAPI, Docker, AWS, LangChain/LangGraph, Redis, and deploying scalable inference pipelines end-to-end.">
     <meta name="author" content="Madhav Makwana">
 
-    <!-- Open Graph Tags: The title of the page for social media sharing. It can match the title tag or be more descriptive. -->
-    <meta property="og:title" content="Madhav Makwana">
-
-    <!-- Open Graph Tags: Typically set to "website" for static sites or "article" for content-heavy pages. -->
+    <!-- Social link previews -->
+    <meta property="og:title" content="Madhav Makwana | Backend Engineer &amp; AI Developer">
     <meta property="og:type" content="website">
-
-    <!-- Open Graph Tags: The URL of the page, used to ensure link previews resolve to the correct page. -->
-    <meta property="og:url" content="https://maddy-mm.github.io/index.html">
-
-    <!-- Open Graph Tags: URL of an image that represents the page. Useful for link previews. -->
-    <meta property="og:image" content="https://maddy-mm.github.io/img/madhav.jpeg">
-
-    <!-- Open Graph Tags: Provides an alternative text for the image to improve accessibility. -->
-    <meta property="og:image:alt" content="Madhav Makwana Profile Image">
+    <meta property="og:url" content="https://madhavmakwana.dev/">
+    <meta property="og:description" content="Explore ResearchMind, YTLens and LLM Gateway, plus my experience building backend services and AI tools.">
+    <meta property="og:image" content="https://madhavmakwana.dev/img/portfolio-share.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Madhav Makwana, Backend Engineer &amp; AI Developer, with a portrait against a starry sky.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Madhav Makwana | Backend Engineer &amp; AI Developer">
+    <meta name="twitter:description" content="Explore ResearchMind, YTLens and LLM Gateway, plus my experience building backend services and AI tools.">
+    <meta name="twitter:image" content="https://madhavmakwana.dev/img/portfolio-share.jpg">
+    <meta name="twitter:image:alt" content="Madhav Makwana, Backend Engineer &amp; AI Developer, with a portrait against a starry sky.">
 
     <!-- Preconnect for Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,10 +46,23 @@
 
 
     <!-- Set a theme color that matches your website's primary color -->
-    <meta name="theme-color" content="#fafafa">
+    <meta name="theme-color" content="#0a1026">
+    <script>
+      // Restore the saved palette before the first paint.
+      try {
+        const saved = localStorage.getItem('portfolio.sky.mode');
+        if (saved === 'opaline' || saved === 'daybreak') {
+          document.documentElement.dataset.theme = 'opaline';
+          document.querySelector('link[rel=icon]').href = 'img/mm-opaline.svg';
+          document.querySelector('meta[name="theme-color"]').content = '#edf1ff';
+        }
+      } catch {}
+    </script>
 
     <link rel="stylesheet" href="css/intro.css">
   <link rel="stylesheet" href="css/body.css">
+    <link rel="stylesheet" href="themes.css" media="screen">
+    <script src="themes.js" defer></script>
   </head>
 
   <body id="top">
@@ -69,7 +81,7 @@
     <header class="intro">
       <div class="container">
         <nav aria-label="Main">
-          <a class="monogram" href="#top" aria-label="Madhav Makwana home">MM<span>.</span></a>
+          <a class="monogram" href="#top" aria-label="Madhav Makwana home"><span class="brand-mark" aria-hidden="true"></span></a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a class="resume-link" href="resume/Madhav_Makwana_DTU26.pdf" download="Madhav_Makwana_DTU26.pdf">Resume ↓</a>
@@ -644,7 +656,7 @@
       </a></nav>
         </div>
         <div class="footer-signature">
-          <a href="#top" aria-label="Back to top">MM<span>.</span></a>
+          <a href="#top" aria-label="Back to top"><span class="brand-mark" aria-hidden="true"></span></a>
           <span>&copy; 2026 Madhav Makwana</span>
           <nav aria-label="Footer">
             <a href="#experience">Experience</a>
@@ -720,13 +732,10 @@
                     <div class="main-gallery project-modal-gallery">
                         <figure>
                           <div class="browser-chrome">
-                            <div class="browser-chrome-left">
-                              <div class="browser-chrome-dots" aria-hidden="true">
-                                <span class="browser-chrome-dot browser-chrome-dot-red"></span>
-                                <span class="browser-chrome-dot browser-chrome-dot-yellow"></span>
-                                <span class="browser-chrome-dot browser-chrome-dot-green"></span>
-                              </div>
-                            </div>
+                            <svg class="preview-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                              <rect x="2" y="3" width="16" height="14" rx="3"/>
+                              <path d="M2 7.5h16M7 8v8"/>
+                            </svg>
                             <span class="preview-caption">ResearchMind Dashboard</span>
                             <div class="browser-chrome-actions">
                                 <a href="https://researchmind.madhavmakwana.dev/" target="_blank" rel="noopener noreferrer" class="browser-chrome-btn browser-chrome-link" aria-label="Open live site in new tab" title="Open live site in new tab">
@@ -857,13 +866,10 @@
                     <div class="main-gallery project-modal-gallery">
                         <figure>
                           <div class="browser-chrome">
-                            <div class="browser-chrome-left">
-                              <div class="browser-chrome-dots" aria-hidden="true">
-                                <span class="browser-chrome-dot browser-chrome-dot-red"></span>
-                                <span class="browser-chrome-dot browser-chrome-dot-yellow"></span>
-                                <span class="browser-chrome-dot browser-chrome-dot-green"></span>
-                              </div>
-                            </div>
+                            <svg class="preview-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                              <rect x="2" y="3" width="16" height="14" rx="3"/>
+                              <path d="M2 7.5h16M7 8v8"/>
+                            </svg>
                             <span class="preview-caption">YTLens Interface</span>
                             <div class="browser-chrome-actions">
                                 <a href="https://ytlens.madhavmakwana.dev" target="_blank" rel="noopener noreferrer" class="browser-chrome-btn browser-chrome-link" aria-label="Open live site in new tab" title="Open live site in new tab">
@@ -991,13 +997,10 @@
                     <div class="main-gallery project-modal-gallery">
                         <figure>
                           <div class="browser-chrome">
-                            <div class="browser-chrome-left">
-                              <div class="browser-chrome-dots" aria-hidden="true">
-                                <span class="browser-chrome-dot browser-chrome-dot-red"></span>
-                                <span class="browser-chrome-dot browser-chrome-dot-yellow"></span>
-                                <span class="browser-chrome-dot browser-chrome-dot-green"></span>
-                              </div>
-                            </div>
+                            <svg class="preview-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                              <rect x="2" y="3" width="16" height="14" rx="3"/>
+                              <path d="M2 7.5h16M7 8v8"/>
+                            </svg>
                             <span class="preview-caption">LLM Gateway Architecture</span>
                             <div class="browser-chrome-actions">
                               <button type="button" class="browser-chrome-btn browser-chrome-expand" aria-label="Expand preview image" title="Click to view full resolution">
@@ -1447,47 +1450,17 @@
 
 
       <div class="avatar-modal-overlay" id="avatar-modal-overlay" role="dialog" aria-modal="true" aria-label="Profile Picture View">
+        <figure class="portrait-view" id="avatar-modal-card">
+          <img src="img/madhav.jpeg" alt="Madhav Makwana" width="940" height="1280">
+          <figcaption>
+            <strong>Madhav Makwana</strong>
+            <span>Backend Engineer &amp; AI Developer</span>
+            <small>Delhi Technological University · Class of 2026</small>
+          </figcaption>
         <button class="avatar-modal-close" id="avatar-modal-close-btn" type="button" aria-label="Close profile picture">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
-        <div class="avatar-modal-dialog">
-          <div class="avatar-modal-card id-badge-card" id="avatar-modal-card">
-            <div class="id-badge-slot" aria-hidden="true"></div>
-            <div class="id-badge-header">
-              <div class="id-badge-chip">
-                <span class="id-badge-dot"></span>
-                <span>ENGINEER PROFILE</span>
-              </div>
-              <span class="id-badge-code">DTU &bull; '26</span>
-            </div>
-            <div class="avatar-modal-img-wrap">
-              <img class="avatar-modal-img"
-                   src="img/madhav.jpeg"
-                   alt="Madhav Makwana Profile Photo"
-                   loading="lazy"
-                   decoding="async" />
-            </div>
-            <div class="avatar-modal-meta">
-              <h3 class="avatar-modal-name">Madhav Makwana</h3>
-
-                <p class="id-badge-subtitle">Backend Engineer &amp; AI Developer</p>
-
-              <div class="id-badge-pills">
-                <span class="id-pill">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                  <span>Delhi Technological University</span>
-                </span>
-                <span class="id-pill id-pill--batch">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                  <span>Class of 2026</span>
-                </span>
-              </div>
-            </div>
-          </div>
-          <div class="avatar-modal-hint" aria-hidden="true">
-            <span>Click anywhere outside to close</span>
-          </div>
-        </div>
+        </figure>
       </div>
 
 

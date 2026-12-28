@@ -13,7 +13,7 @@
 "introduction": "I build backend services and AI tools, from LLM gateways that track costs to search systems that check the quality of their answers.",
 "summary": "Final-year <strong>Engineering Physics</strong> student at <strong>Delhi Technological University</strong> with a Minor in Computer Science. Focused on backend and agentic GenAI systems that hold up in production — <strong>LLM gateways</strong> with cost and safety guardrails, <strong>multi-agent LangGraph pipelines</strong> with MCP tool-calling agents, and <strong>RAG systems</strong> backed by measured evaluation. Experienced in FastAPI, Docker, AWS, LangChain/LangGraph, Redis, and deploying scalable inference pipelines end-to-end.",
 
-"base_url": "https://maddy-mm.github.io",
+"base_url": "https://madhavmakwana.dev",
 
 "social_links": [
 {
