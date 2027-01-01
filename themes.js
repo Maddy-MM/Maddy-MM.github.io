@@ -36,8 +36,7 @@
   let timer;
   function schedule(first=false){
     clearTimeout(timer);
-    const enabled = !motion.matches;
-    if(!enabled){sky.remove();return}
+    if (motion.matches) { sky.remove(); return }
     if(!sky.isConnected) hero.append(sky);
     if(document.hidden || !visible)return;
     timer=setTimeout(()=>{
@@ -84,53 +83,99 @@
     }
     syncChrome();
   }
-  // Warm both small SVGs before the first theme change.
-  const marks = Object.keys(icons).map(mode => {
-    const image = new Image();
-    image.src = 'img/mm-' + mode + '.svg';
-    return image.decode();
-  });
-  const marksReady = Promise.allSettled(marks);
   let transition;
-  for(const button of buttons)button.onclick=()=>{
-    choice=choice==='celestial'?'opaline':'celestial';
+  let revision = 0;
+  async function changeTheme(button) {
+    const request = ++revision;
+    const mark = new Image();
+    mark.src = 'img/mm-' + choice + '.svg';
+    await mark.decode().catch(() => {});
+    if (request !== revision) return;
     transition?.skipTransition();
-    if(document.startViewTransition && !motion.matches && !document.hidden){
-      const current = document.startViewTransition(() => marksReady.then(apply));
-      transition = current;
-      current.finished.then(()=>{
-        if(transition===current) transition=undefined;
-      });
-    }else{
+    const commit = () => {
+      if (request !== revision) return;
       apply();
+      try {
+        localStorage.setItem(key, choice);
+      } catch {}
+    };
+    if (document.startViewTransition && !motion.matches && !document.hidden) {
+      // Cover the farthest corner even when the sticky switch is off-centre.
+      const rect = button.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.setAttribute('data-revealing', '');
+      root.style.setProperty('--reveal-x', x + 'px');
+      root.style.setProperty('--reveal-y', y + 'px');
+      root.style.setProperty('--reveal-radius', Math.ceil(radius / .86) + 'px');
+      const current = document.startViewTransition(commit);
+      transition = current;
+      await current.finished;
+      if (transition === current) {
+        transition = undefined;
+        root.removeAttribute('data-revealing');
+        for (const prop of ['--reveal-x','--reveal-y','--reveal-radius']) root.style.removeProperty(prop);
+      }
+    } else {
+      commit();
     }
-    try{localStorage.setItem(key,choice)}catch{}
-  };
+  }
+  for (const button of buttons) {
+    button.onclick = () => {
+      choice = choice === 'celestial' ? 'opaline' : 'celestial';
+      changeTheme(button);
+    };
+  }
   document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
   apply();
 })();
 
 (() => {
-  const enabled = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+  const enabled = matchMedia('(prefers-reduced-motion:no-preference)');
   const cards = '.project-strip .project-card,.credential,.expertise>div,#languages,.service-list,.awards article,.hobby-card-wrapper,.other-project-card';
+  let active, frame, release, touch;
+  function clear(){
+    cancelAnimationFrame(frame);
+    clearTimeout(release);
+    active?.classList.remove('is-lit');
+    active = touch = null;
+  }
+  function illuminate(card, x, y){
+    if(active !== card) clear();
+    active = card;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--edge-point',(x-rect.left)+'px '+(y-rect.top)+'px');
+    card.classList.add('is-lit');
+  }
   for(const card of document.querySelectorAll(cards)){
-    const copy = card.querySelector('.card-copy');
-    let pending;
-    card.addEventListener('pointermove', ({clientX,clientY,pointerType})=>{
-      if(!enabled.matches || pointerType==='touch') return;
-      cancelAnimationFrame(pending);
-      pending=requestAnimationFrame(()=>{
-        const {left,top}=card.getBoundingClientRect();
-        const x=clientX-left;
-        const y=copy && clientY-copy.getBoundingClientRect().top;
-        card.style.setProperty('--edge-point',x+'px '+(clientY-top)+'px');
-        if(copy){
-          copy.style.setProperty('--glow-x',x+'px');
-          copy.style.setProperty('--glow-y',Math.max(0,y)+'px');
-        }
-      });
+    card.addEventListener('pointerdown', e=>{
+      if(!enabled.matches || e.pointerType==='mouse') return;
+      clear();
+      if(!e.isPrimary) return;
+      illuminate(card,e.clientX,e.clientY);
+      touch = e;
+    });
+    card.addEventListener('pointermove', e=>{
+      if(!enabled.matches) return;
+      if(e.pointerType!=='mouse'){
+        if(touch && Math.hypot(e.clientX-touch.clientX,e.clientY-touch.clientY)>10) clear();
+        return;
+      }
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(()=>illuminate(card,e.clientX,e.clientY));
+    });
+    card.addEventListener('pointerleave', e=>{
+      if(e.pointerType==='mouse') clear();
     });
   }
+  window.addEventListener('pointerup', e=>{
+    if(e.pointerId===touch?.pointerId) release = setTimeout(clear,90);
+  },true);
+  window.addEventListener('pointercancel',clear,true);
+  window.addEventListener('blur',clear);
+  window.addEventListener('scroll',()=>{ if(active) clear(); },{capture:true,passive:true});
+  enabled.addEventListener('change',clear);
 
   // The existing dialog handlers retain focus, keyboard and scroll management.
   for(const [selector,dialog] of [
@@ -155,6 +200,7 @@
   const motion = matchMedia('(prefers-reduced-motion:no-preference)');
   // Play once on arrival, without hiding content while JS or images load.
   if(motion.matches){
+    const entryMargin = '0px 0px -' + Math.min(100, Math.round(innerHeight * .12)) + 'px 0px';
     const arrivals = new IntersectionObserver(entries=>{
       for(const {target,isIntersecting} of entries){
         if(!isIntersecting) continue;
@@ -162,10 +208,54 @@
         if(target.tagName==='IMG'){
           if(target.complete && target.naturalWidth) target.classList.add('image-arrival');
           else target.addEventListener('load',()=>target.classList.add('image-arrival'),{once:true});
-        }else target.classList.add('section-arrival');
+        } else if (target.matches('.container > *, #achievements')) {
+          target.classList.add('divider-arrival');
+        } else {
+          target.classList.add('section-arrival');
+        }
       }
-    });
-    document.querySelectorAll('.portfolio-preview section[id],.cover img,.hobby-media img,.portrait img,.project-modal-img-wrap img,.avatar-modal-img').forEach(node=>arrivals.observe(node));
+    }, { rootMargin: entryMargin });
+    document.querySelectorAll('.portfolio-preview .container > * + *,#achievements,.hobby-media img,.portrait img,.project-modal-img-wrap img,.avatar-modal-img').forEach(node=>arrivals.observe(node));
+    if (!CSS.supports('animation-timeline: view()')) {
+      document.querySelectorAll('.portfolio-preview h2, .project-strip .project-card, .credential, .expertise > div, #languages, .service-list, .awards article, .hobby-card-wrapper')
+        .forEach(node => arrivals.observe(node));
+    }
+
+    const metrics = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < .5) continue;
+        metrics.unobserve(entry.target);
+        countUp(entry.target);
+      }
+    }, { threshold: .5, rootMargin: entryMargin });
+    document.querySelectorAll('.credential .numbers b').forEach(node => metrics.observe(node));
+  }
+
+  function countUp(node) {
+    const original = node.textContent;
+    const number = original.match(/[0-9]+(?:[.][0-9]+)?/)?.[0];
+    if (!number || !motion.matches) return;
+    const value = Number(number);
+    const decimals = number.split('.')[1]?.length || 0;
+    const start = value >= 2000 && value < 2100 ? Math.floor(value / 10) * 10 : 0;
+    const started = performance.now();
+    const display = document.createElement('span');
+    display.setAttribute('aria-hidden', 'true');
+    const accessible = document.createElement('span');
+    accessible.className = 'metric-label';
+    accessible.textContent = original;
+    node.replaceChildren(accessible, display);
+    function tick(now) {
+      const progress = Math.min(1, Math.max(0, now - started) / 900);
+      if (!motion.matches || progress === 1) {
+        node.textContent = original;
+        return;
+      }
+      const current = value - (value - start) * (1 - progress) ** 2;
+      display.textContent = original.replace(number, current.toFixed(decimals));
+      requestAnimationFrame(tick);
+    }
+    tick(started);
   }
 
   // Fade the lower edge while content remains below.
@@ -185,6 +275,18 @@
 
 // Follow the shared viewer's open state without changing its focus or dismissal handlers.
 document.addEventListener('DOMContentLoaded',()=>{
+  // Reuse skill artwork without duplicating the icon set in each project.
+  const skillIcons = new Map();
+  document.querySelectorAll('#skills .technology').forEach(skill => {
+    skillIcons.set(skill.textContent.trim(), skill.querySelector('img,svg'));
+  });
+  document.querySelectorAll('.tech-stack-list .tech-chip, .project-strip .tools .tech-chip').forEach(chip => {
+    const icon = skillIcons.get(chip.textContent.trim())?.cloneNode(true);
+    if (!icon) return;
+    icon.classList.add('stack-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    chip.prepend(icon);
+  });
   const viewer=document.querySelector('.lightbox-overlay');
   if(!viewer) return;
   const image=viewer.querySelector('img');
@@ -245,12 +347,12 @@ document.querySelectorAll('.project-strip .cover,.project-modal-gallery').forEac
 
 if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
   const skills = new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries){
-      if(!isIntersecting) continue;
+    for(const {target,intersectionRatio} of entries){
+      if(intersectionRatio < .3) continue;
       skills.unobserve(target);
       target.classList.add('skills-arrived');
     }
-  },{threshold:.15});
+  },{threshold:.3});
   document.querySelectorAll('.expertise > div').forEach(group=>{
     group.querySelectorAll('.technology').forEach((badge,index)=>badge.style.setProperty('--order',index));
     skills.observe(group);
@@ -284,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(timer);
     tip.hidden = true;
   }
-  for(const button of document.querySelectorAll('.palette,.copy-email-btn,.copy-phone-btn,.browser-chrome-expand')){
+  for(const button of document.querySelectorAll('button.palette,.copy-email-btn,.copy-phone-btn,.browser-chrome-expand')){
     button.removeAttribute('title');
     function show(){
       dismiss();

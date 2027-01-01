@@ -2,12 +2,26 @@
   const strip = document.querySelector('.project-strip');
   const cards = [...strip.children];
   const [prev, next] = document.querySelectorAll('.slide-tools button');
-  let index = 0;
+  const counter = document.querySelector('.slide-tools span');
+  const dots = document.createElement('div');
+  dots.className = 'project-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  dots.append(...cards.map(() => document.createElement('span')));
+  strip.after(dots);
+  const compact = matchMedia('(max-width:720px)');
+  let index, step;
+  function measure() {
+    step = compact.matches ? cards[1].offsetLeft - cards[0].offsetLeft : 0;
+    update();
+  }
   function update() {
-    index = Math.round(strip.scrollLeft / (cards[0].offsetWidth + parseFloat(getComputedStyle(strip).gap)));
+    const current = Math.round(strip.scrollLeft / (step || (cards[0].offsetWidth + parseFloat(getComputedStyle(strip).gap))));
+    if (current === index) return;
+    index = current;
     prev.disabled = index <= 0;
     next.disabled = index >= cards.length - 1;
-    document.querySelector('.slide-tools span').textContent = (index + 1) + ' / ' + cards.length;
+    counter.textContent = (index + 1) + ' / ' + cards.length;
+    [...dots.children].forEach((dot, i) => dot.classList.toggle('active', i === index));
   }
   function go(i) {
     strip.scrollTo({left: cards[i].offsetLeft - cards[0].offsetLeft,
@@ -16,9 +30,16 @@
   prev.onclick = () => go(index - 1);
   next.onclick = () => go(index + 1);
   strip.addEventListener('scroll', update);
-  window.addEventListener('resize', update);
+  window.addEventListener('resize', measure);
+  const observer = new ResizeObserver(measure);
+  function watchSize() {
+    if (compact.matches) observer.observe(cards[0]);
+    else observer.disconnect();
+    measure();
+  }
+  compact.addEventListener('change', watchSize);
   cards.forEach((card, i) => card.addEventListener('focus', () => {
     if (strip.scrollWidth > strip.clientWidth && index !== i) go(i);
   }));
-  update();
+  watchSize();
 })();

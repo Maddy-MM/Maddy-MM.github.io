@@ -111,6 +111,7 @@
           </div>
           {% if image_path %}
           <button class="portrait" type="button" aria-label="View full photo of {{ name }}">
+            <i class="frame-glint" aria-hidden="true"></i>
             <img src="{{ image_path }}" alt="{{ name }}" fetchpriority="high">
             <span>{{ contact.location }} <b>DTU ’26</b></span>
           </button>
