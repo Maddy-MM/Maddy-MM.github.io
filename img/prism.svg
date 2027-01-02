@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs>
+    <linearGradient id="glass" x2=".7" y2="1">
+      <stop stop-color="#8bbfff"/><stop offset=".3" stop-color="#ede7ff"/><stop offset=".52" stop-color="#97aaff"/><stop offset=".72" stop-color="#ffe3f7"/><stop offset="1" stop-color="#8c85e4"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".3" cy=".22" r=".85">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#c7e2ff"/><stop offset=".8" stop-color="#a0a4f0"/><stop offset="1" stop-color="#f6d7ff"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(180 110) rotate(-24)">
+    <g stroke="#919be2"><ellipse rx="168" ry="48" opacity=".5"/><ellipse rx="143" ry="41" opacity=".7"/></g>
+    <circle cx="-102" cy="-39" r="20" fill="url(#pearl)"/>
+    <circle cx="128" cy="30" r="11" fill="url(#pearl)"/>
+    <g fill="url(#glass)" stroke="#fff" stroke-width="1.6">
+      <path d="M0-95L71 0 0 95-71 0Z"/><path d="M0-95L-30-3 0 95 31 3Z"/>
+      <path d="M-71 0L-30-3 31 3 71 0 0 95Z" opacity=".5"/>
+      <path d="M-71 0L0-95-30-3Z" fill="#fff" opacity=".36"/>
+    </g>
+    <path d="M-143 0a143 41 0 0 0 286 0" stroke="#fff" stroke-width="2"/>
+    <circle cx="-95" cy="36" r="8" fill="url(#pearl)"/>
+  </g>
+</svg>

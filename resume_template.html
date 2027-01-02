@@ -9,20 +9,20 @@
     <meta name="description" content="{{ name }} - {{ summary | striptags }}">
     <meta name="author" content="{{ name }}">
 
-    <!-- Open Graph Tags: The title of the page for social media sharing. It can match the title tag or be more descriptive. -->
-    <meta property="og:title" content="{{ name }}">
-
-    <!-- Open Graph Tags: Typically set to "website" for static sites or "article" for content-heavy pages. -->
+    {% set card_title = name ~ ' | Resume' -%}
+    {% set card_image = base_url ~ '/img/resume-card.jpg' -%}
+    <meta property="og:title" content="{{ card_title }}">
     <meta property="og:type" content="website">
-
-    <!-- Open Graph Tags: The URL of the page, used to ensure link previews resolve to the correct page. -->
     <meta property="og:url" content="{{ base_url }}/resume.html">
-
-    <!-- Open Graph Tags: URL of an image that represents the page. Useful for link previews. -->
-    <meta property="og:image" content="{{ base_url }}/{{ image_path }}">
-
-    <!-- Open Graph Tags: Provides an alternative text for the image to improve accessibility. -->
-    <meta property="og:image:alt" content="{{ name }} Profile Image">
+    <meta property="og:description" content="{{ label }} • Experience, projects and education">
+    <meta property="og:image" content="{{ card_image }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ name }} — {{ label }} resume">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ card_title }}">
+    <meta name="twitter:description" content="{{ label }} • Experience, projects and education">
+    <meta name="twitter:image" content="{{ card_image }}">
 
     <!-- Preconnect for Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,10 +43,10 @@
 
     <!-- Favicon for all browsers -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/mm-opaline.svg" type="image/svg+xml">
 
     <!-- Apple touch icon for iOS devices -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
     <!-- Web app manifest for Progressive Web Apps -->
     <link rel="manifest" href="/site.webmanifest">

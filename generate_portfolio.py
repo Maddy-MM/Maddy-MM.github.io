@@ -8,6 +8,30 @@ from jinja2 import Environment, FileSystemLoader
 with Path("portfolio.json").open(encoding="utf-8") as f:
     data = json.load(f)
 
+# The download and the offline QR share one vCard. Only changes need Segno.
+def vcard_text(value):
+    return (value.replace("\\", "\\\\").replace(",", "\\,")
+            .replace(";", "\\;").replace("\n", "\\n"))
+
+given, family = data["name"].rsplit(" ", 1)
+contact = data["contact"]
+vcard = "\r\n".join([
+    "BEGIN:VCARD", "VERSION:3.0",
+    f"N:{vcard_text(family)};{vcard_text(given)};;;",
+    "FN:" + vcard_text(data["name"]),
+    "TITLE:" + vcard_text(data["label"]),
+    "TEL;TYPE=CELL:" + contact["phone"].replace(" ", ""),
+    "EMAIL:" + contact["email"],
+    "URL:" + data["base_url"],
+    "END:VCARD", ""
+]).encode("utf-8")
+card_file = Path("Madhav-Makwana.vcf")
+qr_file = Path("img/contact-qr.png")
+if not qr_file.exists() or not card_file.exists() or card_file.read_bytes().replace(b"\r\n", b"\n") != vcard.replace(b"\r\n", b"\n"):
+    import segno
+    segno.make_qr(vcard, error="m").save(qr_file, scale=8, border=4, dark="#101832", light="#fff")
+    card_file.write_bytes(vcard)
+
 # Add any extra context if needed
 data["current_year"] = datetime.now(tz=UTC).year
 
@@ -38,7 +62,7 @@ groups = {
     "Data & storage": [("Redis","redis"), ("SQL","database"), ("Pinecone","database"), ("FAISS","search"), ("Pandas","pandas")]
 }
 symbols = {
-    "network":"M6 6h12v12H6z M6 6l12 12 M6 18 18 6",
+    "network":"M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM10.5 8l-4 7m7-7 4 7M8 18h8",
     "key":"M14 13a5 5 0 1 0-3-3l-8 8v3h4v-3h3z",
     "link":"M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2",
     "search":"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",

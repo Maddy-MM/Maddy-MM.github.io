@@ -75,7 +75,7 @@
             'M7 18a5 5 0 0 1-1-9.9A7 7 0 0 1 19 10a4 4 0 0 1 0 8ZM9 14l3-3 3 3m-3-3v10',
             symbols.database
           ] %}
-        <div><h3><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ glyphs[loop.index0] }}"/></svg>{{ group }}</h3>
+        <div class="discipline"><h3><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ glyphs[loop.index0] }}"/></svg>{{ group }}</h3>
           {% for name, icon in entries %}
           <div class="technology">
             {% if icon in symbols %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{ symbols[icon] }}"/></svg>
@@ -163,7 +163,9 @@
                                loading="lazy"
                                decoding="async">
                           <div class="hobby-media-overlay" aria-hidden="true"></div>
-                          <span class="hobby-tag">{{ interest.images[0].caption }}</span>
+                          <span class="hobby-tag"><small>{{ ['On screen','On my shelf','After dark'][loop.index0] or interest.name }}</small>{{ interest.images[0].caption }}</span>
+                      {% else %}
+                        <div class="hobby-empty">{{ interest.name }}</div>
                         </div>
                       {% endif %}
                       <div class="hobby-body">

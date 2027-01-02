@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#939bff" stop-opacity=".55"/><stop offset="1" stop-color="#655fea" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".25" cy=".12" r=".88">
+      <stop stop-color="#e1edff"/><stop offset=".28" stop-color="#9d9dfa"/><stop offset=".56" stop-color="#5c5ac8"/><stop offset=".83" stop-color="#252561"/><stop offset="1" stop-color="#101537"/>
+    </radialGradient>
+    <path id="star" d="M0-9Q1 0 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9" fill="#d4eaff"/>
+  </defs>
+  <circle cx="180" cy="110" r="110" fill="url(#halo)"/>
+  <g transform="translate(180 110) rotate(-22)" stroke="#c4d5ff">
+    <ellipse rx="176" ry="48" opacity=".45" stroke-dasharray="2 6"/>
+    <ellipse rx="139" ry="30" opacity=".72"/>
+    <ellipse rx="123" ry="22" stroke-width="4" opacity=".48"/>
+    <circle r="65" fill="url(#planet)" stroke-opacity=".54"/>
+    <path d="M-139 0a139 30 0 0 0 278 0" opacity=".9"/>
+    <path d="M-123 0a123 22 0 0 0 246 0" stroke-width="4" opacity=".8"/>
+    <circle cx="-145" cy="27" r="5" fill="#dae4ff"/>
+    <circle cx="155" cy="-23" r="9" fill="url(#planet)"/>
+  </g>
+  <use href="#star" x="64" y="70"/><use href="#star" x="270" y="160"/><use href="#star" x="98" y="30"/>
+</svg>

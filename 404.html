@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="celestial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Madhav Makwana</title>
+  <meta name="theme-color" content="#0a1026">
+  <link rel="icon" href="/img/mm-celestial.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (["opaline","daybreak"].includes(localStorage.getItem("portfolio.sky.mode"))) {
+        document.documentElement.dataset.theme = "opaline";
+        document.querySelector("link[rel=icon]").href = "/img/mm-opaline.svg";
+        document.querySelector("meta[name=theme-color]").content = "#edf1ff";
+      }
+    } catch {}
+  </script>
+  <style>
+    :root { --ink:#f5f6ff;--text:#c3cffc;--bg:#0a1026;--veil:#0a102699;--mark:url(/img/mm-celestial.svg);--art:url(/img/orbit.svg) }
+    :root[data-theme=opaline] { --ink:#12194b;--text:#494f86;--bg:#edf1ff;--veil:#edf1ffdc;--mark:url(/img/mm-opaline.svg);--art:url(/img/prism.svg) }
+    body { margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;
+      background:linear-gradient(var(--veil),var(--bg)),url(/celestial-sky.jpg) center/cover var(--bg);
+      color:var(--ink);font:1rem/1.55 Inter,system-ui,sans-serif }
+    main { padding:2rem 1rem }
+    a { color:inherit;text-decoration:none;font-weight:650 }
+    .brand { display:inline-flex;gap:.6rem;align-items:center }
+    .brand::before {content:"";width:2rem;height:2rem;background:var(--mark) center/contain}
+    .code { margin:2rem auto 0;display:flex;align-items:center;justify-content:center;font:bold clamp(6rem,22vw,12rem)/1 system-ui;letter-spacing:-.06em }
+    i { width:1.64em;height:1em;background:var(--art) center/contain no-repeat;margin:0 -.14em }
+    h1 {font-size:clamp(1.7rem,5vw,3rem);letter-spacing:-.05em;margin:1rem 0 .3rem}
+    p {color:var(--text);margin:0 auto 2rem;max-width:32ch}
+    nav {display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;align-items:center}
+    nav a {padding:.75rem .25rem}
+    nav a:first-child {background:#5147ca;color:#fff;padding:.75rem 1.2rem;border-radius:.7rem}
+    nav a:hover {text-decoration:underline}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/">Madhav Makwana</a>
+    <div class="code" aria-hidden="true">4<i></i>4</div>
+    <h1>Page not found</h1>
+    <p>This link doesn’t lead to a page on my portfolio.</p>
+    <nav><a href="/">Back home</a><a href="/#projects">View projects ↗</a></nav>
+  </main>
+</body>
+</html>

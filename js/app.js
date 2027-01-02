@@ -6,6 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initLightbox();
   initCopyEmail();
+  initContactCard();
+  initResume();
+  initMediaStates();
   initHobbyTabs();
   initProjectCarousel();
   initProjectModal();
@@ -356,6 +359,24 @@ function initLightbox() {
   const overlayImg = overlay.querySelector("img");
   const closeBtn = overlay.querySelector(".lightbox-close");
   const syncControls = imageControls(overlay, overlayImg);
+  const status = document.createElement("span");
+  status.className = "preview-status";
+  status.setAttribute("role", "status");
+  overlay.append(status);
+  let pending;
+  overlayImg.addEventListener("error", () => {
+    if (overlayImg.hasAttribute("src")) status.textContent = "Image unavailable";
+  });
+  new MutationObserver(() => {
+    clearTimeout(pending);
+    status.textContent = "";
+    if (!overlayImg.hasAttribute("src")) return;
+    pending = setTimeout(() => {
+      status.textContent = !overlayImg.complete ? "Loading image…" :
+        overlayImg.naturalWidth ? "" : "Image unavailable";
+    }, 180);
+  }).observe(overlayImg, {attributes:true, attributeFilter:["src"]});
+  overlayImg.addEventListener("load", () => { status.textContent = ""; });
 
   let returnFocus, previousOverflow;
   function openLightbox(source) {
@@ -704,50 +725,117 @@ function initCopyEmail() {
 
   emailLink.after(btn);
 
-  btn.addEventListener("click", async (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const note = document.querySelector(".copy-note");
+  let timer;
+  btn.addEventListener("click", async () => {
+    clearTimeout(timer);
+    let copied = false;
     try {
       await navigator.clipboard.writeText(email);
-      btn.innerHTML = checkIcon;
-      btn.classList.add("is-copied");
-      setTimeout(() => {
-        btn.innerHTML = copyIcon;
-        btn.classList.remove("is-copied");
-      }, 1500);
-    } catch (err) {
-      console.error("Copy failed:", err);
+      copied = true;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(emailLink);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
     }
+    btn.innerHTML = copied ? checkIcon : copyIcon;
+    btn.classList.toggle("is-copied", copied);
+    note.textContent = copied ? "Email copied" : "Email selected. Copy it manually.";
+    note.classList.toggle("success", copied);
+    timer = setTimeout(() => {
+      btn.innerHTML = copyIcon;
+      btn.classList.remove("is-copied");
+      note.textContent = "";
+      note.classList.remove("success");
+    }, copied ? 1900 : 4000);
   });
+}
 
-  const phoneLink = document.querySelector('.phone-tag a[href^="tel:"]');
-  if (phoneLink) {
-    const phone = phoneLink.querySelector("span") ? phoneLink.querySelector("span").textContent.trim() : "";
-    if (phone) {
-      const phoneBtn = document.createElement("button");
-      phoneBtn.className = "copy-phone-btn";
-      phoneBtn.type = "button";
-      phoneBtn.setAttribute("aria-label", `Copy phone number (${phone})`);
-      phoneBtn.setAttribute("title", `Copy ${phone}`);
-      phoneBtn.innerHTML = copyIcon;
-      phoneLink.appendChild(phoneBtn);
+function initContactCard() {
+  const card = document.getElementById("contact-card");
+  if (!card?.showModal) return;
+  const flip = card.querySelector(".card-flip");
+  const motion = matchMedia("(prefers-reduced-motion:no-preference)");
+  let turning;
+  function showSide(profile) {
+    card.classList.toggle("show-profile", profile);
+    flip.querySelector("span").textContent = profile ? "Contact details" : "Developer profile";
+    card.scrollTop = 0;
+  }
+  flip.onclick = () => {
+    if (turning) return;
+    const profile = !card.classList.contains("show-profile");
+    if (!motion.matches) return showSide(profile);
+    const edge = angle => ({ transform:"perspective(1400px) rotateY(" + angle + "deg) scale(.97)" });
+    const direction = profile ? 90 : -90;
+    turning = card.animate([{transform:"none"}, edge(direction)], {duration:165, easing:"ease-in", fill:"forwards"});
+    turning.onfinish = () => {
+      turning.cancel();
+      showSide(profile);
+      turning = card.animate([edge(-direction), {transform:"none"}], {duration:205, easing:"ease-out"});
+      turning.onfinish = () => { turning = null; };
+    };
+  };
+  card.addEventListener("close", () => {
+    turning?.cancel();
+    turning = null;
+    showSide(false);
+  });
+  document.getElementById("open-contact").addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    card.showModal();
+    card.scrollTop = 0;
+  });
+  card.querySelector(".card-close").onclick = () => card.close();
+  card.addEventListener("click", event => {
+    if (event.target === card) card.close();
+  });
+}
 
-      phoneBtn.addEventListener("click", async (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        try {
-          await navigator.clipboard.writeText(phone);
-          phoneBtn.innerHTML = checkIcon;
-          phoneBtn.classList.add("is-copied");
-          setTimeout(() => {
-            phoneBtn.innerHTML = copyIcon;
-            phoneBtn.classList.remove("is-copied");
-          }, 1500);
-        } catch (err) {
-          console.error("Copy failed:", err);
-        }
-      });
-    }
+function initResume() {
+  const dialog = document.querySelector("#resume-view");
+  if (!dialog?.showModal) return;
+  const page = dialog.querySelector("img");
+  const status = dialog.querySelector("[role=status]");
+  page.onload = () => {
+    status.hidden = true;
+    page.hidden = false;
+  };
+  page.onerror = () => {
+    status.textContent = "Preview unavailable. Open or download the PDF above.";
+    page.removeAttribute("src");
+  };
+  document.querySelectorAll("[data-resume]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      dialog.querySelector(".resume-paper").scrollTop = 0;
+      if (!page.hasAttribute("src")) {
+        status.textContent = "Loading resume…";
+        page.src = page.dataset.src;
+      }
+    });
+  });
+  dialog.querySelector("button").onclick = () => dialog.close();
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+function initMediaStates() {
+  for (const image of document.querySelectorAll(".cover img,.hobby-media img,.project-modal-img-wrap img")) {
+    const frame = image.parentElement;
+    const update = () => {
+      frame.classList.toggle("media-pending", !image.complete);
+      frame.classList.toggle("media-missing", image.complete && !image.naturalWidth);
+    };
+    image.addEventListener("load", update);
+    image.addEventListener("error", update);
+    update();
   }
 }
 
