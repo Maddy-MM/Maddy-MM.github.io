@@ -181,8 +181,12 @@
                 <div class="project-modal-content" tabindex="0" role="region" aria-label="Project details">
                   <div class="project-intro">
                     <div class="project-brief">
-                      <h4>Overview</h4>
-                      <p class="project-modal-summary">{{ project.overview or project.summary }}</p>
+                      {% if project.challenge %}
+                      <h4>Challenge</h4>
+                      <p class="project-challenge">{{ project.challenge }}</p>
+                      <h4>Approach</h4>
+                      {% else %}<h4>Overview</h4>{% endif %}
+                      <p class="project-modal-summary">{{ project.approach or project.overview or project.summary }}</p>
                       {%- if project.tech_stack %}
                       <h4>Tech stack</h4>
                       <ul class="tech-stack-list" aria-label="Technology stack">
@@ -232,7 +236,7 @@
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
                       </svg>
-                      {{ project.result }}
+                      <span><strong>Outcome</strong> {{ project.result }}</span>
                     </p>
                     {%- endif %}
                   </div>

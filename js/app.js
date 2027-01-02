@@ -3,11 +3,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initIntroMotion();
   document.querySelectorAll(".intro, .page-footer").forEach(initPointerGlow);
 
-  initScrollReveal();
 
   initLightbox();
   initCopyEmail();
-  initSkillBars();
   initHobbyTabs();
   initProjectCarousel();
   initProjectModal();
@@ -32,10 +30,7 @@ function initMobileDismissal() {
     if (!drag) return;
     const { surface, sheet, distance, start } = drag;
     drag = null;
-    if (!distance) {
-      sheet.style.removeProperty("translate");
-      return;
-    }
+    if (!distance) return;
     const dismiss = !cancel && (distance >= Math.min(110, innerHeight * .14) ||
       (distance > 45 && performance.now() - start < 240));
     const offset = sheet.style.translate;
@@ -222,19 +217,47 @@ function initPointerGlow(surface) {
   motion.addEventListener("change", reset);
 }
 
-function mobileImageControls(overlay, image) {
-  const mobile = matchMedia("(max-width:720px)");
+function imageControls(overlay, image) {
   const title = document.createElement("strong");
   title.className = "image-title";
   const tools = document.createElement("div");
   tools.className = "image-tools";
   tools.innerHTML = `
-    <button aria-label="Zoom out">−</button>
-    <button aria-label="Reset zoom">100%</button>
-    <button aria-label="Zoom in">+</button>`;
-  const [minus, reset, plus] = tools.children;
+    <button type="button" aria-label="Previous image">‹</button>
+    <button type="button" aria-label="Next image">›</button>`;
+  tools.firstElementChild.onclick = () => step(-1);
+  tools.lastElementChild.onclick = () => step(1);
   const pointers = new Map();
-  let scale = 1, x = 0, y = 0;
+  let scale = 1, x = 0, y = 0, swipe, lastTap;
+  let images = [], index = 0;
+  title.setAttribute("aria-live", "polite");
+  function caption() {
+    title.textContent = (images.length > 1 ? (index + 1) + " / " + images.length + " · " : "") + image.alt;
+    overlay.setAttribute("aria-label", image.alt || "Image preview");
+  }
+  function step(direction) {
+    if (images.length < 2) return;
+    index = (index + direction + images.length) % images.length;
+    const item = images[index];
+    zoom(1);
+    image.src = item.src;
+    image.alt = item.alt;
+    caption();
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      image.animate([{opacity:.45, translate:direction * 16 + "px 0"}, {opacity:1, translate:"0 0"}],
+        {duration:220, easing:"ease-out"});
+    }
+  }
+  document.addEventListener("keydown", event => {
+    if (!overlay.classList.contains("is-open")) return;
+    const value = {"+":scale + .5, "=":scale + .5, "-":scale - .5, "0":1}[event.key];
+    const direction = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+    if ((!value && !direction) || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (direction) step(direction);
+    else zoom(value);
+  });
 
   function draw() {
     const limitX = Math.max(0, (image.offsetWidth * scale - overlay.clientWidth) / 2);
@@ -243,9 +266,7 @@ function mobileImageControls(overlay, image) {
     y = Math.max(-limitY, Math.min(limitY, y));
     image.style.translate = x + "px " + y + "px";
     image.style.scale = scale;
-    reset.textContent = Math.round(scale * 100) + "%";
-    minus.disabled = scale === 1;
-    plus.disabled = scale === 5;
+    image.style.cursor = scale > 1 ? "grab" : "zoom-in";
   }
   function zoom(value, cx = 0, cy = 0) {
     const next = Math.min(5, Math.max(1, value));
@@ -255,16 +276,30 @@ function mobileImageControls(overlay, image) {
     if (scale === 1) x = y = 0;
     draw();
   }
-  minus.onclick = () => zoom(scale - .5);
-  plus.onclick = () => zoom(scale + .5);
-  reset.onclick = () => zoom(1);
   image.addEventListener("dblclick", event => {
-    if (mobile.matches) zoom(scale > 1 ? 1 : 2.5, event.clientX - innerWidth / 2, event.clientY - innerHeight / 2);
+    if (event.pointerType === "touch" || event.sourceCapabilities?.firesTouchEvents) return;
+    zoom(scale > 1 ? 1 : 2.5, event.clientX - innerWidth / 2, event.clientY - innerHeight / 2);
   });
   image.addEventListener("pointerdown", event => {
-    if (!mobile.matches || pointers.size >= 2) return;
+    if (event.button !== 0 || pointers.size >= 2) return;
+    swipe = pointers.size ? null : event;
+    if (!swipe) lastTap = null;
     image.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, event);
+  });
+  image.addEventListener("pointerup", event => {
+    if (!swipe || swipe.pointerId !== event.pointerId) return;
+    const dx = event.clientX - swipe.clientX, dy = event.clientY - swipe.clientY;
+    const tap = event.pointerType === "touch" && event.timeStamp - swipe.timeStamp < 260 && Math.hypot(dx, dy) < 10;
+    swipe = null;
+    if (tap && lastTap && event.timeStamp - lastTap.timeStamp < 320 &&
+        Math.hypot(event.clientX - lastTap.clientX, event.clientY - lastTap.clientY) < 32) {
+      zoom(scale > 1 ? 1 : 2.5, event.clientX - innerWidth / 2, event.clientY - innerHeight / 2);
+      lastTap = null;
+      return;
+    }
+    lastTap = tap ? event : null;
+    if (scale === 1 && Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.6)) step(dx < 0 ? 1 : -1);
   });
   image.addEventListener("lostpointercapture", event => pointers.delete(event.pointerId));
   image.addEventListener("pointermove", event => {
@@ -272,6 +307,7 @@ function mobileImageControls(overlay, image) {
     if (!old) return;
     pointers.set(event.pointerId, event);
     const other = [...pointers.values()].find(p => p.pointerId !== event.pointerId);
+    if (!other && scale === 1) return;
     x += (event.clientX - old.clientX) / pointers.size;
     y += (event.clientY - old.clientY) / pointers.size;
     if (other) {
@@ -281,10 +317,16 @@ function mobileImageControls(overlay, image) {
         (event.clientY + other.clientY - innerHeight) / 2);
     } else draw();
   });
-  function sync() {
+  function sync(source) {
     pointers.clear();
-    if (mobile.matches && overlay.classList.contains("is-open")) {
-      title.textContent = image.alt;
+    swipe = lastTap = null;
+    if (overlay.classList.contains("is-open")) {
+      if (source) {
+        images = [...document.querySelectorAll(source.closest(".hobby-media") ?
+          ".hobby-media img" : ".main-gallery img, .side-gallery img")];
+        index = images.indexOf(source);
+      }
+      caption();
       overlay.append(title, tools);
       image.draggable = false;
       zoom(1);
@@ -307,27 +349,29 @@ function initLightbox() {
   overlay.className = "lightbox-overlay";
   overlay.innerHTML = `
     <button class="lightbox-close" aria-label="Close image">&times;</button>
-    <img src="" alt="" />
+    <img alt="" decoding="async" />
   `;
   document.body.appendChild(overlay);
 
   const overlayImg = overlay.querySelector("img");
   const closeBtn = overlay.querySelector(".lightbox-close");
-  const syncControls = mobileImageControls(overlay, overlayImg);
+  const syncControls = imageControls(overlay, overlayImg);
 
-  let returnFocus;
-  function openLightbox(src, alt) {
-    returnFocus = document.activeElement;
+  let returnFocus, previousOverflow;
+  function openLightbox(source) {
+    const {src, alt} = source;
+    previousOverflow = document.body.style.overflow;
+    returnFocus = source.closest("figure")?.querySelector(".browser-chrome-expand") || source;
     overlayImg.src = src;
     overlayImg.alt = alt;
     overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-label", alt || "Image preview");
+    overlay.setAttribute("aria-modal", "true");
     overlay.classList.add("is-open");
-    syncControls();
+    syncControls(source);
     document.body.classList.add("modal-open");
     document.documentElement.classList.add("modal-open");
     document.body.style.overflow = "hidden";
-    closeBtn.focus();
+    closeBtn.focus({preventScroll:true});
   }
 
   function closeLightbox() {
@@ -338,16 +382,27 @@ function initLightbox() {
       document.documentElement.classList.remove("modal-open");
     }
     returnFocus?.focus({ preventScroll: true });
-    document.body.style.overflow = "";
+    document.body.style.overflow = previousOverflow;
     setTimeout(() => {
       if (!overlay.classList.contains("is-open")) {
-        overlayImg.src = "";
+        overlayImg.removeAttribute("src");
       }
     }, 300);
   }
 
   document.querySelectorAll(".main-gallery img, .side-gallery img, .hobby-media img").forEach((img) => {
-    img.addEventListener("click", () => openLightbox(img.src, img.alt));
+    if (img.closest(".hobby-media")) {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge " + img.alt);
+      img.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          img.click();
+        }
+      });
+    }
+    img.addEventListener("click", () => openLightbox(img));
   });
 
   document.querySelectorAll(".browser-chrome-expand").forEach((btn) => {
@@ -355,7 +410,7 @@ function initLightbox() {
       e.stopPropagation();
       const figure = btn.closest("figure");
       const img = figure ? figure.querySelector("img") : null;
-      if (img) openLightbox(img.src, img.alt);
+      if (img) openLightbox(img);
     });
   });
 
@@ -368,7 +423,7 @@ function initLightbox() {
     e.stopImmediatePropagation();
     if (e.key === "Tab") {
       e.preventDefault();
-      const buttons = [...overlay.querySelectorAll("button:enabled")];
+      const buttons = [...overlay.querySelectorAll("button:enabled:not([hidden])")];
       const i = buttons.indexOf(document.activeElement);
       buttons[(i + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
     }
@@ -408,13 +463,10 @@ function initSectionNavigation() {
   const toggles = [mainToggle, toggle];
   let lastTrigger = mainToggle;
   const wide = matchMedia("(min-width: 1320px) and (min-height: 620px) and (hover:hover)");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let railEnabled = false;
   let dismissed = false;
   let atTop = scrollY <= 0;
   let selected = location.hash.slice(1);
-  let navigating = false;
-  let glideFrame;
   let landingPosition;
 
   function displayMenu(open) {
@@ -491,7 +543,6 @@ function initSectionNavigation() {
       event.preventDefault();
       resumeTracking();
       selected = id;
-      navigating = true;
       highlight(links[index]);
       resetMenu();
       if (location.hash !== link.hash) {
@@ -502,56 +553,15 @@ function initSectionNavigation() {
       const target = section.querySelector("h1,h2");
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
-      glideTo(section);
+      section.scrollIntoView({ behavior:"instant", block:"start" });
+      landingPosition = scrollY;
     });
   });
 
-  function glideTo(section) {
-    const start = scrollY;
-    const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    const limit = document.documentElement.scrollHeight - innerHeight;
-    const end = Math.max(0, Math.min(limit, start + section.getBoundingClientRect().top - margin));
-    const distance = end - start;
-    const mobile = mobileLayout.matches;
-    const duration = mobile
-      ? Math.min(610, 220 + Math.sqrt(Math.abs(distance)) * 6)
-      : Math.min(720, 260 + Math.sqrt(Math.abs(distance)) * 7);
-    const started = performance.now();
-    function step(now) {
-      const elapsed = Math.max(0, now - started);
-      const t = reduced.matches || Math.abs(distance) < 2 ? 1 : Math.min(1, elapsed / duration);
-      const eased = mobile ? t * t * (6 - 8 * t + 3 * t * t) : t * t * (3 - 2 * t);
-      window.scrollTo({ top: start + distance * eased, behavior: "instant" });
-      if (t < 1) {
-        glideFrame = requestAnimationFrame(step);
-      } else {
-        navigating = false;
-        landingPosition = scrollY;
-      }
-    }
-    step(started);
-  }
-
   function resumeTracking() {
-    cancelAnimationFrame(glideFrame);
-    navigating = false;
     landingPosition = undefined;
     selected = "";
   }
-  for (const event of ["wheel", "touchstart", "pointerdown"]) {
-    window.addEventListener(event, e => {
-      if (navigating && !e.composedPath().includes(nav)) {
-        resumeTracking();
-        updateCurrent();
-      }
-    }, { passive: true });
-  }
-  window.addEventListener("keydown", event => {
-    if (navigating && ["ArrowDown","ArrowUp","Home","End","PageUp","PageDown"," "].includes(event.key)) {
-      resumeTracking();
-      updateCurrent();
-    }
-  });
   function updateCurrent() {
     // Open past the hero, but keep the rail available throughout the return trip.
     const reachedTop = scrollY <= 0;
@@ -563,7 +573,6 @@ function initSectionNavigation() {
       if (wide.matches) displayMenu(true);
     }
     atTop = reachedTop;
-    if (navigating) return;
     if (landingPosition === scrollY) return;
     if (landingPosition !== undefined) resumeTracking();
     const line = innerHeight * .32;
@@ -742,26 +751,6 @@ function initCopyEmail() {
   }
 }
 
-function initSkillBars() {
-  const bars = document.querySelectorAll(".skill-bar-fill");
-  if (!bars.length) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const bar = entry.target;
-          bar.classList.add("is-filled");
-          observer.unobserve(bar);
-        }
-      });
-    },
-    { threshold: 0.3 }
-  );
-
-  bars.forEach((bar) => observer.observe(bar));
-}
-
 function initProjectCarousel() {
   const track = document.getElementById("project-carousel-track");
   const dotsContainer = document.getElementById("project-carousel-dots");
@@ -797,15 +786,13 @@ function initProjectCarousel() {
 
     track.scrollTo({
       left: getCardTargetScrollLeft(clamped),
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      behavior: "instant",
     });
     setActive(clamped);
 
-    // Ignore scroll-driven detection until the smooth scroll has had
-    // time to settle, so it can't second-guess the explicit target.
     programmaticScrollTimeout = setTimeout(() => {
       isProgrammaticScroll = false;
-    }, 500);
+    }, 0);
   }
 
   track._scrollToCard = scrollToCard;
@@ -974,7 +961,7 @@ function initProjectCarousel() {
     if (!isPointerDown) return;
     isPointerDown = false;
     if (hasDragged) {
-      track.style.scrollBehavior = "smooth";
+      track.style.scrollBehavior = "auto";
       track.style.scrollSnapType = "x mandatory";
       detectActiveCard();
       setTimeout(() => {
@@ -1302,7 +1289,7 @@ function initHobbyTabs() {
         overlay.querySelector(".hobby-overlay-frame").scrollTop = 0;
         if (wrapper) wrapper.classList.add("has-overlay-open");
         overlay.setAttribute("aria-hidden", "false");
-        if (closeBtn) closeBtn.focus();
+        if (closeBtn) closeBtn.focus({ preventScroll:mobileLayout.matches });
       });
     }
 
@@ -1410,38 +1397,6 @@ function initOtherProjectsModal() {
   });
 }
 
-function initScrollReveal() {
-  const sections = document.querySelectorAll("main > section:not(.work-section, #projects)");
-
-  sections.forEach((section) => {
-    section.classList.add("reveal-section");
-
-    const items = section.querySelectorAll(
-      ".timeline-entry"
-    );
-    items.forEach((item, index) => {
-      item.classList.add("reveal-child");
-      item.style.setProperty("--reveal-index", index);
-    });
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
-  );
-
-  document
-    .querySelectorAll(".reveal-section, .reveal-child")
-    .forEach((el) => observer.observe(el));
-}
-
 function initMobileSidebarDrawer() {
   const sidebar = document.getElementById("page-sidebar");
   const overlay = document.getElementById("sidebar-drawer-overlay");
@@ -1478,9 +1433,6 @@ function initMobileSidebarDrawer() {
 
     if (closeBtn) closeBtn.focus();
 
-    if (typeof initSkillBars === "function") {
-      initSkillBars();
-    }
   }
 
   function closeDrawer() {

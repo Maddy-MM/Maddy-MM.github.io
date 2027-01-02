@@ -2717,7 +2717,7 @@ section[id] {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   margin-left: -0.5rem;
   margin-right: -0.5rem;
   padding: 0.5rem 0.5rem 1.6rem;

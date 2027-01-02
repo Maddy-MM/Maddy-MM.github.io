@@ -25,7 +25,7 @@
   }
   function go(i) {
     strip.scrollTo({left: cards[i].offsetLeft - cards[0].offsetLeft,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      behavior: 'instant'});
   }
   prev.onclick = () => go(index - 1);
   next.onclick = () => go(index + 1);

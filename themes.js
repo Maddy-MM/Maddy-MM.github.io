@@ -196,83 +196,6 @@
   }
 })();
 
-(() => {
-  const motion = matchMedia('(prefers-reduced-motion:no-preference)');
-  // Play once on arrival, without hiding content while JS or images load.
-  if(motion.matches){
-    const entryMargin = '0px 0px -' + Math.min(100, Math.round(innerHeight * .12)) + 'px 0px';
-    const arrivals = new IntersectionObserver(entries=>{
-      for(const {target,isIntersecting} of entries){
-        if(!isIntersecting) continue;
-        arrivals.unobserve(target);
-        if(target.tagName==='IMG'){
-          if(target.complete && target.naturalWidth) target.classList.add('image-arrival');
-          else target.addEventListener('load',()=>target.classList.add('image-arrival'),{once:true});
-        } else if (target.matches('.container > *, #achievements')) {
-          target.classList.add('divider-arrival');
-        } else {
-          target.classList.add('section-arrival');
-        }
-      }
-    }, { rootMargin: entryMargin });
-    document.querySelectorAll('.portfolio-preview .container > * + *,#achievements,.hobby-media img,.portrait img,.project-modal-img-wrap img,.avatar-modal-img').forEach(node=>arrivals.observe(node));
-    if (!CSS.supports('animation-timeline: view()')) {
-      document.querySelectorAll('.portfolio-preview h2, .project-strip .project-card, .credential, .expertise > div, #languages, .service-list, .awards article, .hobby-card-wrapper')
-        .forEach(node => arrivals.observe(node));
-    }
-
-    const metrics = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < .5) continue;
-        metrics.unobserve(entry.target);
-        countUp(entry.target);
-      }
-    }, { threshold: .5, rootMargin: entryMargin });
-    document.querySelectorAll('.credential .numbers b').forEach(node => metrics.observe(node));
-  }
-
-  function countUp(node) {
-    const original = node.textContent;
-    const number = original.match(/[0-9]+(?:[.][0-9]+)?/)?.[0];
-    if (!number || !motion.matches) return;
-    const value = Number(number);
-    const decimals = number.split('.')[1]?.length || 0;
-    const start = value >= 2000 && value < 2100 ? Math.floor(value / 10) * 10 : 0;
-    const started = performance.now();
-    const display = document.createElement('span');
-    display.setAttribute('aria-hidden', 'true');
-    const accessible = document.createElement('span');
-    accessible.className = 'metric-label';
-    accessible.textContent = original;
-    node.replaceChildren(accessible, display);
-    function tick(now) {
-      const progress = Math.min(1, Math.max(0, now - started) / 900);
-      if (!motion.matches || progress === 1) {
-        node.textContent = original;
-        return;
-      }
-      const current = value - (value - start) * (1 - progress) ** 2;
-      display.textContent = original.replace(number, current.toFixed(decimals));
-      requestAnimationFrame(tick);
-    }
-    tick(started);
-  }
-
-  // Fade the lower edge while content remains below.
-  const update = el=>{
-    const remaining = el.scrollHeight-el.clientHeight-el.scrollTop;
-    el.classList.toggle('more-below',el.clientHeight>0 && remaining>2);
-  };
-  const resize = new ResizeObserver(entries=>{
-    for(const {target} of entries) update(target);
-  });
-  document.querySelectorAll('.project-modal-content,.other-projects-modal-body,.hobby-overlay-frame').forEach(el=>{
-    resize.observe(el);
-    el.addEventListener('scroll',()=>update(el),{passive:true});
-    el.addEventListener('load',()=>update(el),true);
-  });
-})();
-
 // Follow the shared viewer's open state without changing its focus or dismissal handlers.
 document.addEventListener('DOMContentLoaded',()=>{
   // Reuse skill artwork without duplicating the icon set in each project.
@@ -290,6 +213,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const viewer=document.querySelector('.lightbox-overlay');
   if(!viewer) return;
   const image=viewer.querySelector('img');
+  const compact = matchMedia('(max-width:720px)');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   let source,zoom;
   document.addEventListener('click',event=>{
@@ -304,7 +228,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     const previous=zoom?.playState==='running' ? getComputedStyle(image).transform : null;
     zoom?.cancel();
     zoom=undefined;
-    if(!source || reduced.matches || !image.naturalWidth) return;
+    if(compact.matches || !source || reduced.matches || !image.naturalWidth) return;
+    // A gallery sibling has no visible thumbnail to zoom back into.
+    if(!opening && source.src !== image.src) return;
     const from=source.getBoundingClientRect();
     const to=image.getBoundingClientRect();
     if(!from.width || !to.width || !to.height) return;
@@ -322,6 +248,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(viewer.classList.contains('is-open') && !zoom) animateZoom();
   });
   reduced.addEventListener('change',()=>zoom?.cancel());
+  compact.addEventListener('change',()=>zoom?.cancel());
 });
 
 // Measure the source only when opening, keeping both directions on the same path.
@@ -344,20 +271,6 @@ document.querySelectorAll('.project-strip .cover,.project-modal-gallery').forEac
   const img=frame.querySelector('img');
   if(img) frame.style.setProperty('--reflection','url("'+img.src+'")');
 });
-
-if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
-  const skills = new IntersectionObserver(entries=>{
-    for(const {target,intersectionRatio} of entries){
-      if(intersectionRatio < .3) continue;
-      skills.unobserve(target);
-      target.classList.add('skills-arrived');
-    }
-  },{threshold:.3});
-  document.querySelectorAll('.expertise > div').forEach(group=>{
-    group.querySelectorAll('.technology').forEach((badge,index)=>badge.style.setProperty('--order',index));
-    skills.observe(group);
-  });
-}
 
 // Track only the two destinations linked from the hero and footer.
 (() => {

@@ -18,7 +18,7 @@
       <div class="project-strip">
         {% for project in projects %}
         <button class="project-card is-centered" data-project-index="{{ loop.index0 }}" aria-haspopup="dialog" aria-label="View {{ project.card_title }} details">
-          <span class="cover"><img src="{{ project.images[0].img_path }}" alt=""></span>
+          <span class="cover"><img decoding="async" src="{{ project.images[0].img_path }}" alt=""></span>
           <span class="card-copy">
             <span class="project-name">{{ project.card_title }} <span aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
             <span class="description">{{ project.overview }} {{ project.result }}</span>
@@ -79,7 +79,7 @@
           {% for name, icon in entries %}
           <div class="technology">
             {% if icon in symbols %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{ symbols[icon] }}"/></svg>
-            {% else %}<img src="img/tech/{{ icon }}.svg" alt="">{% endif %}{{ name }}
+            {% else %}<img loading="lazy" decoding="async" src="img/tech/{{ icon }}.svg" alt="">{% endif %}{{ name }}
           </div>
           {% endfor %}
         </div>
@@ -160,8 +160,8 @@
                                height="338"
                                src="{{ interest.images[0].img_path }}"
                                alt="{{ interest.images[0].caption }}"
-                               loading="eager"
-                               decoding="sync">
+                               loading="lazy"
+                               decoding="async">
                           <div class="hobby-media-overlay" aria-hidden="true"></div>
                           <span class="hobby-tag">{{ interest.images[0].caption }}</span>
                         </div>

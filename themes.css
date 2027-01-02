@@ -886,12 +886,45 @@ html[data-revealing] body *::after {
           transition:transform .32s cubic-bezier(.18,.82,.25,1);
         }
       }
-      #avatar-modal-overlay.is-open .portrait-view { transition-duration:.32s }
+      #avatar-modal-overlay.is-open .portrait-view,
+      .lightbox-overlay.is-open img {
+        transition:none;
+        animation:phone-photo-open .38s cubic-bezier(.2,.75,.25,1) backwards;
+      }
       #hobbies .hobby-card.is-overlay-open .hobby-overlay-panel {
-        transition:transform .3s cubic-bezier(.18,.82,.25,1),opacity .18s;
+        transition:none;
+        animation:phone-reader-open .36s cubic-bezier(.18,.82,.25,1) backwards;
       }
     }
   }
+}
+
+@keyframes phone-photo-open {
+  from { opacity:.35; transform:var(--from-photo,translateY(18px) scale(.82)) }
+  to { opacity:1; transform:none }
+}
+@keyframes phone-reader-open {
+  from { opacity:.25; transform:translateY(22%) }
+  to { opacity:1; transform:none }
+}
+
+@media screen and (width > 720px) and (prefers-reduced-motion:no-preference) {
+  html[data-theme] body#top #avatar-modal-overlay.is-open .portrait-view {
+    transition:none;
+    animation:portrait-open .4s cubic-bezier(.2,.76,.22,1) backwards;
+  }
+  #hobbies .hobby-card.is-overlay-open .hobby-overlay-panel {
+    transition:none;
+    animation:reader-open .28s cubic-bezier(.2,.75,.25,1) backwards;
+  }
+}
+@keyframes portrait-open {
+  from { transform:var(--from-photo,scale(.94)) }
+  to { transform:none }
+}
+@keyframes reader-open {
+  from { opacity:0; transform:translateY(2rem) }
+  to { opacity:1; transform:none }
 }
 
 /* Dialog controls share the surrounding palette. */
@@ -924,9 +957,6 @@ html[data-revealing] body *::after {
       &:is(:hover,:focus-visible) svg{rotate:16deg}
     }
   }
-  .more-below{
-    mask-image:linear-gradient(black calc(100% - 16px),transparent);
-  }
   html[data-theme] .intro .copy-email-btn.is-copied{
     animation:none;color:var(--theme-accent)!important;
   }
@@ -935,79 +965,9 @@ html[data-revealing] body *::after {
   .intro .copy-email-btn.is-copied path{
     stroke-dasharray:24;animation:draw-confirmation .26s ease-out;
   }
-  .portfolio-preview .divider-arrival { position: relative }
-  .portfolio-preview .section-arrival {
-    animation: section-arrival .6s ease-out backwards;
-  }
-  :is(.project-strip,.expertise,.awards) > .section-arrival:nth-child(even) { animation-delay: 60ms }
-  .project-strip > .section-arrival:nth-child(3) { animation-delay: 120ms }
-  .portfolio-preview .divider-arrival::before {
-    content: "";
-    position: absolute;
-    inset: -1px 0 auto;
-    height: 1px;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(90deg,transparent,var(--divider-flash),transparent) no-repeat;
-    background-size: 28% 100%;
-    animation: divider-glint 1.4s ease-out;
-  }
-  @supports (animation-timeline: view()) {
-    .intro #sky-lights {
-      animation: star-drift linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-    .portfolio-preview :is(h2,.project-strip .project-card,.credential,.expertise > div,
-      #languages,.service-list,.awards article,.hobby-card-wrapper) {
-      animation: section-arrival linear both;
-      animation-timeline: view();
-      animation-range: cover calc(min(8vh, 72px) + var(--entry-offset, 0px))
-        cover calc(min(31vh, 290px) + var(--entry-offset, 0px));
-    }
-    .portfolio-preview :is(.project-strip,.expertise,.awards) > :nth-child(even) {
-      --entry-offset: 22px;
-    }
-    .portfolio-preview .project-strip .project-card:nth-child(3) { --entry-offset: 42px }
-  }
-  @media screen and (max-width:720px) {
-    .portfolio-preview .section-arrival {
-      animation:phone-arrival .44s cubic-bezier(.2,.75,.25,1) backwards;
-    }
-    @supports (animation-timeline:view()) {
-      .portfolio-preview :is(h2,.project-strip .project-card,.credential,.expertise > div,
-        #languages,.service-list,.awards article,.hobby-card-wrapper) {
-        animation-name:phone-arrival;
-        animation-timing-function:ease-out;
-        animation-range:cover min(6svh,48px) cover min(28svh,210px);
-      }
-      .portfolio-preview h2 { animation-range:cover 3svh cover min(21svh,150px) }
-    }
-  }
-  .image-arrival{animation:image-arrival .36s ease-out}
 }
 @keyframes draw-confirmation{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
-@keyframes phone-arrival {
-  from { opacity:.78; translate:0 9px }
-  to { opacity:1; translate:none }
-}
-@keyframes section-arrival {
-  from { opacity: .72; translate: 0 12px; filter: blur(1.2px) }
-  to { opacity: 1; translate: none; filter: none }
-}
-@keyframes star-drift {
-  from { transform: translateY(0) }
-  to { transform: translateY(5%) }
-}
-@keyframes divider-glint {
-  from { background-position: -40% 0; opacity: 0 }
-  30% { opacity: .8 }
-  to { background-position: 140% 0; opacity: 0 }
-}
 .credential .numbers b { font-variant-numeric: tabular-nums }
-.metric-label { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
-@keyframes image-arrival{from{opacity:.65;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
-
 @media screen {
   html[data-theme=celestial] .project-modal-gallery{
     --bezel:linear-gradient(125deg,#182442,#0c1229 75%);
@@ -1214,14 +1174,6 @@ html[data-revealing] body *::after {
   }
   .project-strip .cover{box-shadow:inset 0 -1px var(--edge)}
 }
-@media screen and (prefers-reduced-motion:no-preference){
-  .expertise .skills-arrived .technology{
-    animation:skill-in .4s ease-out backwards;
-    animation-delay:calc(var(--order) * 55ms);
-  }
-}
-@keyframes skill-in{from{opacity:.15;translate:0 5px}to{opacity:1;translate:none}}
-
 @media screen {
   html[data-theme=celestial] body#top{
     .portfolio-preview .project-strip .project-card .tools .tech-chip,
@@ -2140,15 +2092,19 @@ html[data-revealing] body *::after {
   }
 }
 
-@media screen and (max-width:720px) {
+@media screen {
   html[data-theme] body#top .lightbox-overlay {
-    padding:0; overflow:hidden; user-select:none;
-    background:radial-gradient(ellipse at center,var(--aura),transparent 75%),var(--panel) !important;
-    backdrop-filter:none;
-    img {
-      max-width:100%; max-height:calc(100dvh - 152px);
-      border:0; border-radius:0; outline:none; box-shadow:0 12px 36px var(--depth);
+    overflow:hidden; user-select:none;
+    @media (max-width:720px) {
+      padding:0;
+      background:radial-gradient(ellipse at center,var(--aura),transparent 75%),var(--panel) !important;
+      backdrop-filter:none;
+      img {
+        max-width:100%; max-height:calc(100dvh - 152px);
+        border:0; border-radius:0; outline:none; box-shadow:0 12px 36px var(--depth);
+      }
     }
+    @media (width > 720px) { img { max-height:calc(100dvh - 160px) } }
     .image-title,.image-tools,.lightbox-close {
       position:absolute; z-index:1; color:var(--theme-ink);
       background:var(--glass); backdrop-filter:blur(18px);
@@ -2165,9 +2121,9 @@ html[data-revealing] body *::after {
       bottom:max(12px,env(safe-area-inset-bottom)); display:flex; padding:3px;
       box-shadow:0 5px 18px var(--contact-shadow);
       button {
-        width:46px; height:46px; background:none; color:inherit;
-        border:0; border-radius:2rem; font-size:1.45rem; cursor:pointer;
-        &:nth-child(2) { font:600 .9rem Inter,sans-serif; width:76px; font-variant-numeric:tabular-nums }
+        width:46px; height:46px; background:none;
+        border:0; border-radius:2rem; cursor:pointer;
+        color:var(--theme-accent); font-size:1.8rem;
         &:disabled { opacity:.4; cursor:default }
         &:enabled:active { background:var(--tile) }
       }
@@ -2216,12 +2172,6 @@ html[data-revealing] body *::after {
     pointer-events:none; background:var(--sky-depth);
   }
   @media (prefers-reduced-motion:no-preference) {
-    @supports (animation-timeline:scroll()) {
-      html[data-theme] body#top::after {
-        animation:sky-depth-shift linear both;
-        animation-timeline:scroll(root);
-      }
-    }
     #sky-lights::before {
       content:""; position:absolute; inset:0; background:var(--sky-sheen);
       animation:sky-refraction 18s ease-in-out infinite alternate;
@@ -2231,10 +2181,6 @@ html[data-revealing] body *::after {
   @media (max-width:720px) {
     html[data-theme] body#top::after { opacity:.72 }
   }
-}
-@keyframes sky-depth-shift {
-  from { transform:translateY(-4%) }
-  to { transform:translateY(4%) }
 }
 @keyframes sky-refraction {
   from { transform:translate(-4%,4%); opacity:.28 }
@@ -2575,18 +2521,7 @@ html[data-revealing] body *::after {
     content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
     background:var(--footer-light);
     opacity:.74;
-    @media (prefers-reduced-motion:no-preference) {
-      @supports (animation-timeline:view()) {
-        animation:footer-light linear both;
-        animation-timeline:view();
-        animation-range:entry 0% entry 100%;
-      }
-    }
   }
-}
-@keyframes footer-light {
-  from { opacity:.32 }
-  to { opacity:.9 }
 }
 
 /* Mobile footer */
@@ -2641,6 +2576,15 @@ html[data-revealing] body *::after {
 }
 
 /* Mobile hobby viewer */
+@media screen and (max-width:850px) {
+  html[data-theme] body#top .portfolio-preview #hobbies {
+    border-top:1px solid var(--edge);
+    border-image:linear-gradient(90deg,transparent,var(--edge) 18%,var(--divider-light),var(--edge) 82%,transparent) 1 0 0;
+  }
+  @media (min-width:720.01px) {
+    .portfolio-preview #achievements { padding-bottom:2rem }
+  }
+}
 @media screen and (max-width:720px) {
   html[data-theme] body#top .portfolio-preview #hobbies {
     --hobby-pad:var(--phone-pad);
@@ -2857,8 +2801,10 @@ html[data-theme] body#top .portfolio-preview #skills #languages {
     .browser-chrome-btn svg { width:16px; height:16px }
     .project-brief {
       display:contents;
-      h4:first-child { display:none }
       h4 { order:2; margin:4px 0 -4px }
+      h4:first-child,.project-challenge + h4 { order:0; margin:0 0 -8px }
+      .project-challenge { font-size:1rem }
+      .project-modal-summary { font-size:.96rem }
       ul { order:3; margin:0 }
     }
     .project-modal-summary { margin:0; font-size:17px; line-height:1.45 }
@@ -3180,5 +3126,51 @@ html[data-theme] body#top .portfolio-preview #skills #languages {
         .copy-email-btn { margin-left:0 }
       }
     }
+  }
+}
+
+/* Reading rhythm and viewer controls */
+@media screen {
+  html[data-theme] body#top {
+    :is(.portfolio-preview h2,.project-modal-title,.other-projects-modal-title,.project-challenge) {
+      text-wrap:balance;
+    }
+    :is(.description,.project-modal-summary,.project-outcome,.hobby-summary,.credential p,.other-project-card p) {
+      text-wrap:pretty;
+      overflow-wrap:anywhere;
+    }
+    .project-challenge {
+      margin:0;
+      color:var(--theme-ink);
+      font-size:1.08rem;
+      font-weight:700;
+      line-height:1.4;
+    }
+    .project-brief .project-modal-summary { font-size:1rem; line-height:1.55; font-weight:500 }
+    .project-outcome strong { display:block; color:var(--theme-accent); font-size:.86rem; margin-bottom:.15rem }
+    :is(.project-modal-content,.other-projects-modal-body,.hobby-overlay-frame) { overscroll-behavior:contain }
+    :is(.hobby-media img,.image-tools button,.lightbox-close):focus-visible {
+      outline:2px solid var(--theme-accent); outline-offset:-4px;
+    }
+    .lightbox-overlay {
+      img { cursor:zoom-in }
+      .image-tools {
+        cursor:default;
+        button:enabled:hover { background:var(--tile) }
+      }
+    }
+  }
+  html[data-theme=celestial] #sky-lights i:nth-child(5n) { filter:brightness(.78) }
+  html[data-theme=opaline] body#top :is(.project-card,.credential,.other-project-card) {
+    box-shadow:inset 0 1px #fff,0 3px 8px #37337708,0 14px 34px #5360aa12;
+  }
+  html[data-theme=celestial] { --viewer-rim:linear-gradient(115deg,#acbfff66,#939fff15 48%,#b49aff52) }
+  html[data-theme=opaline] { --viewer-rim:linear-gradient(115deg,#ffffff,#aabdec70 48%,#ecc6edcc) }
+  html[data-theme] body#top :is(.image-tools,.image-title,.project-outcome) {
+    border:1px solid transparent;
+    background:linear-gradient(var(--panel),var(--well)) padding-box,var(--viewer-rim) border-box;
+  }
+  html[data-theme] body#top :is(.cover,.hobby-media,.project-modal-gallery figure) {
+    background-color:var(--well);
   }
 }
